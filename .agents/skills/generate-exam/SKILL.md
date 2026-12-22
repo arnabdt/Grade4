@@ -38,4 +38,12 @@ Before finishing, run **all three** checks in a single command:
    python3 .agents/skills/generate-exam/scripts/update_index.py
    ```
 
-*(If running on Antigravity Mobile / Cloud Remote Agent against GitHub, or if the user asks to publish, `git add` the new exam + `index.html`, commit with a clear message like `Add <Track> Set <N> (<YYYY-MM-DD>)`, and `git push`.)*
+## 4. Commit & Push to GitHub
+
+Unless the user explicitly asks to keep changes local-only, always stage, commit, and push the newly generated exam(s) and updated `index.html` so they go live immediately on GitHub / GitHub Pages for mobile and iPad access:
+
+```bash
+git add index.html NJSLA/ perennialmath/ continental-mathematics/
+git commit -m "Add <Track> Set <N> (<YYYY-MM-DD>)"
+git push origin main
+```
