@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grade 4 NJSLA English Language Arts Sample Exam — Set 2 (Nov 27, 2026)</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #dce3ee;
+    --text: #1e293b;
+    --muted: #5b6b82;
+    --primary: #7c3aed;
+    --primary-dark: #5b21b6;
+    --primary-soft: #f5f3ff;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #3b0764;
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.2);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    background: #a855f7;
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  .brand p { margin: 0; font-size: 12px; color: #e9d5ff; }
+  .topbar-stats { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+  .pill { background: rgba(255, 255, 255, 0.14); padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+
+  .container { max-width: 1120px; margin: 22px auto 48px; padding: 0 18px; }
+
+  .intro-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .intro-card strong { color: var(--text); }
+
+  .nav-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .nav-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-right: 4px; }
+  .q-num-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    width: 40px;
+    height: 38px;
+    border-radius: 9px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s ease;
+  }
+  .q-num-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .q-num-btn.current {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.32);
+  }
+  .q-num-btn.answered:not(.current) { background: #ede9fe; border-color: #c4b5fd; color: #4c1d95; }
+  .q-num-btn.flagged::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--warn);
+  }
+
+  .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .workspace.no-passage { grid-template-columns: 1fr; max-width: 780px; margin: 0 auto; }
+  @media (max-width: 860px) { .workspace { grid-template-columns: 1fr; } }
+
+  .passage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+  }
+  .passage-type {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .passage-title { margin: 0 0 14px; font-size: 21px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .passage-body p { margin: 0 0 14px; font-size: 16px; color: #1e293b; }
+  .para-num {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+  }
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-badge { background: var(--primary-soft); color: var(--primary-dark); font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 8px; }
+  .domain-tag { background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+  .std-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+
+  .flag-btn { background: var(--surface-alt); border: 1.5px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .flag-btn:hover { border-color: var(--warn); color: var(--warn); }
+  .flag-btn.active { background: var(--warn-soft); border-color: var(--warn); color: #92400e; }
+
+  .q-prompt { font-size: 17px; font-weight: 600; margin: 0 0 18px; color: #0f172a; }
+
+  .options-list { display: flex; flex-direction: column; gap: 11px; }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+    font-size: 15.5px;
+  }
+  .option-label:hover { border-color: #c4b5fd; background: #faf8ff; }
+  .option-label.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .option-label input[type="radio"] { display: none; }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--muted);
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .option-label.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .q-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+  .btn { border: none; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; }
+  .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-submit { background: #15803d; color: #fff; }
+  .btn-submit:hover { background: #166534; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28); }
+  .modal h2 { margin: 0 0 10px; font-size: 20px; }
+  .modal p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .modal-warn { background: var(--warn-soft); border: 1px solid #fcd34d; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  #resultsSection { display: none; }
+
+  .score-hero {
+    background: linear-gradient(135deg, #3b0764 0%, #7c3aed 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow);
+  }
+  .score-big { font-size: 44px; font-weight: 800; line-height: 1.1; }
+  .perf-pill { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; background: rgba(255, 255, 255, 0.18); }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .domain-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 22px; box-shadow: var(--shadow); }
+  .domain-card h2 { margin: 0 0 14px; font-size: 17px; }
+  .domain-row { display: grid; grid-template-columns: 240px 1fr 70px; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+  @media (max-width: 640px) { .domain-row { grid-template-columns: 1fr; gap: 4px; } }
+  .bar-bg { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .review-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .review-card.correct { border-left-color: var(--success); }
+  .review-card.incorrect { border-left-color: var(--danger); }
+
+  .status-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .status-tag.correct { background: var(--success-soft); color: var(--success); }
+  .status-tag.incorrect { background: var(--danger-soft); color: var(--danger); }
+
+  .review-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0; font-size: 14px; }
+  .ans-box { padding: 10px 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
+  .ans-box.right { background: var(--success-soft); border-color: #bbf7d0; }
+  .ans-box.wrong { background: var(--danger-soft); border-color: #fecaca; }
+
+  .explanation { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #334155; }
+
+  @media print {
+    .topbar, .hero-actions, #examSection { display: none !important; }
+    #resultsSection { display: block !important; }
+    .review-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">NJSLA • GRADE 4 ELA • SET 2</div>
+      <div>
+        <h1>Grade 4 English Language Arts Sample Exam (Nov 27, 2026)</h1>
+        <p>Aligned to New Jersey Student Learning Standards (NJSLS-ELA)</p>
+      </div>
+    </div>
+    <div class="topbar-stats">
+      <div class="pill" id="answeredPill">Answered: 0 / 5</div>
+      <div class="pill" id="timerPill">Time: 00:00</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="examSection">
+    <div class="intro-card">
+      <strong>Instructions:</strong> Read each passage carefully and answer all <strong>5 questions</strong> covering
+      character development, point of view, informational text structure, author's evidence, and grammar conventions.
+      <strong>Answers and explanations will only appear after you click Final Submit.</strong>
+    </div>
+
+    <div class="nav-bar">
+      <div class="nav-left">
+        <span class="nav-label">Questions:</span>
+        <div id="qGrid" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+      <button class="btn btn-submit" id="openSubmitBtn" type="button">Final Submit Exam</button>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <article class="passage-card" id="passageCard">
+        <span class="passage-type" id="passageType"></span>
+        <h2 class="passage-title" id="passageTitle"></h2>
+        <div class="passage-body" id="passageBody"></div>
+      </article>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-meta">
+            <span class="q-badge" id="qNumberBadge">Question 1 of 5</span>
+            <span class="domain-tag" id="qDomainTag"></span>
+            <span class="std-tag" id="qStdTag"></span>
+          </div>
+          <button class="flag-btn" id="flagBtn" type="button">⚑ Flag</button>
+        </div>
+
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="q-footer">
+          <button class="btn btn-secondary" id="prevBtn" type="button">← Previous</button>
+          <button class="btn btn-primary" id="nextBtn" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultsSection">
+    <div class="score-hero">
+      <div>
+        <div style="font-size:13px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; font-weight:700;">
+          Final Exam Submitted — Official Answer Key Unlocked
+        </div>
+        <div class="score-big" id="scoreBig">0 / 5 (0%)</div>
+        <div class="perf-pill" id="perfBadge"></div>
+        <div style="margin-top:8px; font-size:14px; opacity:0.9;" id="timeTakenText"></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print Report</button>
+        <button class="btn btn-primary" id="retakeBtn" type="button" style="background:#fff; color:#3b0764;">Retake Exam</button>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <h2>Performance by Grade 4 NJSLS-ELA Strand</h2>
+      <div id="domainBreakdown"></div>
+    </div>
+
+    <h2 style="margin: 0 0 14px; font-size: 20px;">Question-by-Question Answer Key &amp; Explanations</h2>
+    <div id="reviewList"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="submitModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Submit Final Exam?</h2>
+    <p>Once you submit, your answers will be locked and your score, correct answers, and explanations will be revealed.</p>
+    <div class="modal-warn" id="modalWarn" style="display:none;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelSubmitBtn" type="button">Go Back &amp; Review</button>
+      <button class="btn btn-submit" id="confirmSubmitBtn" type="button">Confirm Final Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {
+  boats: {
+    type: "Reading Literature • Short Story",
+    title: "The Paper Boat Race",
+    paragraphs: [
+      "After a heavy spring rainstorm, a shiny stream rushed along the curb in front of Chloe's house. Chloe folded a crisp sheet of notebook paper into a sleek sailboat, while her younger brother Sam crumpled his paper into a lopsided raft. \"Mine is going to beat yours by a mile!\" Chloe boasted, dropping her boat into the swirling water.",
+      "At first, Chloe's sailboat zoomed ahead. Then, a small twig drifted across the stream and snagged her paper sail. While Chloe hurried to untangle it, Sam's sturdy little raft bumped right past the twig and floated steadily toward the finish line by the oak tree.",
+      "Chloe laughed and clapped for her brother. \"I guess a fancy design doesn't always win,\" she admitted. \"Want to build a fleet together for round two?\""
+    ]
+  },
+  pinebarrens: {
+    type: "Reading Informational Text • Science",
+    title: "Why New Jersey's Pine Barrens Need Fire",
+    paragraphs: [
+      "At first, forest fires sound completely harmful. However, in the Pine Barrens of southern New Jersey, low-intensity fires actually help the forest stay healthy. Pitch pine trees, which grow across the region, have thick, rough bark that protects them from gentle flames.",
+      "Even more surprising, some pitch pine cones stay sealed tight with sticky resin until heat melts them open. When a mild fire passes through, the cones pop open and drop seeds onto the freshly cleared forest floor. Without fire, taller oak trees would shade out the sunlight, and new pitch pines could not grow.",
+      "Today, park rangers carefully plan small, controlled burns in the Pine Barrens so the ecosystem thrives while nearby towns stay safe."
+    ]
+  }
+};
+
+const QUESTIONS = [
+  {
+    id: 1,
+    passageId: "boats",
+    domain: "Reading Literature",
+    standard: "RL.4.3",
+    prompt: "How does Chloe's attitude change from the beginning of <em>The Paper Boat Race</em> to the end?",
+    options: [
+      "She starts out nervous about the rain and ends up angry at Sam.",
+      "She starts out boastful about winning and ends up a good sport who celebrates with Sam.",
+      "She starts out wanting to help Sam and ends up refusing to play.",
+      "She starts out bored with paper boats and ends up throwing them away."
+    ],
+    correct: 1,
+    explanation: "At the start, Chloe boasts that her boat will beat Sam's \"by a mile.\" After Sam wins, she laughs, claps for him, and invites him to build a fleet together, showing she is a good sport."
+  },
+  {
+    id: 2,
+    passageId: "boats",
+    domain: "Reading Literature",
+    standard: "RL.4.6",
+    prompt: "Which point of view is used to narrate <em>The Paper Boat Race</em>, and how can you tell?",
+    options: [
+      "First-person, because Chloe tells the whole story using \"I\" and \"my.\"",
+      "First-person, because Sam explains how he built his raft.",
+      "Third-person, because an outside narrator tells the story using pronouns like \"she,\" \"her,\" and \"his.\"",
+      "Second-person, because the narrator gives directions using \"you.\""
+    ],
+    correct: 2,
+    explanation: "Outside of dialogue, the narrator refers to the characters by name and uses third-person pronouns (<em>she, her, his</em>), which is <strong>third-person narration</strong>."
+  },
+  {
+    id: 3,
+    passageId: "pinebarrens",
+    domain: "Reading Informational Text",
+    standard: "RI.4.5",
+    prompt: "Which text structure does the author mainly use in <strong>paragraph 2</strong> to explain how pitch pine cones open and new trees grow?",
+    options: [
+      "Cause and effect",
+      "Compare and contrast",
+      "Question and answer",
+      "Chronological timeline of historical events"
+    ],
+    correct: 0,
+    explanation: "Paragraph 2 explains <strong>causes and effects</strong>: heat from a mild fire (cause) melts the sticky resin so cones pop open and drop seeds (effect); without fire (cause), oak trees shade out sunlight and new pitch pines cannot grow (effect)."
+  },
+  {
+    id: 4,
+    passageId: "pinebarrens",
+    domain: "Reading Informational Text",
+    standard: "RI.4.8",
+    prompt: "Which detail from the passage best supports the author's point that <strong>pitch pine trees are well-suited for fire</strong>?",
+    options: [
+      "The Pine Barrens are located in southern New Jersey.",
+      "Pitch pine trees have thick, rough bark that protects them from gentle flames.",
+      "Forest fires sound completely harmful at first.",
+      "Nearby towns stay safe when park rangers work together."
+    ],
+    correct: 1,
+    explanation: "The detail about pitch pine trees having <strong>thick, rough bark that protects them from gentle flames</strong> directly provides evidence that these trees are adapted to survive fire."
+  },
+  {
+    id: 5,
+    passageId: null,
+    domain: "Language Conventions",
+    standard: "L.4.1.G",
+    prompt: "Which sentence uses the frequently confused words <strong>their</strong>, <strong>there</strong>, and <strong>they're</strong> correctly?",
+    options: [
+      "The fourth graders put there backpacks over their before they're ready for science lab.",
+      "The fourth graders put their backpacks over there before they're ready for science lab.",
+      "The fourth graders put they're backpacks over there before their ready for science lab.",
+      "The fourth graders put their backpacks over they're before there ready for science lab."
+    ],
+    correct: 1,
+    explanation: "<strong>Their</strong> shows ownership (<em>their backpacks</em>), <strong>there</strong> shows a place (<em>over there</em>), and <strong>they're</strong> is the contraction for <em>they are</em> (<em>they're ready</em>)."
+  }
+];
+
+let currentIndex = 0;
+let answers = Array(QUESTIONS.length).fill(null);
+let flagged = Array(QUESTIONS.length).fill(false);
+let submitted = false;
+let secondsElapsed = 0;
+let timerInterval = null;
+
+const LETTERS = ["A", "B", "C", "D"];
+
+const qGrid = document.getElementById("qGrid");
+const workspace = document.getElementById("workspace");
+const passageCard = document.getElementById("passageCard");
+const passageType = document.getElementById("passageType");
+const passageTitle = document.getElementById("passageTitle");
+const passageBody = document.getElementById("passageBody");
+const qNumberBadge = document.getElementById("qNumberBadge");
+const qDomainTag = document.getElementById("qDomainTag");
+const qStdTag = document.getElementById("qStdTag");
+const qPrompt = document.getElementById("qPrompt");
+const optionsList = document.getElementById("optionsList");
+const flagBtn = document.getElementById("flagBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const answeredPill = document.getElementById("answeredPill");
+const timerPill = document.getElementById("timerPill");
+const openSubmitBtn = document.getElementById("openSubmitBtn");
+const submitModal = document.getElementById("submitModal");
+const modalWarn = document.getElementById("modalWarn");
+const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+const examSection = document.getElementById("examSection");
+const resultsSection = document.getElementById("resultsSection");
+const retakeBtn = document.getElementById("retakeBtn");
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!submitted) {
+      secondsElapsed++;
+      timerPill.textContent = `Time: ${formatTime(secondsElapsed)}`;
+    }
+  }, 1000);
+}
+
+function updateProgress() {
+  const count = answers.filter(a => a !== null).length;
+  answeredPill.textContent = `Answered: ${count} / ${QUESTIONS.length}`;
+}
+
+function renderNavigator() {
+  qGrid.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-num-btn";
+    if (idx === currentIndex) btn.classList.add("current");
+    if (answers[idx] !== null) btn.classList.add("answered");
+    if (flagged[idx]) btn.classList.add("flagged");
+    btn.textContent = q.id;
+    btn.addEventListener("click", () => {
+      currentIndex = idx;
+      renderQuestion();
+    });
+    qGrid.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIndex];
+
+  if (q.passageId) {
+    const p = PASSAGES[q.passageId];
+    workspace.classList.remove("no-passage");
+    passageCard.style.display = "block";
+    passageType.textContent = p.type;
+    passageTitle.textContent = p.title;
+    passageBody.innerHTML = p.paragraphs
+      .map((para, i) => `<p><span class="para-num">${i + 1}</span>${para}</p>`)
+      .join("");
+  } else {
+    workspace.classList.add("no-passage");
+    passageCard.style.display = "none";
+  }
+
+  qNumberBadge.textContent = `Question ${q.id} of ${QUESTIONS.length}`;
+  qDomainTag.textContent = q.domain;
+  qStdTag.textContent = q.standard;
+  qPrompt.innerHTML = q.prompt;
+
+  flagBtn.classList.toggle("active", flagged[currentIndex]);
+  flagBtn.textContent = flagged[currentIndex] ? "⚑ Flagged" : "⚑ Flag";
+
+  optionsList.innerHTML = "";
+  q.options.forEach((optHtml, optIdx) => {
+    const label = document.createElement("label");
+    label.className = "option-label" + (answers[currentIndex] === optIdx ? " selected" : "");
+    label.innerHTML = `
+      <input type="radio" name="q_${q.id}" value="${optIdx}" ${answers[currentIndex] === optIdx ? "checked" : ""} />
+      <span class="opt-letter">${LETTERS[optIdx]}</span>
+      <span>${optHtml}</span>
+    `;
+    label.addEventListener("click", () => {
+      if (submitted) return;
+      answers[currentIndex] = optIdx;
+      updateProgress();
+      renderQuestion();
+    });
+    optionsList.appendChild(label);
+  });
+
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Review & Submit →" : "Next →";
+
+  updateProgress();
+  renderNavigator();
+}
+
+flagBtn.addEventListener("click", () => {
+  if (submitted) return;
+  flagged[currentIndex] = !flagged[currentIndex];
+  renderQuestion();
+});
+
+prevBtn.addEventListener("click", () => {
+  if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+});
+
+nextBtn.addEventListener("click", () => {
+  if (currentIndex < QUESTIONS.length - 1) { currentIndex++; renderQuestion(); }
+  else { openSubmitModal(); }
+});
+
+function openSubmitModal() {
+  const unanswered = answers.map((a, i) => (a === null ? i + 1 : null)).filter(Boolean);
+  const flaggedNums = flagged.map((f, i) => (f ? i + 1 : null)).filter(Boolean);
+  const msgs = [];
+  if (unanswered.length > 0) msgs.push(`Unanswered question(s): #${unanswered.join(", #")}.`);
+  if (flaggedNums.length > 0) msgs.push(`Flagged for review: #${flaggedNums.join(", #")}.`);
+
+  if (msgs.length > 0) {
+    modalWarn.textContent = msgs.join(" ");
+    modalWarn.style.display = "block";
+  } else {
+    modalWarn.style.display = "none";
+  }
+  submitModal.classList.add("open");
+}
+
+openSubmitBtn.addEventListener("click", openSubmitModal);
+cancelSubmitBtn.addEventListener("click", () => submitModal.classList.remove("open"));
+submitModal.addEventListener("click", (e) => { if (e.target === submitModal) submitModal.classList.remove("open"); });
+confirmSubmitBtn.addEventListener("click", () => { submitModal.classList.remove("open"); finalizeExam(); });
+
+function getPerformanceLevel(pct) {
+  if (pct >= 80) return "Level 5: Exceeded Expectations";
+  if (pct >= 60) return "Level 4: Met Expectations";
+  if (pct >= 40) return "Level 3: Approached Expectations";
+  return "Level 2: Partially Met Expectations";
+}
+
+function finalizeExam() {
+  submitted = true;
+  clearInterval(timerInterval);
+
+  let score = 0;
+  const domainStats = {};
+
+  QUESTIONS.forEach((q, idx) => {
+    if (!domainStats[q.domain]) domainStats[q.domain] = { correct: 0, total: 0 };
+    domainStats[q.domain].total++;
+    if (answers[idx] === q.correct) { score++; domainStats[q.domain].correct++; }
+  });
+
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  document.getElementById("scoreBig").textContent = `${score} / ${QUESTIONS.length} (${pct}%)`;
+  document.getElementById("perfBadge").textContent = getPerformanceLevel(pct);
+  document.getElementById("timeTakenText").textContent = `Time Taken: ${formatTime(secondsElapsed)}`;
+
+  const domainBreakdown = document.getElementById("domainBreakdown");
+  domainBreakdown.innerHTML = "";
+  Object.entries(domainStats).forEach(([domain, st]) => {
+    const dpct = Math.round((st.correct / st.total) * 100);
+    const barColor = dpct >= 75 ? "#15803d" : dpct >= 50 ? "#d97706" : "#b91c1c";
+    const row = document.createElement("div");
+    row.className = "domain-row";
+    row.innerHTML = `
+      <strong>${domain}</strong>
+      <div class="bar-bg"><div class="bar-fill" style="width:${dpct}%; background:${barColor};"></div></div>
+      <div style="text-align:right; font-weight:700;">${st.correct} / ${st.total}</div>
+    `;
+    domainBreakdown.appendChild(row);
+  });
+
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const userAns = answers[idx];
+    const isCorrect = userAns === q.correct;
+    const card = document.createElement("div");
+    card.className = `review-card ${isCorrect ? "correct" : "incorrect"}`;
+
+    const userText = userAns === null
+      ? "<em>Not answered</em>"
+      : `<strong>${LETTERS[userAns]}.</strong> ${q.options[userAns]}`;
+    const correctText = `<strong>${LETTERS[q.correct]}.</strong> ${q.options[q.correct]}`;
+
+    card.innerHTML = `
+      <div class="q-header" style="margin-bottom:12px; padding-bottom:10px;">
+        <div class="q-meta">
+          <span class="q-badge">Question ${q.id}</span>
+          <span class="domain-tag">${q.domain}</span>
+          <span class="std-tag">${q.standard}</span>
+        </div>
+        <span class="status-tag ${isCorrect ? "correct" : "incorrect"}">
+          ${isCorrect ? "✓ Correct" : "✗ Incorrect"}
+        </span>
+      </div>
+      <div class="q-prompt" style="font-size:16px; margin-bottom:12px;">${q.prompt}</div>
+      <div class="review-answers">
+        <div class="ans-box ${isCorrect ? "right" : "wrong"}">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px;">YOUR ANSWER</div>
+          <div>${userText}</div>
+        </div>
+        <div class="ans-box right">
+          <div style="font-size:12px; font-weight:700; color:var(--success); margin-bottom:4px;">CORRECT ANSWER</div>
+          <div>${correctText}</div>
+        </div>
+      </div>
+      <div class="explanation">
+        <strong>Explanation:</strong> ${q.explanation}
+      </div>
+    `;
+    reviewList.appendChild(card);
+  });
+
+  examSection.style.display = "none";
+  resultsSection.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+retakeBtn.addEventListener("click", () => {
+  currentIndex = 0;
+  answers = Array(QUESTIONS.length).fill(null);
+  flagged = Array(QUESTIONS.length).fill(false);
+  submitted = false;
+  secondsElapsed = 0;
+  timerPill.textContent = "Time: 00:00";
+  resultsSection.style.display = "none";
+  examSection.style.display = "block";
+  renderQuestion();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderQuestion();
+startTimer();
+</script>
+</body>
+</html>

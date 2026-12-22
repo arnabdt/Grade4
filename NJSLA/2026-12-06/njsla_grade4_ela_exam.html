@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grade 4 NJSLA ELA Writing &amp; Revision Exam — Set 5 (Dec 6, 2026)</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #dce3ee;
+    --text: #1e293b;
+    --muted: #5b6b82;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-soft: #f0fdfa;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #064e3b;
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.22);
+  }
+  .topbar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    background: #34d399;
+    color: #022c22;
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  .brand p { margin: 0; font-size: 12px; color: #a7f3d0; }
+  .topbar-stats { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+  .pill { background: rgba(255, 255, 255, 0.14); padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+
+  .container { max-width: 980px; margin: 22px auto 48px; padding: 0 18px; }
+
+  .intro-card {
+    background: var(--surface);
+    border: 1px solid #a7f3d0;
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .intro-card strong { color: var(--text); }
+
+  .nav-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .nav-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-right: 4px; }
+  .q-num-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 0 13px;
+    height: 38px;
+    border-radius: 9px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s ease;
+  }
+  .q-num-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .q-num-btn.current {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.32);
+  }
+  .q-num-btn.answered:not(.current) { background: #d1fae5; border-color: #6ee7b7; color: #064e3b; }
+  .q-num-btn.flagged::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--warn);
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+  }
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-badge { background: var(--primary-soft); color: var(--primary-dark); font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 8px; border: 1px solid #99f6e4; }
+  .domain-tag { background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+  .std-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+
+  .flag-btn { background: var(--surface-alt); border: 1.5px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .flag-btn:hover { border-color: var(--warn); color: var(--warn); }
+  .flag-btn.active { background: var(--warn-soft); border-color: var(--warn); color: #92400e; }
+
+  .draft-box {
+    background: #fffdf7;
+    border: 1.5px dashed #cbd5e1;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 0 0 18px;
+    font-size: 15.5px;
+    color: #1e293b;
+  }
+  .draft-box ul { margin: 8px 0 0; padding-left: 20px; }
+  .draft-box li { margin-bottom: 6px; }
+  .draft-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 90px;
+    border-bottom: 2px solid var(--primary);
+    text-align: center;
+    font-weight: 700;
+    color: var(--primary);
+    padding: 0 6px;
+  }
+
+  .q-prompt { font-size: 17.5px; font-weight: 600; margin: 0 0 18px; color: #0f172a; }
+
+  .options-list { display: flex; flex-direction: column; gap: 11px; }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+    font-size: 15.5px;
+  }
+  .option-label:hover { border-color: #5eead4; background: #f8fffe; }
+  .option-label.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .option-label input[type="radio"] { display: none; }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--muted);
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .option-label.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .planner-toggle {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 10px;
+  }
+  .planner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .planner-grid label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .planner-grid input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-family: inherit;
+  }
+
+  .essay-area {
+    width: 100%;
+    min-height: 220px;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.65;
+    resize: vertical;
+    background: #fff;
+    color: #0f172a;
+  }
+  .essay-area:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  }
+  .writer-stats {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .checklist-box {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    color: #134e4a;
+  }
+  .checklist-box ul { margin: 6px 0 0; padding-left: 20px; }
+
+  .q-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+  .btn { border: none; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; }
+  .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-submit { background: #15803d; color: #fff; }
+  .btn-submit:hover { background: #166534; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28); }
+  .modal h2 { margin: 0 0 10px; font-size: 20px; }
+  .modal p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .modal-warn { background: var(--warn-soft); border: 1px solid #fcd34d; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  #resultsSection { display: none; }
+
+  .score-hero {
+    background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow);
+  }
+  .score-big { font-size: 40px; font-weight: 800; line-height: 1.15; }
+  .perf-pill { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; background: rgba(255, 255, 255, 0.18); }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .review-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .review-card.correct { border-left-color: var(--success); }
+  .review-card.incorrect { border-left-color: var(--danger); }
+  .review-card.essay { border-left-color: var(--primary); }
+
+  .status-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .status-tag.correct { background: var(--success-soft); color: var(--success); }
+  .status-tag.incorrect { background: var(--danger-soft); color: var(--danger); }
+  .status-tag.essay { background: var(--primary-soft); color: var(--primary-dark); }
+
+  .review-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0; font-size: 14px; }
+  .ans-box { padding: 10px 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
+  .ans-box.right { background: var(--success-soft); border-color: #bbf7d0; }
+  .ans-box.wrong { background: var(--danger-soft); border-color: #fecaca; }
+  .explanation { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #334155; }
+
+  .student-essay-box {
+    background: #fffdf7;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15.5px;
+    white-space: pre-wrap;
+    margin: 12px 0 16px;
+  }
+  .rubric-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .rubric-table th, .rubric-table td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .rubric-table th { background: #f1f5f9; font-weight: 700; }
+  .rubric-select {
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    font-weight: 700;
+  }
+  .model-essay {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    color: #14532d;
+    margin-top: 14px;
+  }
+
+  @media print {
+    .topbar, .hero-actions, #examSection { display: none !important; }
+    #resultsSection { display: block !important; }
+    .review-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">WRITING • SET 5</div>
+      <div>
+        <h1>Grade 4 NJSLA ELA — Writing &amp; Revision Exam (Dec 6, 2026)</h1>
+        <p>Informative, Opinion &amp; Narrative Craft + Extended Informative Writing Prompt (NJSLS W.4.1–W.4.5)</p>
+      </div>
+    </div>
+    <div class="topbar-stats">
+      <div class="pill" id="answeredPill">Completed: 0 / 5</div>
+      <div class="pill" id="timerPill">Time: 00:00</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="examSection">
+    <div class="intro-card">
+      <strong>Instructions:</strong> This exam focuses on <strong>Writing &amp; Editing Skills</strong>: Questions 1–4 test revising drafts (transitions, supporting evidence, dialogue punctuation, and fixing sentence fragments), and <strong>Question 5</strong> is an extended <strong>Informative Writing Prompt</strong> based on a short science fact sheet.
+      <strong>Answers, explanations, scoring rubric, and model response remain hidden until you click Final Submit.</strong>
+    </div>
+
+    <div class="nav-bar">
+      <div class="nav-left">
+        <span class="nav-label">Questions:</span>
+        <div id="qGrid" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+      <button class="btn btn-submit" id="openSubmitBtn" type="button">Final Submit Exam</button>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-badge" id="qNumberBadge">Question 1 of 5</span>
+          <span class="domain-tag" id="qDomainTag"></span>
+          <span class="std-tag" id="qStdTag"></span>
+        </div>
+        <button class="flag-btn" id="flagBtn" type="button">⚑ Flag</button>
+      </div>
+
+      <div id="draftContainer"></div>
+      <div class="q-prompt" id="qPrompt"></div>
+      <div id="interactiveContainer"></div>
+
+      <div class="q-footer">
+        <button class="btn btn-secondary" id="prevBtn" type="button">← Previous</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultsSection">
+    <div class="score-hero">
+      <div>
+        <div style="font-size:13px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; font-weight:700;">
+          Writing Exam Submitted — Answer Key &amp; Rubric Unlocked
+        </div>
+        <div class="score-big" id="scoreBig">Revision Score: 0 / 4</div>
+        <div class="perf-pill" id="perfBadge"></div>
+        <div style="margin-top:8px; font-size:14px; opacity:0.9;" id="timeTakenText"></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print Writing Report</button>
+        <button class="btn btn-primary" id="retakeBtn" type="button" style="background:#fff; color:#064e3b;">Retake Exam</button>
+      </div>
+    </div>
+
+    <h2 style="margin: 0 0 14px; font-size: 20px;">Part 1: Revision &amp; Editing Answer Key (Questions 1–4)</h2>
+    <div id="reviewList"></div>
+
+    <h2 style="margin: 26px 0 14px; font-size: 20px;">Part 2: Extended Informative Writing Review &amp; Rubric (Question 5)</h2>
+    <div id="essayReviewContainer"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="submitModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Submit Final Writing Exam?</h2>
+    <p>Once you submit, your answers and written response will be locked, and the Answer Key, Explanations, Writing Rubric, and Model Response will be unlocked.</p>
+    <div class="modal-warn" id="modalWarn" style="display:none;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelSubmitBtn" type="button">Go Back &amp; Revise</button>
+      <button class="btn btn-submit" id="confirmSubmitBtn" type="button">Confirm Final Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    id: 1,
+    type: "mc",
+    domain: "Informative Writing • Linking Ideas",
+    standard: "W.4.2.C",
+    draftLabel: "Student Science Report Draft",
+    draftHtml: `Honeybees cannot speak with words, yet they still share detailed directions to patches of blooming flowers. When a scout bee returns to the hive, it performs a figure-eight "waggle dance" on the honeycomb. <span class="blank-slot">________</span>, the angle and speed of the dance tell the other bees both the direction and distance of the nectar.`,
+    prompt: "Which <strong>linking word or phrase</strong> best fills in the blank to show the result of the waggle dance?",
+    options: [
+      "Although",
+      "As a result",
+      "On the contrary",
+      "Earlier"
+    ],
+    correct: 1,
+    explanation: "The second sentence explains what happens because of the waggle dance—the other bees learn where the nectar is. <strong>\"As a result\"</strong> shows cause and effect, whereas \"Although\" and \"On the contrary\" signal contrast, and \"Earlier\" signals past time."
+  },
+  {
+    id: 2,
+    type: "mc",
+    domain: "Opinion Writing • Supporting Evidence",
+    standard: "W.4.1.B",
+    draftLabel: "Student Opinion Draft",
+    draftHtml: `Our school should build a small vegetable garden behind the playground. Caring for plants gives fourth graders hands-on science practice that connects directly to what we learn in class.`,
+    prompt: "Which sentence would be the <strong>strongest supporting detail</strong> to add next to back up the student's reason?",
+    options: [
+      "Gardens are pretty, and I think green is a very nice color for a school.",
+      "For example, students could measure how much sunlight and water tomato seedlings need to grow each week.",
+      "My neighbor grows huge pumpkins in his backyard every October.",
+      "Recess is already twenty minutes long, and most kids like playing kickball."
+    ],
+    correct: 1,
+    explanation: "Choice B directly supports the claim about <em>hands-on science practice</em> by giving a concrete classroom example (measuring sunlight and water for tomato seedlings). The other choices are off-topic or too vague."
+  },
+  {
+    id: 3,
+    type: "mc",
+    domain: "Narrative Writing • Dialogue Punctuation",
+    standard: "W.4.3.B & L.4.2.B",
+    draftLabel: "Student Story Draft (Needs Editing)",
+    draftHtml: `<em>Maya pointed toward the glowing lighthouse on the cliff and whispered we finally made it before the storm.</em>`,
+    prompt: "Which revision correctly uses <strong>commas and quotation marks</strong> to punctuate Maya's dialogue?",
+    options: [
+      `Maya pointed toward the glowing lighthouse on the cliff and whispered "we finally made it before the storm."`,
+      `Maya pointed toward the glowing lighthouse on the cliff and whispered, "We finally made it before the storm."`,
+      `Maya pointed toward the glowing lighthouse on the cliff and whispered, "we finally made it before the storm".`,
+      `Maya pointed toward the glowing lighthouse on the cliff and "whispered, We finally made it before the storm."`
+    ],
+    correct: 1,
+    explanation: "In direct dialogue, place a <strong>comma</strong> after the speaker tag (<em>whispered,</em>), <strong>capitalize</strong> the first word inside the quotation marks (<em>We</em>), and place the ending period <strong>inside</strong> the closing quotation marks."
+  },
+  {
+    id: 4,
+    type: "mc",
+    domain: "Revising & Editing • Fixing Fragments",
+    standard: "W.4.5 & L.4.1.F",
+    draftLabel: "Student Animal Report Draft (Contains a Fragment)",
+    draftHtml: `<em>"Sea otters wrap themselves in long strands of kelp before taking a nap. So they do not drift out to sea while sleeping."</em>`,
+    prompt: "The second sentence is a <strong>sentence fragment</strong>. Which revision corrects it smoothly and accurately?",
+    options: [
+      "Sea otters wrap themselves in long strands of kelp before taking a nap, so they do not drift out to sea while sleeping.",
+      "Sea otters wrap themselves in long strands of kelp. Before taking a nap so they do not drift out to sea while sleeping.",
+      "Wrapping themselves in long strands of kelp before taking a nap, so they do not drift out to sea while sleeping.",
+      "Sea otters wrap themselves in long strands of kelp before taking a nap; and so they do not drift out to sea while sleeping."
+    ],
+    correct: 0,
+    explanation: "Choice A joins the two complete clauses properly with a comma and the coordinating conjunction <strong>\"so\"</strong>, eliminating the fragment while keeping the cause-and-effect meaning clear."
+  },
+  {
+    id: 5,
+    type: "essay",
+    domain: "Extended Informative Writing",
+    standard: "W.4.2 (A–E) & W.4.4",
+    draftLabel: "Source Fact Sheet: Amazing Adaptations of the Arctic Fox",
+    draftHtml: `
+      <ul>
+        <li><strong>Seasonal Camouflage Coat:</strong> In winter, the Arctic fox grows a thick, snowy-white coat that traps body heat and hides it in the snow. In summer, its fur turns brown and gray to blend in with tundra rocks and soil.</li>
+        <li><strong>Built-In Snowshoes:</strong> Thick fur covers the bottoms of its paws, keeping its feet warm on frozen ground and giving it grip on slippery ice.</li>
+        <li><strong>Super Hearing:</strong> The Arctic fox can hear small prey, such as lemmings, moving underneath several feet of packed snow, and then leaps high to pounce straight down.</li>
+        <li><strong>Warm Bushy Tail:</strong> During fierce blizzards, the fox curls into a tight ball and wraps its fluffy tail around its nose like a blanket.</li>
+      </ul>
+    `,
+    prompt: "<strong>Writing Prompt:</strong> Using the facts from the source box above, write a well-organized <strong>informative paragraph (at least 5–7 sentences)</strong> explaining how an Arctic fox's physical traits and behaviors help it survive in the freezing tundra. Be sure to put the facts in your <strong>own words</strong>.",
+    checklist: [
+      "Introduce the topic clearly with a strong <strong>topic sentence</strong> (W.4.2.A).",
+      "Include at least <strong>two or three adaptations</strong> from the fact sheet explained in your own words (W.4.2.B).",
+      "Use <strong>linking words/phrases</strong> such as <em>for example, in addition, because,</em> or <em>as a result</em> (W.4.2.C).",
+      "Use <strong>precise science vocabulary</strong> such as <em>adaptation, camouflage, tundra,</em> or <em>prey</em> (W.4.2.D).",
+      "End with a clear <strong>concluding sentence</strong> connected to the information (W.4.2.E) and check grammar/spelling (L.4.1–2)."
+    ],
+    modelEssay: "The Arctic fox has remarkable physical traits and behaviors that help it survive in the freezing tundra. First, its thick winter coat keeps it warm while providing white camouflage against the snow, and in summer its fur changes to brown and gray to match the rocky ground. In addition, the fox has furry paws that work like built-in snowshoes, protecting its feet from the ice and helping it keep its balance. When hunting for food, the Arctic fox relies on its sharp hearing to locate lemmings tunneling deep beneath the snow before pouncing. Finally, during icy blizzards, it curls up tightly and tucks its nose under its bushy tail like a warm blanket. Because of these clever adaptations, the Arctic fox is able to thrive in one of the coldest habitats on Earth."
+  }
+];
+
+let currentIndex = 0;
+let answers = [null, null, null, null, ""];
+let flagged = Array(QUESTIONS.length).fill(false);
+let planner = { topic: "", detail1: "", detail2: "", conclusion: "" };
+let plannerOpen = false;
+let submitted = false;
+let secondsElapsed = 0;
+let timerInterval = null;
+
+const LETTERS = ["A", "B", "C", "D"];
+
+const qGrid = document.getElementById("qGrid");
+const qNumberBadge = document.getElementById("qNumberBadge");
+const qDomainTag = document.getElementById("qDomainTag");
+const qStdTag = document.getElementById("qStdTag");
+const draftContainer = document.getElementById("draftContainer");
+const qPrompt = document.getElementById("qPrompt");
+const interactiveContainer = document.getElementById("interactiveContainer");
+const flagBtn = document.getElementById("flagBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const answeredPill = document.getElementById("answeredPill");
+const timerPill = document.getElementById("timerPill");
+const openSubmitBtn = document.getElementById("openSubmitBtn");
+const submitModal = document.getElementById("submitModal");
+const modalWarn = document.getElementById("modalWarn");
+const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+const examSection = document.getElementById("examSection");
+const resultsSection = document.getElementById("resultsSection");
+const retakeBtn = document.getElementById("retakeBtn");
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!submitted) { secondsElapsed++; timerPill.textContent = `Time: ${formatTime(secondsElapsed)}`; }
+  }, 1000);
+}
+
+function countWords(text) {
+  const cleaned = text.trim();
+  return cleaned ? cleaned.split(/\s+/).length : 0;
+}
+
+function countSentences(text) {
+  const matches = text.trim().match(/[^.!?]+[.!?]+/g);
+  return matches ? matches.length : 0;
+}
+
+function isQuestionAnswered(idx) {
+  if (QUESTIONS[idx].type === "essay") {
+    return countWords(answers[idx]) >= 15;
+  }
+  return answers[idx] !== null;
+}
+
+function updateProgress() {
+  const count = QUESTIONS.filter((_, i) => isQuestionAnswered(i)).length;
+  answeredPill.textContent = `Completed: ${count} / ${QUESTIONS.length}`;
+}
+
+function renderNavigator() {
+  qGrid.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-num-btn";
+    if (idx === currentIndex) btn.classList.add("current");
+    if (isQuestionAnswered(idx)) btn.classList.add("answered");
+    if (flagged[idx]) btn.classList.add("flagged");
+    btn.textContent = q.type === "essay" ? "5 (Essay)" : q.id;
+    btn.addEventListener("click", () => { currentIndex = idx; renderQuestion(); });
+    qGrid.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIndex];
+  qNumberBadge.textContent = `Question ${q.id} of ${QUESTIONS.length}`;
+  qDomainTag.textContent = q.domain;
+  qStdTag.textContent = q.standard;
+  qPrompt.innerHTML = q.prompt;
+
+  flagBtn.classList.toggle("active", flagged[currentIndex]);
+  flagBtn.textContent = flagged[currentIndex] ? "⚑ Flagged" : "⚑ Flag";
+
+  if (q.draftHtml) {
+    draftContainer.innerHTML = `
+      <div class="draft-box">
+        <div class="draft-label">${q.draftLabel}</div>
+        <div>${q.draftHtml}</div>
+      </div>
+    `;
+  } else {
+    draftContainer.innerHTML = "";
+  }
+
+  interactiveContainer.innerHTML = "";
+
+  if (q.type === "mc") {
+    const list = document.createElement("div");
+    list.className = "options-list";
+    q.options.forEach((optHtml, optIdx) => {
+      const label = document.createElement("label");
+      label.className = "option-label" + (answers[currentIndex] === optIdx ? " selected" : "");
+      label.innerHTML = `
+        <input type="radio" name="q_${q.id}" value="${optIdx}" ${answers[currentIndex] === optIdx ? "checked" : ""} />
+        <span class="opt-letter">${LETTERS[optIdx]}</span>
+        <span>${optHtml}</span>
+      `;
+      label.addEventListener("click", () => {
+        if (submitted) return;
+        answers[currentIndex] = optIdx;
+        updateProgress();
+        renderQuestion();
+      });
+      list.appendChild(label);
+    });
+    interactiveContainer.appendChild(list);
+  } else {
+    const checklist = document.createElement("div");
+    checklist.className = "checklist-box";
+    checklist.innerHTML = `
+      <strong>Writer's Checklist (Be sure your response includes):</strong>
+      <ul>${q.checklist.map(item => `<li>${item}</li>`).join("")}</ul>
+    `;
+    interactiveContainer.appendChild(checklist);
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "planner-toggle";
+    toggleBtn.textContent = plannerOpen ? "− Hide Graphic Organizer (Pre-Writing Plan)" : "+ Show Graphic Organizer (Pre-Writing Plan)";
+    interactiveContainer.appendChild(toggleBtn);
+
+    const plannerDiv = document.createElement("div");
+    plannerDiv.className = "planner-grid";
+    plannerDiv.style.display = plannerOpen ? "grid" : "none";
+    plannerDiv.innerHTML = `
+      <div><label>1. Topic Sentence</label><input id="planTopic" placeholder="The Arctic fox has amazing adaptations..." value="${planner.topic.replace(/"/g, '&quot;')}" /></div>
+      <div><label>2. Adaptation 1 + How It Helps</label><input id="planD1" placeholder="First, its coat..." value="${planner.detail1.replace(/"/g, '&quot;')}" /></div>
+      <div><label>3. Adaptation 2 + How It Helps</label><input id="planD2" placeholder="In addition, ..." value="${planner.detail2.replace(/"/g, '&quot;')}" /></div>
+      <div><label>4. Concluding Sentence</label><input id="planConc" placeholder="Because of these traits, ..." value="${planner.conclusion.replace(/"/g, '&quot;')}" /></div>
+    `;
+    interactiveContainer.appendChild(plannerDiv);
+
+    toggleBtn.addEventListener("click", () => {
+      plannerOpen = !plannerOpen;
+      plannerDiv.style.display = plannerOpen ? "grid" : "none";
+      toggleBtn.textContent = plannerOpen ? "− Hide Graphic Organizer (Pre-Writing Plan)" : "+ Show Graphic Organizer (Pre-Writing Plan)";
+    });
+
+    plannerDiv.querySelector("#planTopic").addEventListener("input", e => planner.topic = e.target.value);
+    plannerDiv.querySelector("#planD1").addEventListener("input", e => planner.detail1 = e.target.value);
+    plannerDiv.querySelector("#planD2").addEventListener("input", e => planner.detail2 = e.target.value);
+    plannerDiv.querySelector("#planConc").addEventListener("input", e => planner.conclusion = e.target.value);
+
+    const textarea = document.createElement("textarea");
+    textarea.className = "essay-area";
+    textarea.placeholder = "Write your informative paragraph here... (Aim for at least 5–7 complete sentences in your own words!)";
+    textarea.value = answers[currentIndex];
+    interactiveContainer.appendChild(textarea);
+
+    const stats = document.createElement("div");
+    stats.className = "writer-stats";
+    const updateStats = () => {
+      const w = countWords(textarea.value);
+      const s = countSentences(textarea.value);
+      stats.innerHTML = `<span>Words: <strong>${w}</strong></span><span>Completed Sentences: <strong>${s}</strong> (Goal: 5–7+)</span>`;
+    };
+    updateStats();
+    interactiveContainer.appendChild(stats);
+
+    textarea.addEventListener("input", () => {
+      answers[currentIndex] = textarea.value;
+      updateStats();
+      updateProgress();
+      renderNavigator();
+    });
+  }
+
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Review & Submit →" : "Next →";
+
+  updateProgress();
+  renderNavigator();
+}
+
+flagBtn.addEventListener("click", () => { if (!submitted) { flagged[currentIndex] = !flagged[currentIndex]; renderQuestion(); } });
+prevBtn.addEventListener("click", () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } });
+nextBtn.addEventListener("click", () => { if (currentIndex < QUESTIONS.length - 1) { currentIndex++; renderQuestion(); } else { openSubmitModal(); } });
+
+function openSubmitModal() {
+  const incomplete = QUESTIONS.map((q, i) => (!isQuestionAnswered(i) ? (q.type === "essay" ? "5 (Essay needs at least 15 words)" : `#${q.id}`) : null)).filter(Boolean);
+  const flaggedNums = flagged.map((f, i) => (f ? `#${i + 1}` : null)).filter(Boolean);
+  const msgs = [];
+  if (incomplete.length > 0) msgs.push(`Incomplete item(s): ${incomplete.join(", ")}.`);
+  if (flaggedNums.length > 0) msgs.push(`Flagged for review: ${flaggedNums.join(", ")}.`);
+
+  if (msgs.length > 0) { modalWarn.textContent = msgs.join(" "); modalWarn.style.display = "block"; }
+  else { modalWarn.style.display = "none"; }
+  submitModal.classList.add("open");
+}
+
+openSubmitBtn.addEventListener("click", openSubmitModal);
+cancelSubmitBtn.addEventListener("click", () => submitModal.classList.remove("open"));
+submitModal.addEventListener("click", (e) => { if (e.target === submitModal) submitModal.classList.remove("open"); });
+confirmSubmitBtn.addEventListener("click", () => { submitModal.classList.remove("open"); finalizeExam(); });
+
+function finalizeExam() {
+  submitted = true;
+  clearInterval(timerInterval);
+
+  const mcQuestions = QUESTIONS.filter(q => q.type === "mc");
+  let mcScore = 0;
+  mcQuestions.forEach((q, idx) => { if (answers[idx] === q.correct) mcScore++; });
+
+  const pct = Math.round((mcScore / mcQuestions.length) * 100);
+  document.getElementById("scoreBig").textContent = `Revision: ${mcScore} / ${mcQuestions.length} (${pct}%)`;
+  document.getElementById("perfBadge").textContent =
+    mcScore === 4 ? "Revision Master! Now score the Essay below using the NJSLA Rubric." :
+    mcScore >= 3 ? "Strong Revision Skills! Score the Essay below using the NJSLA Rubric." :
+    "Review the Revision Answer Key & Score the Essay below.";
+  document.getElementById("timeTakenText").textContent = `Time Taken: ${formatTime(secondsElapsed)}`;
+
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+  mcQuestions.forEach((q, idx) => {
+    const userAns = answers[idx];
+    const isCorrect = userAns === q.correct;
+    const card = document.createElement("div");
+    card.className = `review-card ${isCorrect ? "correct" : "incorrect"}`;
+
+    const userText = userAns === null
+      ? "<em>Not answered</em>"
+      : `<strong>${LETTERS[userAns]}.</strong> ${q.options[userAns]}`;
+    const correctText = `<strong>${LETTERS[q.correct]}.</strong> ${q.options[q.correct]}`;
+
+    card.innerHTML = `
+      <div class="q-header" style="margin-bottom:12px; padding-bottom:10px;">
+        <div class="q-meta">
+          <span class="q-badge">Question ${q.id}</span>
+          <span class="domain-tag">${q.domain}</span>
+          <span class="std-tag">${q.standard}</span>
+        </div>
+        <span class="status-tag ${isCorrect ? "correct" : "incorrect"}">
+          ${isCorrect ? "✓ Correct" : "✗ Incorrect"}
+        </span>
+      </div>
+      <div class="draft-box" style="margin-bottom:12px;"><div class="draft-label">${q.draftLabel}</div><div>${q.draftHtml}</div></div>
+      <div class="q-prompt" style="font-size:15.5px; margin-bottom:12px;">${q.prompt}</div>
+      <div class="review-answers">
+        <div class="ans-box ${isCorrect ? "right" : "wrong"}">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px;">YOUR ANSWER</div>
+          <div>${userText}</div>
+        </div>
+        <div class="ans-box right">
+          <div style="font-size:12px; font-weight:700; color:var(--success); margin-bottom:4px;">CORRECT ANSWER</div>
+          <div>${correctText}</div>
+        </div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> ${q.explanation}</div>
+    `;
+    reviewList.appendChild(card);
+  });
+
+  const essayQ = QUESTIONS[4];
+  const studentEssay = answers[4].trim();
+  const essayReviewContainer = document.getElementById("essayReviewContainer");
+  essayReviewContainer.innerHTML = `
+    <div class="review-card essay">
+      <div class="q-header" style="margin-bottom:12px; padding-bottom:10px;">
+        <div class="q-meta">
+          <span class="q-badge">Question 5 • Extended Writing</span>
+          <span class="domain-tag">${essayQ.domain}</span>
+          <span class="std-tag">${essayQ.standard}</span>
+        </div>
+        <span class="status-tag essay">${countWords(studentEssay)} words • ${countSentences(studentEssay)} sentences</span>
+      </div>
+
+      <div style="font-size:15px; margin-bottom:10px;">${essayQ.prompt}</div>
+
+      <div style="font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Student's Written Response</div>
+      <div class="student-essay-box">${studentEssay ? studentEssay.replace(/</g, "&lt;") : "<em>No essay response entered.</em>"}</div>
+
+      <div style="font-size:15px; font-weight:700; margin-top:16px;">Grade 4 NJSLA Informative Writing Rubric (Parent / Teacher Self-Score)</div>
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>NJSLS Criterion</th>
+            <th>What to Look For (Level 4 — Strong)</th>
+            <th style="width:120px;">Score (1–4)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Topic &amp; Focus</strong><br><span class="std-tag">W.4.2.A</span></td>
+            <td>Clearly introduces the Arctic fox and its tundra survival adaptations in a strong opening sentence.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+          <tr>
+            <td><strong>Facts &amp; Explanations</strong><br><span class="std-tag">W.4.2.B</span></td>
+            <td>Accurately explains at least 2–3 adaptations from the fact sheet in the student's own words.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+          <tr>
+            <td><strong>Transitions, Vocabulary &amp; Conclusion</strong><br><span class="std-tag">W.4.2.C–E</span></td>
+            <td>Uses linking phrases, precise science words (<em>camouflage, adaptation, tundra</em>), and a clear closing sentence.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+          <tr>
+            <td><strong>Conventions &amp; Grammar</strong><br><span class="std-tag">L.4.1–2</span></td>
+            <td>Complete sentences (no fragments/run-ons), accurate spelling, capitalization, and punctuation.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="text-align:right; font-size:15px; font-weight:800; color:var(--primary-dark);" id="rubricTotal">Essay Rubric Total: 12 / 16</div>
+
+      <div class="model-essay">
+        <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Exemplar Level-4 Model Response (For Comparison)</div>
+        <div>${essayQ.modelEssay}</div>
+      </div>
+    </div>
+  `;
+
+  const selects = essayReviewContainer.querySelectorAll("[data-rubric]");
+  const updateRubricTotal = () => {
+    let sum = 0;
+    selects.forEach(s => sum += Number(s.value));
+    document.getElementById("rubricTotal").textContent = `Essay Rubric Total: ${sum} / 16`;
+  };
+  selects.forEach(s => s.addEventListener("change", updateRubricTotal));
+
+  examSection.style.display = "none";
+  resultsSection.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+retakeBtn.addEventListener("click", () => {
+  currentIndex = 0;
+  answers = [null, null, null, null, ""];
+  flagged = Array(QUESTIONS.length).fill(false);
+  planner = { topic: "", detail1: "", detail2: "", conclusion: "" };
+  plannerOpen = false;
+  submitted = false;
+  secondsElapsed = 0;
+  timerPill.textContent = "Time: 00:00";
+  resultsSection.style.display = "none";
+  examSection.style.display = "block";
+  renderQuestion();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderQuestion();
+startTimer();
+</script>
+</body>
+</html>

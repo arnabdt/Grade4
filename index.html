@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grade 4 Practice Exams Hub — NJSLA, Perennial Math &amp; CML</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --border: #dce3ee;
+    --text: #0f172a;
+    --muted: #5b6b82;
+    --radius: 14px;
+    --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f766e 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+  }
+  .hero-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
+  .hero p { margin: 0; font-size: 14px; color: #e0e7ff; }
+
+  .container { max-width: 1060px; margin: 20px auto 52px; padding: 0 16px; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: #6366f1; }
+  .tab-btn.active {
+    background: #1e1b4b;
+    border-color: #1e1b4b;
+    color: #fff;
+  }
+  .search-input {
+    padding: 9px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    font-size: 14px;
+    min-width: 220px;
+    background: var(--surface);
+  }
+  @media (max-width: 640px) {
+    .search-input { width: 100%; }
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .exam-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+  .exam-card:hover {
+    transform: translateY(-2px);
+    border-color: #818cf8;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cat-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .date-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f1f5f9;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #0f172a;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+  }
+  .launch-link {
+    font-weight: 800;
+    color: #4338ca;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Grade 4 • Interactive Practice Portal</div>
+    <h1>4th Grade Math &amp; ELA Practice Exams</h1>
+    <p>Tap any exam below on iPad, mobile, or desktop — timers, scratchpads, and step-by-step solutions built in.</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="toolbar">
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-cat="all" type="button">All (26)</button>
+      <button class="tab-btn" data-cat="njsla-math" type="button">NJSLA Math (10)</button>
+      <button class="tab-btn" data-cat="njsla-ela" type="button">NJSLA ELA (7)</button>
+      <button class="tab-btn" data-cat="perennial" type="button">Perennial Math (5)</button>
+      <button class="tab-btn" data-cat="cml" type="button">Continental Math (4)</button>
+    </div>
+    <input class="search-input" id="searchInput" type="search" placeholder="Filter by date or title..." />
+  </div>
+
+  <div class="cards-grid" id="cardsGrid"></div>
+</main>
+
+<script>
+const EXAMS = [
+  {
+    "title": "Continental Mathematics League (CML) Grade 4 \u2014 6-Question Meet (Dec 21, 2026)",
+    "date": "2026-12-21",
+    "path": "continental-mathematics/2026-12-21/cml_grade4_meet_6q.html",
+    "filename": "cml_grade4_meet_6q.html",
+    "questions": 6,
+    "has_essay": false,
+    "category": "cml",
+    "category_label": "Continental Math",
+    "color": "#991b1b",
+    "soft": "#fef2f2"
+  },
+  {
+    "title": "Grade 4 NJSLA Mathematics Challenge Exam \u2014 Set 10 (Dec 20, 2026)",
+    "date": "2026-12-20",
+    "path": "NJSLA/2026-12-20/njsla_grade4_math_exam_set10.html",
+    "filename": "njsla_grade4_math_exam_set10.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "njsla-math",
+    "category_label": "NJSLA Math",
+    "color": "#4338ca",
+    "soft": "#eef2ff"
+  },
+  {
+    "title": "Grade 4 NJSLA Mathematics Challenge Exam \u2014 Set 9 (Dec 20, 2026)",
+    "date": "2026-12-20",
+    "path": "NJSLA/2026-12-20/njsla_grade4_math_exam.html",
+    "filename": "njsla_grade4_math_exam.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "njsla-math",
+    "category_label": "NJSLA Math",
+    "color": "#4338ca",
+    "soft": "#eef2ff"
+  },
+  {
+    "title": "Grade 4 NJSLA ELA Full Unit Exam \u2014 Set 7 (Dec 20, 2026)",
+    "date": "2026-12-20",
+    "path": "NJSLA/2026-12-20/njsla_grade4_ela_exam.html",
+    "filename": "njsla_grade4_ela_exam.html",
+    "questions": 7,
+    "has_essay": true,
+    "category": "njsla-ela",
+    "category_label": "NJSLA ELA",
+    "color": "#be123c",
+    "soft": "#fff1f2"
+  },
+  {
+    "title": "Grade 4 NJSLA Mathematics Challenge Exam \u2014 Set 8 (Dec 19, 2026)",
+    "date": "2026-12-19",
+    "path": "NJSLA/2026-12-19/njsla_grade4_math_exam_set8.html",
+    "filename": "njsla_grade4_math_exam_set8.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "njsla-math",
+    "category_label": "NJSLA Math",
+    "color": "#4338ca",
+    "soft": "#eef2ff"
+  },
+  {
+    "title": "Grade 4 NJSLA Mathematics Challenge Exam \u2014 Set 7 (Dec 19, 2026)",
+    "date": "2026-12-19",
+    "path": "NJSLA/2026-12-19/njsla_grade4_math_exam.html",
+    "filename": "njsla_grade4_math_exam.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "njsla-math",
+    "category_label": "NJSLA Math",
+    "color": "#4338ca",
+    "soft": "#eef2ff"
+  },
+  {
+    "title": "Grade 4 NJSLA ELA Full Unit Exam \u2014 Set 6 (Dec 19, 2026)",
+    "date": "2026-12-19",
+    "path": "NJSLA/2026-12-19/njsla_grade4_ela_exam.html",
+    "filename": "njsla_grade4_ela_exam.html",
+    "questions": 7,
+    "has_essay": true,
+    "category": "njsla-ela",
+    "category_label": "NJSLA ELA",
+    "color": "#be123c",
+    "soft": "#fff1f2"
+  },
+  {
+    "title": "Grade 4 NJSLA Mathematics Challenge Exam \u2014 Set 6 (Dec 18, 2026)",
+    "date": "2026-12-18",
+    "path": "NJSLA/2026-12-18/njsla_grade4_math_exam.html",
+    "filename": "njsla_grade4_math_exam.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "njsla-math",
+    "category_label": "NJSLA Math",
+    "color": "#4338ca",
+    "soft": "#eef2ff"
+  },
+  {
+    "title": "Continental Mathematics League (CML) Grade 4 \u2014 Final 5-Question Prep Set 2 (Dec 17, 2026)",
+    "date": "2026-12-17",
+    "path": "continental-mathematics/2026-12-17/cml_grade4_final_prep_5q_set2.html",
+    "filename": "cml_grade4_final_prep_5q_set2.html",
+    "questions": 5,
+    "has_essay": false,
+    "category": "cml",
+    "category_label": "Continental Math",
+    "color": "#991b1b",
+    "soft": "#fef2f2"
+  },
+  {
+    "title": "Continental Mathematics League (CML) Grade 4 \u2014 Final 5-Question Prep (Dec 17, 2026)",
+    "date": "2026-12-17",
+    "path": "continental-mathematics/2026-12-17/cml_grade4_final_prep_5q.html",
+    "filename": "cml_grade4_final_prep_5q.html",
+    "questions": 5,
+    "has_essay": false,
+    "category": "cml",
+    "category_label": "Continental Math",
+    "color": "#991b1b",
+    "soft": "#fef2f2"
+  },
+  {
+    "title": "Continental Mathematics League (CML) Grade 4 Sample Exam \u2014 E4 & P4 (Dec 16, 2026)",
+    "date": "2026-12-16",
+    "path": "continental-mathematics/2026-12-16/cml_grade4_sample_exam.html",
+    "filename": "cml_grade4_sample_exam.html",
+    "questions": 12,
+    "has_essay": false,
+    "category": "cml",
+    "category_label": "Continental Math",
+    "color": "#991b1b",
+    "soft": "#fef2f2"
+  },
+  {
+    "title": "Perennial Math Grade 4 \u2014 Final 6-Question Competition Prep (Dec 9, 2026)",
+    "date": "2026-12-09",
+    "path": "perennialmath/2026-12-09/perennialmath_grade4_final_prep_6q.html",
+    "filename": "perennialmath_grade4_final_prep_6q.html",
+    "questions": 6,
+    "has_essay": false,
+    "category": "perennial",
+    "category_label": "Perennial Math",
+    "color": "#0f766e",
+    "soft": "#f0fdfa"
+  },
+  {
+    "title": "Perennial Math Grade 4 Sample Test \u2014 Set 4 (Dec 8, 2026)",
+    "date": "2026-12-08",
+    "path": "perennialmath/2026-12-08/perennialmath_grade4_sample_exam_set4.html",
+    "filename": "perennialmath_grade4_sample_exam_set4.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "perennial",
+    "category_label": "Perennial Math",
+    "color": "#0f766e",
+    "soft": "#f0fdfa"
+  },
+  {
+    "title": "Perennial Math Grade 4 Sample Test \u2014 Set 3 (Dec 7, 2026)",
+    "date": "2026-12-07",
+    "path": "perennialmath/2026-12-07/perennialmath_grade4_sample_exam_set3.html",
+    "filename": "perennialmath_grade4_sample_exam_set3.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "perennial",
+    "category_label": "Perennial Math",
+    "color": "#0f766e",
+    "soft": "#f0fdfa"
+  },
+  {
+    "title": "Perennial Math Grade 4 Sample Test \u2014 Set 2 (Dec 6, 2026)",
+    "date": "2026-12-06",
+    "path": "perennialmath/2026-12-06/perennialmath_grade4_sample_exam_set2.html",
+    "filename": "perennialmath_grade4_sample_exam_set2.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "perennial",
+    "category_label": "Perennial Math",
+    "color": "#0f766e",
+    "soft": "#f0fdfa"
+  },
+  {
+    "title": "Perennial Math Grade 4 Sample Test \u2014 Rookie Division (Dec 6, 2026)",
+    "date": "2026-12-06",
+    "path": "perennialmath/2026-12-06/perennialmath_grade4_sample_exam.html",
+    "filename": "perennialmath_grade4_sample_exam.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "perennial",
+    "category_label": "Perennial Math",
+    "color": "#0f766e",
+    "soft": "#f0fdfa"
+  },
+  {
+    "title": "Grade 4 NJSLA ELA Writing & Revision Exam \u2014 Set 5 (Dec 6, 2026)",
+    "date": "2026-12-06",
+    "path": "NJSLA/2026-12-06/njsla_grade4_ela_exam.html",
+    "filename": "njsla_grade4_ela_exam.html",
+    "questions": 5,
+    "has_essay": true,
+    "category": "njsla-ela",
+    "category_label": "NJSLA ELA",
+    "color": "#be123c",
+    "soft": "#fff1f2"
+  },
+  {
+    "title": "Grade 4 NJSLA Mathematics Challenge Exam \u2014 Set 5 (Nov 30, 2026)",
+    "date": "2026-11-30",
+    "path": "NJSLA/2026-11-30/njsla_grade4_math_exam.html",
+    "filename": "njsla_grade4_math_exam.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "njsla-math",
+    "category_label": "NJSLA Math",
+    "color": "#4338ca",
+    "soft": "#eef2ff"
+  },
+  {
+    "title": "Grade 4 NJSLA Mathematics Challenge Exam \u2014 Set 4 (Nov 29, 2026)",
+    "date": "2026-11-29",
+    "path": "NJSLA/2026-11-29/njsla_grade4_math_exam.html",
+    "filename": "njsla_grade4_math_exam.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "njsla-math",
+    "category_label": "NJSLA Math",
+    "color": "#4338ca",
+    "soft": "#eef2ff"
+  },
+  {
+    "title": "Grade 4 NJSLA ELA Writing & Revision Exam \u2014 Set 4 (Nov 29, 2026)",
+    "date": "2026-11-29",
+    "path": "NJSLA/2026-11-29/njsla_grade4_ela_exam.html",
+    "filename": "njsla_grade4_ela_exam.html",
+    "questions": 5,
+    "has_essay": true,
+    "category": "njsla-ela",
+    "category_label": "NJSLA ELA",
+    "color": "#be123c",
+    "soft": "#fff1f2"
+  },
+  {
+    "title": "Grade 4 NJSLA Mathematics Challenge Exam \u2014 Set 3 (Nov 28, 2026)",
+    "date": "2026-11-28",
+    "path": "NJSLA/2026-11-28/njsla_grade4_math_exam.html",
+    "filename": "njsla_grade4_math_exam.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "njsla-math",
+    "category_label": "NJSLA Math",
+    "color": "#4338ca",
+    "soft": "#eef2ff"
+  },
+  {
+    "title": "Grade 4 NJSLA ELA Challenge Exam \u2014 Set 3 (Nov 28, 2026)",
+    "date": "2026-11-28",
+    "path": "NJSLA/2026-11-28/njsla_grade4_ela_exam.html",
+    "filename": "njsla_grade4_ela_exam.html",
+    "questions": 5,
+    "has_essay": false,
+    "category": "njsla-ela",
+    "category_label": "NJSLA ELA",
+    "color": "#be123c",
+    "soft": "#fff1f2"
+  },
+  {
+    "title": "Grade 4 NJSLA Mathematics Practice Exam \u2014 Set 2 (Nov 27, 2026)",
+    "date": "2026-11-27",
+    "path": "NJSLA/2026-11-27/njsla_grade4_math_exam.html",
+    "filename": "njsla_grade4_math_exam.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "njsla-math",
+    "category_label": "NJSLA Math",
+    "color": "#4338ca",
+    "soft": "#eef2ff"
+  },
+  {
+    "title": "Grade 4 NJSLA English Language Arts Sample Exam \u2014 Set 2 (Nov 27, 2026)",
+    "date": "2026-11-27",
+    "path": "NJSLA/2026-11-27/njsla_grade4_ela_exam.html",
+    "filename": "njsla_grade4_ela_exam.html",
+    "questions": 5,
+    "has_essay": false,
+    "category": "njsla-ela",
+    "category_label": "NJSLA ELA",
+    "color": "#be123c",
+    "soft": "#fff1f2"
+  },
+  {
+    "title": "Grade 4 NJSLA Mathematics Practice Exam",
+    "date": "2026-11-26",
+    "path": "NJSLA/2026-11-26/njsla_grade4_math_exam.html",
+    "filename": "njsla_grade4_math_exam.html",
+    "questions": 15,
+    "has_essay": false,
+    "category": "njsla-math",
+    "category_label": "NJSLA Math",
+    "color": "#4338ca",
+    "soft": "#eef2ff"
+  },
+  {
+    "title": "Grade 4 NJSLA English Language Arts Sample Exam",
+    "date": "2026-11-26",
+    "path": "NJSLA/2026-11-26/njsla_grade4_ela_exam.html",
+    "filename": "njsla_grade4_ela_exam.html",
+    "questions": 5,
+    "has_essay": false,
+    "category": "njsla-ela",
+    "category_label": "NJSLA ELA",
+    "color": "#be123c",
+    "soft": "#fff1f2"
+  }
+];
+
+let activeCat = "all";
+let query = "";
+const grid = document.getElementById("cardsGrid");
+const tabs = document.querySelectorAll(".tab-btn");
+const searchInput = document.getElementById("searchInput");
+
+function render() {
+  const q = query.trim().toLowerCase();
+  const list = EXAMS.filter(e => {
+    if (activeCat !== "all" && e.category !== activeCat) return false;
+    if (!q) return true;
+    return e.title.toLowerCase().includes(q) || e.date.includes(q) || e.category_label.toLowerCase().includes(q);
+  });
+
+  if (list.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px; color:#5b6b82;">No matching exams found.</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(e => `
+    <a class="exam-card" href="${e.path}">
+      <div>
+        <div class="card-top">
+          <span class="cat-pill" style="background:${e.soft}; color:${e.color};">${e.category_label}</span>
+          <span class="date-pill">${e.date}</span>
+        </div>
+        <h2 class="card-title">${e.title}</h2>
+      </div>
+      <div class="card-footer">
+        <span>${e.questions} Questions${e.has_essay ? " (incl. Writing)" : ""}</span>
+        <span class="launch-link">Start Exam &rarr;</span>
+      </div>
+    </a>
+  `).join("");
+}
+
+tabs.forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeCat = btn.dataset.cat;
+    tabs.forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+});
+
+searchInput.addEventListener("input", () => {
+  query = searchInput.value;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

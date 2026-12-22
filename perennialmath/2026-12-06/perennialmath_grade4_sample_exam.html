@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Perennial Math Grade 4 Sample Test — Rookie Division (Dec 6, 2026)</title>
+<style>
+  :root {
+    --bg: #f4f8f6;
+    --surface: #ffffff;
+    --surface-alt: #f8faf9;
+    --border: #d5e2dc;
+    --text: #162922;
+    --muted: #52685f;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-soft: #f0fdfa;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(15, 42, 34, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #0b3b36;
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 12px rgba(11, 59, 54, 0.24);
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    background: #5eead4;
+    color: #0b3b36;
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  .brand p { margin: 0; font-size: 12px; color: #99f6e4; }
+  .topbar-stats { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+  .pill { background: rgba(255, 255, 255, 0.14); padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+  .pill.overtime { background: #d97706; color: #fff; }
+
+  .container { max-width: 1080px; margin: 22px auto 48px; padding: 0 18px; }
+
+  .intro-card {
+    background: var(--surface);
+    border: 1px solid #99f6e4;
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .intro-card strong { color: var(--text); }
+
+  .exam-grid { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 820px) { .exam-grid { grid-template-columns: 1fr; } }
+
+  .nav-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 84px;
+  }
+  .nav-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin: 0 0 12px; }
+  .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+  .q-num-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 13px;
+    height: 36px;
+    border-radius: 9px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s ease;
+  }
+  .q-num-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .q-num-btn.current {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.32);
+  }
+  .q-num-btn.answered:not(.current) { background: #ccfbf1; border-color: #5eead4; color: #115e59; }
+  .q-num-btn.flagged::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--warn);
+  }
+
+  .legend { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--border); margin-bottom: 14px; }
+  .legend-row { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+  .dot-current { background: var(--primary); }
+  .dot-answered { background: #ccfbf1; border: 1px solid #5eead4; }
+  .dot-flagged { background: var(--warn); border-radius: 50%; width: 9px; height: 9px; margin-left: 1px; }
+
+  .progress-track { height: 8px; background: #e2ebe7; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0f766e, #2dd4bf); transition: width 0.25s ease; }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+  }
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-badge { background: var(--primary-soft); color: var(--primary-dark); font-weight: 800; font-size: 13px; padding: 5px 11px; border-radius: 8px; border: 1px solid #99f6e4; }
+  .domain-tag { background: #f1f5f4; color: #2b443c; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; }
+  .std-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+
+  .flag-btn { background: var(--surface-alt); border: 1.5px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .flag-btn:hover { border-color: var(--warn); color: var(--warn); }
+  .flag-btn.active { background: var(--warn-soft); border-color: var(--warn); color: #92400e; }
+
+  .q-prompt { font-size: 18px; font-weight: 600; margin: 0 0 18px; color: #0f241d; }
+
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-size: 0.85em; line-height: 1.05; }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+  .frac .den { padding: 1px 3px 0; }
+
+  .q-visual {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 0 0 20px;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+  }
+  .q-visual svg { max-width: 100%; height: auto; }
+
+  .options-list { display: flex; flex-direction: column; gap: 11px; }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+    font-size: 16px;
+  }
+  .option-label:hover { border-color: #5eead4; background: #f5fefe; }
+  .option-label.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .option-label input[type="radio"] { display: none; }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--muted);
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .option-label.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .scratch-wrap { margin-top: 18px; border-top: 1px dashed var(--border); padding-top: 14px; }
+  .scratch-toggle { background: none; border: none; color: var(--primary); font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; }
+  .scratch-area {
+    width: 100%;
+    margin-top: 8px;
+    min-height: 82px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    resize: vertical;
+    background: #fbfffe;
+  }
+
+  .q-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+  .btn { border: none; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+  .btn-secondary { background: #e2ebe7; color: #162922; }
+  .btn-secondary:hover:not(:disabled) { background: #cbdcd5; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-submit { background: #15803d; color: #fff; width: 100%; padding: 12px 16px; font-size: 15px; }
+  .btn-submit:hover { background: #166534; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(11, 42, 34, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 24px; box-shadow: 0 20px 50px rgba(11, 42, 34, 0.28); }
+  .modal h2 { margin: 0 0 10px; font-size: 20px; }
+  .modal p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .modal-warn { background: var(--warn-soft); border: 1px solid #fcd34d; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  #resultsSection { display: none; }
+
+  .score-hero {
+    background: linear-gradient(135deg, #0b3b36 0%, #0f766e 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow);
+  }
+  .score-big { font-size: 46px; font-weight: 800; line-height: 1.1; }
+  .perf-pill { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; background: rgba(255, 255, 255, 0.18); }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .domain-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 22px; box-shadow: var(--shadow); }
+  .domain-card h2 { margin: 0 0 14px; font-size: 17px; }
+  .domain-row { display: grid; grid-template-columns: 240px 1fr 70px; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+  @media (max-width: 640px) { .domain-row { grid-template-columns: 1fr; gap: 4px; } }
+  .bar-bg { height: 12px; background: #e2ebe7; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .review-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .review-card.correct { border-left-color: var(--success); }
+  .review-card.incorrect { border-left-color: var(--danger); }
+
+  .status-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .status-tag.correct { background: var(--success-soft); color: var(--success); }
+  .status-tag.incorrect { background: var(--danger-soft); color: var(--danger); }
+
+  .review-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; font-size: 14px; }
+  .ans-box { padding: 10px 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
+  .ans-box.right { background: var(--success-soft); border-color: #bbf7d0; }
+  .ans-box.wrong { background: var(--danger-soft); border-color: #fecaca; }
+  .explanation { background: #f8faf9; border: 1px solid #d5e2dc; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #2b443c; }
+
+  @media print {
+    .topbar, .hero-actions, .nav-panel, #examSection { display: none !important; }
+    #resultsSection { display: block !important; }
+    .review-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">ROOKIE • GR 3–4</div>
+      <div>
+        <h1>Perennial Math — Grade 4 Sample Individual Test (Dec 6, 2026)</h1>
+        <p>Individual Event Format • 15 Competition Problems • 30-Minute Target • No Calculators</p>
+      </div>
+    </div>
+    <div class="topbar-stats">
+      <div class="pill" id="answeredPill">Answered: 0 / 15</div>
+      <div class="pill" id="timerPill">Time: 00:00 / 30:00</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="examSection">
+    <div class="intro-card">
+      <strong>Perennial Math Competition Instructions:</strong> Solve all <strong>15 questions</strong> modeled after the official <strong>Perennial Math Rookie Division (Grades 3–4) Individual Event</strong> (30-minute target, no calculators). Look for clever shortcuts, number patterns, and careful wording!
+      <strong>Answers and step-by-step competition solutions stay hidden until you click Final Submit.</strong>
+    </div>
+
+    <div class="exam-grid">
+      <aside class="nav-panel">
+        <h2 class="nav-title">Question Navigator</h2>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="q-grid" id="qGrid"></div>
+
+        <div class="legend">
+          <div class="legend-row"><span class="dot dot-current"></span> Current question</div>
+          <div class="legend-row"><span class="dot dot-answered"></span> Answered</div>
+          <div class="legend-row"><span class="dot dot-flagged"></span> Flagged for review</div>
+        </div>
+
+        <button class="btn btn-submit" id="openSubmitBtn" type="button">Final Submit Test</button>
+      </aside>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-meta">
+            <span class="q-badge" id="qNumberBadge">Question 1 of 15</span>
+            <span class="domain-tag" id="qDomainTag"></span>
+            <span class="std-tag" id="qStdTag"></span>
+          </div>
+          <button class="flag-btn" id="flagBtn" type="button">⚑ Flag for Review</button>
+        </div>
+
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="q-visual" id="qVisual" style="display:none;"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="scratch-wrap">
+          <button class="scratch-toggle" id="scratchToggle" type="button">+ Show Scratchpad (Recommended)</button>
+          <textarea class="scratch-area" id="scratchArea" style="display:none;" placeholder="Work out your competition strategy here..."></textarea>
+        </div>
+
+        <div class="q-footer">
+          <button class="btn btn-secondary" id="prevBtn" type="button">← Previous</button>
+          <button class="btn btn-primary" id="nextBtn" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultsSection">
+    <div class="score-hero">
+      <div>
+        <div style="font-size:13px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; font-weight:700;">
+          Perennial Math Sample Test Submitted — Solutions Unlocked
+        </div>
+        <div class="score-big" id="scoreBig">0 / 15 (0%)</div>
+        <div class="perf-pill" id="perfBadge"></div>
+        <div style="margin-top:8px; font-size:14px; opacity:0.9;" id="timeTakenText"></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print Report</button>
+        <button class="btn btn-primary" id="retakeBtn" type="button" style="background:#fff; color:#0b3b36;">Retake Test</button>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <h2>Performance by Perennial Math Topic</h2>
+      <div id="domainBreakdown"></div>
+    </div>
+
+    <h2 style="margin: 0 0 14px; font-size: 20px;">Question-by-Question Answer Key &amp; Competition Solutions</h2>
+    <div id="reviewList"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="submitModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Submit Final Test?</h2>
+    <p>Once you submit, your answers will be locked and your score, correct answers, and step-by-step competition explanations will be revealed.</p>
+    <div class="modal-warn" id="modalWarn" style="display:none;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelSubmitBtn" type="button">Go Back &amp; Review</button>
+      <button class="btn btn-submit" id="confirmSubmitBtn" type="button" style="width:auto;">Confirm Final Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+
+const QUESTIONS = [
+  {
+    id: 1,
+    domain: "Number Theory & Remainders",
+    topic: "Remainders & LCM",
+    prompt: "Maya has a collection of marbles. When she puts them in piles of <strong>4</strong>, she has <strong>3</strong> marbles left over. When she puts them in piles of <strong>5</strong>, she has <strong>4</strong> marbles left over. What is the <strong>least</strong> number of marbles Maya can have?",
+    options: [
+      "14 marbles",
+      "19 marbles",
+      "23 marbles",
+      "39 marbles"
+    ],
+    correct: 1,
+    explanation: "Notice that in both cases, Maya is <strong>1 marble short</strong> of making complete piles (3 is 1 less than 4, and 4 is 1 less than 5). The least common multiple of 4 and 5 is 20, so subtract 1: 20 &minus; 1 = <strong>19 marbles</strong>. Check: 19 &divide; 4 = 4 R 3, and 19 &divide; 5 = 3 R 4."
+  },
+  {
+    id: 2,
+    domain: "Geometry & Measurement",
+    topic: "Area & Perimeter",
+    prompt: "A large square is made of <strong>9 equal smaller squares</strong> (a 3 &times; 3 grid). The area of the entire large square is <strong>36 cm&sup2;</strong>. What is the <strong>perimeter</strong> of the shaded region shown below?",
+    visual: `
+      <svg width="210" height="210" viewBox="0 0 210 210" aria-label="3 by 3 square grid with an L-shaped region of 5 small squares shaded">
+        <!-- Grid origin (15, 15), each small square 60x60 -->
+        <!-- Shaded L-shape: left column (3) + bottom row (2 more) -->
+        <rect x="15" y="15" width="60" height="60" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+        <rect x="15" y="75" width="60" height="60" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+        <rect x="15" y="135" width="60" height="60" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+        <rect x="75" y="135" width="60" height="60" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+        <rect x="135" y="135" width="60" height="60" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+        <!-- Unshaded squares -->
+        <rect x="75" y="15" width="60" height="60" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="135" y="15" width="60" height="60" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="75" y="75" width="60" height="60" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="135" y="75" width="60" height="60" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+        <!-- Bold outline around shaded L-shape -->
+        <path d="M 15 15 L 75 15 L 75 135 L 195 135 L 195 195 L 15 195 Z" fill="none" stroke="#0b3b36" stroke-width="3.5"/>
+      </svg>
+    `,
+    options: [
+      "12 cm",
+      "20 cm",
+      "24 cm",
+      "36 cm"
+    ],
+    correct: 2,
+    explanation: "Since the large square has area 36 cm&sup2;, its side length is 6 cm (6 &times; 6 = 36). Each small square has side length 6 &divide; 3 = 2 cm. Counting around the outside of the shaded L-shape gives <strong>12 small-square edges</strong> (3 left + 3 bottom + 1 right + 2 inner top + 2 inner right + 1 top = 12). Perimeter = 12 &times; 2 cm = <strong>24 cm</strong>."
+  },
+  {
+    id: 3,
+    domain: "Counting & Combinatorics",
+    topic: "Counting Shapes",
+    prompt: "How many <strong>rectangles of any size</strong> (including squares) are in the <strong>2 &times; 3 grid</strong> shown below?",
+    visual: `
+      <svg width="260" height="170" viewBox="0 0 260 170" aria-label="2 by 3 grid of rectangles">
+        <rect x="20" y="20" width="220" height="130" fill="#f0fdfa" stroke="#0f766e" stroke-width="3"/>
+        <line x1="20" y1="85" x2="240" y2="85" stroke="#0f766e" stroke-width="2.5"/>
+        <line x1="93.3" y1="20" x2="93.3" y2="150" stroke="#0f766e" stroke-width="2.5"/>
+        <line x1="166.7" y1="20" x2="166.7" y2="150" stroke="#0f766e" stroke-width="2.5"/>
+      </svg>
+    `,
+    options: [
+      "12 rectangles",
+      "15 rectangles",
+      "18 rectangles",
+      "24 rectangles"
+    ],
+    correct: 2,
+    explanation: "Count systematically by size (rows &times; columns): 1&times;1 gives 6; 1&times;2 gives 4; 1&times;3 gives 2; 2&times;1 gives 3; 2&times;2 gives 2; and 2&times;3 gives 1. Total = 6 + 4 + 2 + 3 + 2 + 1 = <strong>18 rectangles</strong>. (Shortcut: 3 vertical choices &times; 6 horizontal choices = 18.)"
+  },
+  {
+    id: 4,
+    domain: "Money, Rates & Percents",
+    topic: "Profit & Unit Price",
+    prompt: "Sam bought <strong>12 pencils</strong> at <strong>35 cents each</strong>. If Sam sells all 12 pencils for the same price, how much must he charge for <strong>each pencil</strong> in order to make a <strong>$1.80 profit</strong>?",
+    options: [
+      "45 cents ($0.45)",
+      "50 cents ($0.50)",
+      "55 cents ($0.55)",
+      "60 cents ($0.60)"
+    ],
+    correct: 1,
+    explanation: "To make $1.80 (180 cents) total profit across 12 pencils, Sam needs 180 &divide; 12 = 15 cents of profit on each pencil. Add that to his cost: 35&cent; + 15&cent; = <strong>50 cents ($0.50)</strong> per pencil. Check: Cost = $4.20, Sales = 12 &times; $0.50 = $6.00, Profit = $1.80."
+  },
+  {
+    id: 5,
+    domain: "Averages & Number Patterns",
+    topic: "Mean of a Sequence",
+    prompt: "Find the <strong>average</strong> (mean) of all the whole numbers between <strong>1 and 100</strong> that end in the digit <strong>7</strong>.",
+    options: [
+      "47",
+      "50",
+      "52",
+      "57"
+    ],
+    correct: 2,
+    explanation: "The numbers are 7, 17, 27, 37, 47, 57, 67, 77, 87, and 97. Because they are evenly spaced (increasing by 10 each time), the average is simply the average of the first and last numbers: (7 + 97) &divide; 2 = 104 &divide; 2 = <strong>52</strong>."
+  },
+  {
+    id: 6,
+    domain: "Money, Rates & Percents",
+    topic: "Constant Rate",
+    prompt: "A water tank starts with <strong>65 liters</strong> of water. For every minute a pump runs, the amount of water increases by <strong>6 liters</strong>. How many <strong>minutes</strong> will it take for the tank to hold <strong>149 liters</strong>?",
+    options: [
+      "12 minutes",
+      "14 minutes",
+      "16 minutes",
+      "24 minutes"
+    ],
+    correct: 1,
+    explanation: "First find how much water must be added: 149 &minus; 65 = 84 liters. Divide by the rate of 6 liters per minute: 84 &divide; 6 = <strong>14 minutes</strong>."
+  },
+  {
+    id: 7,
+    domain: "Money, Rates & Percents",
+    topic: "Percent Discount",
+    prompt: "The original price of a new skateboard is <strong>$120.00</strong>. If the skateboard is marked down <strong>15%</strong>, what is the <strong>new price</strong> of the skateboard?",
+    options: [
+      "$96.00",
+      "$102.00",
+      "$105.00",
+      "$108.00"
+    ],
+    correct: 1,
+    explanation: "Find 15% of $120 using mental math: 10% of $120 = $12, and 5% is half of 10%, which is $6. So 15% = $12 + $6 = $18 discount. Subtract from the original price: $120 &minus; $18 = <strong>$102.00</strong>."
+  },
+  {
+    id: 8,
+    domain: "Computation & Algebraic Thinking",
+    topic: "Clever Grouping",
+    prompt: "Compute the sum: &nbsp;<strong>12 + 23 + 34 + 45 + 55 + 66 + 77 + 88 = ?</strong>",
+    options: [
+      "380",
+      "390",
+      "400",
+      "410"
+    ],
+    correct: 2,
+    explanation: "Pair numbers from the outside in so each pair equals 100: (12 + 88) + (23 + 77) + (34 + 66) + (45 + 55) = 100 + 100 + 100 + 100 = <strong>400</strong>."
+  },
+  {
+    id: 9,
+    domain: "Fractions & Logic",
+    topic: "Fractions of a Set",
+    prompt: "Liam baked <strong>60 cupcakes</strong>. He put chocolate frosting on <strong>half</strong> of the cupcakes, vanilla frosting on <strong>one-third</strong> of the cupcakes, and strawberry frosting on the remaining cupcakes. How many cupcakes have <strong>strawberry frosting</strong>?",
+    options: [
+      "6 cupcakes",
+      "10 cupcakes",
+      "12 cupcakes",
+      "15 cupcakes"
+    ],
+    correct: 1,
+    explanation: "Chocolate: &frac12; of 60 = 30 cupcakes. Vanilla: &frac13; of 60 = 20 cupcakes. Remaining strawberry cupcakes = 60 &minus; 30 &minus; 20 = <strong>10 cupcakes</strong>."
+  },
+  {
+    id: 10,
+    domain: "Fractions & Logic",
+    topic: "Fraction Relationships",
+    prompt: "Noah ate <strong>one-half</strong> of a giant pizza. Mia ate <strong>one-fourth as much</strong> as Noah did. Ava ate <strong>twice as much</strong> as Mia did. What <strong>fraction</strong> of the pizza has <strong>not been eaten</strong>?",
+    options: [
+      frac(1, 16),
+      frac(1, 8),
+      frac(1, 4),
+      frac(3, 8)
+    ],
+    correct: 1,
+    explanation: `Noah ate ${frac(1, 2)} = ${frac(4, 8)}. Mia ate ${frac(1, 4)} of ${frac(1, 2)} = ${frac(1, 8)}. Ava ate 2 &times; ${frac(1, 8)} = ${frac(2, 8)}. Together they ate ${frac(4, 8)} + ${frac(1, 8)} + ${frac(2, 8)} = ${frac(7, 8)}. The uneaten part is 1 &minus; ${frac(7, 8)} = <strong>${frac(1, 8)}</strong>.`
+  },
+  {
+    id: 11,
+    domain: "Averages & Number Patterns",
+    topic: "Consecutive Even Numbers",
+    prompt: "What is the <strong>average</strong> of the first <strong>5 even numbers</strong> greater than <strong>30</strong>?",
+    options: [
+      "34",
+      "35",
+      "36",
+      "38"
+    ],
+    correct: 2,
+    explanation: "The first 5 even numbers greater than 30 are 32, 34, 36, 38, and 40. Since there are 5 evenly spaced numbers, the average is the middle number: <strong>36</strong>. (Check: 180 &divide; 5 = 36.)"
+  },
+  {
+    id: 12,
+    domain: "Computation & Algebraic Thinking",
+    topic: "Order of Operations",
+    prompt: "Evaluate: &nbsp;<strong>15 + 6 &times; 7 &minus; 12 &divide; 4 = ?</strong>",
+    options: [
+      "33",
+      "54",
+      "60",
+      "144"
+    ],
+    correct: 1,
+    explanation: "Follow order of operations (multiply and divide before adding and subtracting): 6 &times; 7 = 42 and 12 &divide; 4 = 3. Then compute left to right: 15 + 42 &minus; 3 = 57 &minus; 3 = <strong>54</strong>."
+  },
+  {
+    id: 13,
+    domain: "Computation & Algebraic Thinking",
+    topic: "Exponents & Equations",
+    prompt: "Find the value of <strong><em>x</em></strong> in the equation: &nbsp;<strong>324 &divide; 3&sup2; = <em>x</em> &times; 4</strong>",
+    options: [
+      "6",
+      "9",
+      "12",
+      "27"
+    ],
+    correct: 1,
+    explanation: "First evaluate the exponent: 3&sup2; = 9. Next divide: 324 &divide; 9 = 36. Now solve 36 = <em>x</em> &times; 4, which gives <em>x</em> = 36 &divide; 4 = <strong>9</strong>."
+  },
+  {
+    id: 14,
+    domain: "Fractions & Logic",
+    topic: "Age & Reasoning",
+    prompt: "Today, Ella is <strong>3 times as old</strong> as her little brother Ben. In <strong>6 years</strong>, Ella will be <strong>twice as old</strong> as Ben. How old is <strong>Ella</strong> today?",
+    options: [
+      "12 years old",
+      "15 years old",
+      "18 years old",
+      "24 years old"
+    ],
+    correct: 2,
+    explanation: "Test or use algebra: If Ben is <em>b</em> years old today, Ella is 3<em>b</em>. In 6 years, 3<em>b</em> + 6 = 2(<em>b</em> + 6) = 2<em>b</em> + 12, so <em>b</em> = 6. Therefore Ella is 3 &times; 6 = <strong>18 years old</strong> today. (Check: in 6 years Ben is 12 and Ella is 24, which is twice 12.)"
+  },
+  {
+    id: 15,
+    domain: "Computation & Algebraic Thinking",
+    topic: "Mental Multiplication",
+    prompt: "Calculate the product: &nbsp;<strong>18 &times; 45 = ?</strong>",
+    options: [
+      "720",
+      "790",
+      "810",
+      "850"
+    ],
+    correct: 2,
+    explanation: "Use halving and doubling: half of 18 is 9, and double 45 is 90. So 18 &times; 45 = 9 &times; 90 = <strong>810</strong>. (Or: 18 &times; 40 + 18 &times; 5 = 720 + 90 = 810.)"
+  }
+];
+
+let currentIndex = 0;
+let answers = Array(QUESTIONS.length).fill(null);
+let flagged = Array(QUESTIONS.length).fill(false);
+let scratchNotes = Array(QUESTIONS.length).fill("");
+let submitted = false;
+let secondsElapsed = 0;
+let timerInterval = null;
+const TARGET_SECONDS = 30 * 60;
+
+const qGrid = document.getElementById("qGrid");
+const qNumberBadge = document.getElementById("qNumberBadge");
+const qDomainTag = document.getElementById("qDomainTag");
+const qStdTag = document.getElementById("qStdTag");
+const qPrompt = document.getElementById("qPrompt");
+const qVisual = document.getElementById("qVisual");
+const optionsList = document.getElementById("optionsList");
+const flagBtn = document.getElementById("flagBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const answeredPill = document.getElementById("answeredPill");
+const timerPill = document.getElementById("timerPill");
+const progressFill = document.getElementById("progressFill");
+const scratchToggle = document.getElementById("scratchToggle");
+const scratchArea = document.getElementById("scratchArea");
+const openSubmitBtn = document.getElementById("openSubmitBtn");
+const submitModal = document.getElementById("submitModal");
+const modalWarn = document.getElementById("modalWarn");
+const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+const examSection = document.getElementById("examSection");
+const resultsSection = document.getElementById("resultsSection");
+const retakeBtn = document.getElementById("retakeBtn");
+
+const LETTERS = ["A", "B", "C", "D"];
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!submitted) {
+      secondsElapsed++;
+      timerPill.textContent = `Time: ${formatTime(secondsElapsed)} / 30:00`;
+      if (secondsElapsed > TARGET_SECONDS) timerPill.classList.add("overtime");
+    }
+  }, 1000);
+}
+
+function updateProgress() {
+  const count = answers.filter(a => a !== null).length;
+  answeredPill.textContent = `Answered: ${count} / ${QUESTIONS.length}`;
+  progressFill.style.width = `${(count / QUESTIONS.length) * 100}%`;
+}
+
+function renderNavigator() {
+  qGrid.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-num-btn";
+    if (idx === currentIndex) btn.classList.add("current");
+    if (answers[idx] !== null) btn.classList.add("answered");
+    if (flagged[idx]) btn.classList.add("flagged");
+    btn.textContent = q.id;
+    btn.addEventListener("click", () => { currentIndex = idx; renderQuestion(); });
+    qGrid.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIndex];
+  qNumberBadge.textContent = `Question ${q.id} of ${QUESTIONS.length}`;
+  qDomainTag.textContent = q.domain;
+  qStdTag.textContent = q.topic;
+  qPrompt.innerHTML = q.prompt;
+
+  if (q.visual) { qVisual.innerHTML = q.visual; qVisual.style.display = "flex"; }
+  else { qVisual.innerHTML = ""; qVisual.style.display = "none"; }
+
+  flagBtn.classList.toggle("active", flagged[currentIndex]);
+  flagBtn.textContent = flagged[currentIndex] ? "⚑ Flagged for Review" : "⚑ Flag for Review";
+
+  optionsList.innerHTML = "";
+  q.options.forEach((optHtml, optIdx) => {
+    const label = document.createElement("label");
+    label.className = "option-label" + (answers[currentIndex] === optIdx ? " selected" : "");
+    label.innerHTML = `
+      <input type="radio" name="q_${q.id}" value="${optIdx}" ${answers[currentIndex] === optIdx ? "checked" : ""} />
+      <span class="opt-letter">${LETTERS[optIdx]}</span>
+      <span>${optHtml}</span>
+    `;
+    label.addEventListener("click", () => {
+      if (submitted) return;
+      answers[currentIndex] = optIdx;
+      updateProgress();
+      renderQuestion();
+    });
+    optionsList.appendChild(label);
+  });
+
+  scratchArea.value = scratchNotes[currentIndex];
+  if (scratchNotes[currentIndex].trim().length > 0) {
+    scratchArea.style.display = "block";
+    scratchToggle.textContent = "− Hide Scratchpad";
+  } else {
+    scratchArea.style.display = "none";
+    scratchToggle.textContent = "+ Show Scratchpad (Recommended)";
+  }
+
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Review & Submit →" : "Next →";
+
+  updateProgress();
+  renderNavigator();
+}
+
+flagBtn.addEventListener("click", () => { if (!submitted) { flagged[currentIndex] = !flagged[currentIndex]; renderQuestion(); } });
+prevBtn.addEventListener("click", () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } });
+nextBtn.addEventListener("click", () => { if (currentIndex < QUESTIONS.length - 1) { currentIndex++; renderQuestion(); } else { openSubmitModal(); } });
+scratchToggle.addEventListener("click", () => {
+  const hidden = scratchArea.style.display === "none";
+  scratchArea.style.display = hidden ? "block" : "none";
+  scratchToggle.textContent = hidden ? "− Hide Scratchpad" : "+ Show Scratchpad (Recommended)";
+});
+scratchArea.addEventListener("input", () => { scratchNotes[currentIndex] = scratchArea.value; });
+
+function openSubmitModal() {
+  const unanswered = answers.map((a, i) => (a === null ? i + 1 : null)).filter(Boolean);
+  const flaggedNums = flagged.map((f, i) => (f ? i + 1 : null)).filter(Boolean);
+  const msgs = [];
+  if (unanswered.length > 0) msgs.push(`You have ${unanswered.length} unanswered question(s): #${unanswered.join(", #")}.`);
+  if (flaggedNums.length > 0) msgs.push(`Flagged for review: #${flaggedNums.join(", #")}.`);
+
+  if (msgs.length > 0) { modalWarn.textContent = msgs.join(" "); modalWarn.style.display = "block"; }
+  else { modalWarn.style.display = "none"; }
+  submitModal.classList.add("open");
+}
+
+openSubmitBtn.addEventListener("click", openSubmitModal);
+cancelSubmitBtn.addEventListener("click", () => submitModal.classList.remove("open"));
+submitModal.addEventListener("click", (e) => { if (e.target === submitModal) submitModal.classList.remove("open"); });
+confirmSubmitBtn.addEventListener("click", () => { submitModal.classList.remove("open"); finalizeExam(); });
+
+function getPerformanceLevel(pct) {
+  if (pct >= 87) return "Gold Medal Tier — Championship Ready!";
+  if (pct >= 73) return "Silver Medal Tier — Strong Competition Score";
+  if (pct >= 53) return "Bronze Medal Tier — Solid Progress";
+  if (pct >= 33) return "Honorable Mention — Building Problem-Solving Skills";
+  return "Warm-Up Round — Review Solutions & Try Again";
+}
+
+function finalizeExam() {
+  submitted = true;
+  clearInterval(timerInterval);
+
+  let score = 0;
+  const domainStats = {};
+  QUESTIONS.forEach((q, idx) => {
+    if (!domainStats[q.domain]) domainStats[q.domain] = { correct: 0, total: 0 };
+    domainStats[q.domain].total++;
+    if (answers[idx] === q.correct) { score++; domainStats[q.domain].correct++; }
+  });
+
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  document.getElementById("scoreBig").textContent = `${score} / ${QUESTIONS.length} (${pct}%)`;
+  document.getElementById("perfBadge").textContent = getPerformanceLevel(pct);
+  document.getElementById("timeTakenText").textContent = `Time Taken: ${formatTime(secondsElapsed)} (Target: 30:00)`;
+
+  const domainBreakdown = document.getElementById("domainBreakdown");
+  domainBreakdown.innerHTML = "";
+  Object.entries(domainStats).forEach(([domain, st]) => {
+    const dpct = Math.round((st.correct / st.total) * 100);
+    const barColor = dpct >= 75 ? "#15803d" : dpct >= 50 ? "#d97706" : "#b91c1c";
+    const row = document.createElement("div");
+    row.className = "domain-row";
+    row.innerHTML = `
+      <strong>${domain}</strong>
+      <div class="bar-bg"><div class="bar-fill" style="width:${dpct}%; background:${barColor};"></div></div>
+      <div style="text-align:right; font-weight:700;">${st.correct} / ${st.total}</div>
+    `;
+    domainBreakdown.appendChild(row);
+  });
+
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const userAns = answers[idx];
+    const isCorrect = userAns === q.correct;
+    const card = document.createElement("div");
+    card.className = `review-card ${isCorrect ? "correct" : "incorrect"}`;
+
+    const userText = userAns === null
+      ? "<em>Not answered</em>"
+      : `<strong>${LETTERS[userAns]}.</strong> ${q.options[userAns]}`;
+    const correctText = `<strong>${LETTERS[q.correct]}.</strong> ${q.options[q.correct]}`;
+
+    card.innerHTML = `
+      <div class="q-header" style="margin-bottom:12px; padding-bottom:10px;">
+        <div class="q-meta">
+          <span class="q-badge">Question ${q.id}</span>
+          <span class="domain-tag">${q.domain}</span>
+          <span class="std-tag">${q.topic}</span>
+        </div>
+        <span class="status-tag ${isCorrect ? "correct" : "incorrect"}">
+          ${isCorrect ? "✓ Correct" : "✗ Incorrect"}
+        </span>
+      </div>
+      <div class="q-prompt" style="font-size:16px; margin-bottom:12px;">${q.prompt}</div>
+      ${q.visual ? `<div class="q-visual" style="margin-bottom:12px;">${q.visual}</div>` : ""}
+      <div class="review-answers">
+        <div class="ans-box ${isCorrect ? "right" : "wrong"}">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px;">YOUR ANSWER</div>
+          <div>${userText}</div>
+        </div>
+        <div class="ans-box right">
+          <div style="font-size:12px; font-weight:700; color:var(--success); margin-bottom:4px;">CORRECT ANSWER</div>
+          <div>${correctText}</div>
+        </div>
+      </div>
+      <div class="explanation">
+        <strong>Competition Solution:</strong> ${q.explanation}
+      </div>
+    `;
+    reviewList.appendChild(card);
+  });
+
+  examSection.style.display = "none";
+  resultsSection.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+retakeBtn.addEventListener("click", () => {
+  currentIndex = 0;
+  answers = Array(QUESTIONS.length).fill(null);
+  flagged = Array(QUESTIONS.length).fill(false);
+  scratchNotes = Array(QUESTIONS.length).fill("");
+  submitted = false;
+  secondsElapsed = 0;
+  timerPill.classList.remove("overtime");
+  timerPill.textContent = "Time: 00:00 / 30:00";
+  resultsSection.style.display = "none";
+  examSection.style.display = "block";
+  renderQuestion();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderQuestion();
+startTimer();
+</script>
+</body>
+</html>
