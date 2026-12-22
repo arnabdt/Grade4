@@ -22,6 +22,7 @@ Determine from the user's prompt (only ask if genuinely ambiguous):
 ## 2. Authoring Standards
 
 - **Clone Latest Template**: Reuse the exact responsive layout, Question Navigator, Flag for Review, collapsible Scratchpad (or Pre-Writing Graphic Organizer + Writer's Checklist for ELA essays), Final Submit confirmation modal, hidden Answer Key until submit, Domain/Topic performance bars, printable report (`@media print`), and Retake button from the most recent exam in that track.
+- **Portal Login Gate & Score Recording Compatibility**: Keep the standard top-level globals (`QUESTIONS`, `answers`, `secondsElapsed`, and `function finalizeExam()`) plus `<style id="g4-lock-style">` in `<head>` and `<script src="../../assets/portal-config.js"></script>` + `<script src="../../assets/portal-auth.js"></script>` before `</body>` so Student/Admin login protection and Google Sheet score recording work automatically (`update_index.py` also verifies and auto-injects these tags if omitted).
 - **Grade 4 Rigor & Visuals**:
   - *NJSLA Math*: Cover all 5 Grade 4 NJSLS-Math domains (`4.OA`, `4.NBT`, `4.NF` using Grade 4 denominators `2, 3, 4, 5, 6, 8, 10, 12, 100`, `4.MD`, `4.G`) and embed 3–4 crisp inline `<svg>` diagrams (area models, fractional line plots, protractors/angle splits, composite shapes, symmetry/polygons).
   - *Perennial Math & CML*: Focus on non-routine multi-step heuristics (working backwards, custom symbol operations, overlapping sets/sums, spatial counting, catch-up/meeting rates, remainders/LCM, calendar mod 7, logic grids) with 2–3 clean `<svg>` figures.
@@ -32,8 +33,8 @@ Determine from the user's prompt (only ask if genuinely ambiguous):
 Before finishing, run **all three** checks in a single command:
 
 1. **Programmatic Math Proof**: Write a short `python3 -c` assertion check verifying every numerical answer, remainder, fraction, geometry edge/rectangle count, and logic puzzle uniqueness (asserting exact question count).
-2. **JavaScript Syntax Check**: Extract the `<script>...</script>` block and run `node --check` on it to guarantee zero syntax or template-literal escaping errors.
-3. **Rebuild Mobile/iPad Dashboard (`index.html`)**: Run the repository indexer script so the new exam appears immediately at the top of `index.html`:
+2. **JavaScript Syntax Check**: Extract the inline `<script>...</script>` block (without `src=`) and run `node --check` on it to guarantee zero syntax or template-literal escaping errors.
+3. **Rebuild Protected Mobile/iPad Dashboard (`index.html`) & Auto-Verify Auth Tags**: Run the repository indexer script so the new exam has `portal-config.js`/`portal-auth.js` verified and appears immediately at the top of `index.html`:
    ```bash
    python3 .agents/skills/generate-exam/scripts/update_index.py
    ```

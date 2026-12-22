@@ -297,6 +297,7 @@
     .review-card { break-inside: avoid; box-shadow: none; }
   }
 </style>
+  <style id="g4-lock-style">body:not(.g4-unlocked) > *:not(#g4AuthOverlay) { visibility: hidden !important; } body:not(.g4-unlocked) { overflow: hidden !important; }</style>
 </head>
 <body>
 
@@ -844,5 +845,7 @@ retakeBtn.addEventListener("click", () => {
 renderQuestion();
 startTimer();
 </script>
+<script src="../../assets/portal-config.js"></script>
+<script src="../../assets/portal-auth.js"></script>
 </body>
 </html>
