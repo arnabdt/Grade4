@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grade 4 NJSLA ELA Full Unit Exam — Set 9 (Dec 25, 2026)</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #dce3ee;
+    --text: #1e293b;
+    --muted: #5b6b82;
+    --primary: #be123c;
+    --primary-dark: #9f1239;
+    --primary-soft: #fff1f2;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #4c0519;
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.22);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    background: #fb7185;
+    color: #4c0519;
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  .brand p { margin: 0; font-size: 12px; color: #fecdd3; }
+  .topbar-stats { display: flex; align-items: center; gap: 12px; font-size: 14px; flex-wrap: wrap; }
+  .pill { background: rgba(255, 255, 255, 0.14); padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+
+  .container { max-width: 1120px; margin: 22px auto 48px; padding: 0 18px; }
+
+  .intro-card {
+    background: var(--surface);
+    border: 1px solid #fecdd3;
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .intro-card strong { color: var(--text); }
+
+  .nav-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .nav-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-right: 4px; }
+  .q-num-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 0 13px;
+    height: 38px;
+    border-radius: 9px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s ease;
+  }
+  .q-num-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .q-num-btn.current {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(190, 18, 60, 0.32);
+  }
+  .q-num-btn.answered:not(.current) { background: #ffe4e6; border-color: #fda4af; color: #881337; }
+  .q-num-btn.flagged::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--warn);
+  }
+
+  .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .workspace.no-passage { grid-template-columns: 1fr; max-width: 860px; margin: 0 auto; }
+  @media (max-width: 860px) { .workspace { grid-template-columns: 1fr; } }
+
+  .passage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 82px;
+  }
+  @media (max-width: 860px) { .passage-card { position: static; } }
+  .passage-type {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .passage-title { margin: 0 0 14px; font-size: 20px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .passage-body p { margin: 0 0 14px; font-size: 15.5px; color: #1e293b; }
+  .sub-account {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .sub-account h3 {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary-dark);
+  }
+  .para-num {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+  }
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-badge { background: var(--primary-soft); color: var(--primary-dark); font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 8px; border: 1px solid #fecdd3; }
+  .domain-tag { background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+  .std-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+
+  .flag-btn { background: var(--surface-alt); border: 1.5px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .flag-btn:hover { border-color: var(--warn); color: var(--warn); }
+  .flag-btn.active { background: var(--warn-soft); border-color: var(--warn); color: #92400e; }
+
+  .q-prompt { font-size: 17px; font-weight: 600; margin: 0 0 18px; color: #0f172a; }
+  .quote-box { background: #fff8f9; border-left: 4px solid var(--primary); padding: 10px 14px; margin: 10px 0 14px; font-style: italic; font-weight: 500; color: #334155; border-radius: 0 8px 8px 0; }
+  .blank-slot { display: inline-block; min-width: 75px; border-bottom: 2px solid var(--primary); text-align: center; font-weight: 700; color: var(--primary); padding: 0 4px; }
+
+  .options-list { display: flex; flex-direction: column; gap: 11px; }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+    font-size: 15.5px;
+  }
+  .option-label:hover { border-color: #fda4af; background: #fff8f9; }
+  .option-label.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .option-label input[type="radio"] { display: none; }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--muted);
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .option-label.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  /* Extended Writing UI */
+  .checklist-box {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    color: #881337;
+  }
+  .checklist-box ul { margin: 6px 0 0; padding-left: 20px; }
+  .planner-toggle {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 10px;
+  }
+  .planner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .planner-grid label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .planner-grid input { width: 100%; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13.5px; font-family: inherit; }
+
+  .essay-area {
+    width: 100%;
+    min-height: 220px;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.65;
+    resize: vertical;
+    background: #fff;
+    color: #0f172a;
+  }
+  .essay-area:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.12);
+  }
+  .writer-stats {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .q-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+  .btn { border: none; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; }
+  .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-submit { background: #15803d; color: #fff; }
+  .btn-submit:hover { background: #166534; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28); }
+  .modal h2 { margin: 0 0 10px; font-size: 20px; }
+  .modal p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .modal-warn { background: var(--warn-soft); border: 1px solid #fcd34d; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  #resultsSection { display: none; }
+
+  .score-hero {
+    background: linear-gradient(135deg, #4c0519 0%, #be123c 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow);
+  }
+  .score-big { font-size: 40px; font-weight: 800; line-height: 1.15; }
+  .perf-pill { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; background: rgba(255, 255, 255, 0.18); }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .domain-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 22px; box-shadow: var(--shadow); }
+  .domain-card h2 { margin: 0 0 14px; font-size: 17px; }
+  .domain-row { display: grid; grid-template-columns: 240px 1fr 70px; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+  @media (max-width: 640px) { .domain-row { grid-template-columns: 1fr; gap: 4px; } }
+  .bar-bg { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .review-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .review-card.correct { border-left-color: var(--success); }
+  .review-card.incorrect { border-left-color: var(--danger); }
+  .review-card.essay { border-left-color: var(--primary); }
+
+  .status-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .status-tag.correct { background: var(--success-soft); color: var(--success); }
+  .status-tag.incorrect { background: var(--danger-soft); color: var(--danger); }
+  .status-tag.essay { background: var(--primary-soft); color: var(--primary-dark); }
+
+  .review-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0; font-size: 14px; }
+  .ans-box { padding: 10px 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
+  .ans-box.right { background: var(--success-soft); border-color: #bbf7d0; }
+  .ans-box.wrong { background: var(--danger-soft); border-color: #fecaca; }
+  .explanation { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #334155; }
+
+  .student-essay-box {
+    background: #fffdf7;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15.5px;
+    white-space: pre-wrap;
+    margin: 12px 0 16px;
+  }
+  .rubric-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  .rubric-table th, .rubric-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  .rubric-table th { background: #f1f5f9; font-weight: 700; }
+  .rubric-select { padding: 5px 8px; border-radius: 6px; border: 1.5px solid var(--border); font-weight: 700; }
+  .model-essay {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    color: #14532d;
+    margin-top: 14px;
+  }
+
+  @media print {
+    .topbar, .hero-actions, #examSection { display: none !important; }
+    #resultsSection { display: block !important; }
+    .review-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+  <style id="g4-lock-style">body:not(.g4-unlocked) > *:not(#g4AuthOverlay) { visibility: hidden !important; } body:not(.g4-unlocked) { overflow: hidden !important; }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">FULL UNIT • SET 9</div>
+      <div>
+        <h1>Grade 4 NJSLA ELA — Reading, Language &amp; Opinion Writing (Dec 25, 2026)</h1>
+        <p>Literary Story + Paired Field-Trip Sources + Sentence Revision + Opinion Essay (NJSLS Grade 4)</p>
+      </div>
+    </div>
+    <div class="topbar-stats">
+      <div class="pill" id="answeredPill">Completed: 0 / 7</div>
+      <div class="pill" id="timerPill">Time: 00:00</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="examSection">
+    <div class="intro-card">
+      <strong>Full NJSLA Unit Instructions (Set 9):</strong> Questions 1–2 test <strong>Reading Literature</strong>, Questions 3–5 test <strong>Paired Informational Sources &amp; Latin Roots</strong>, Question 6 tests <strong>Fixing Sentence Fragments (L.4.1.F)</strong>, and <strong>Question 7</strong> is an official-style <strong>Opinion Writing Task (W.4.1)</strong>!
+      <strong>Answers, explanations, scoring rubric, and model essay remain hidden until you click Final Submit.</strong>
+    </div>
+
+    <div class="nav-bar">
+      <div class="nav-left">
+        <span class="nav-label">Questions:</span>
+        <div id="qGrid" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+      <button class="btn btn-submit" id="openSubmitBtn" type="button">Final Submit Exam</button>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <article class="passage-card" id="passageCard">
+        <span class="passage-type" id="passageType"></span>
+        <h2 class="passage-title" id="passageTitle"></h2>
+        <div class="passage-body" id="passageBody"></div>
+      </article>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-meta">
+            <span class="q-badge" id="qNumberBadge">Question 1 of 7</span>
+            <span class="domain-tag" id="qDomainTag"></span>
+            <span class="std-tag" id="qStdTag"></span>
+          </div>
+          <button class="flag-btn" id="flagBtn" type="button">⚑ Flag</button>
+        </div>
+
+        <div class="q-prompt" id="qPrompt"></div>
+        <div id="interactiveContainer"></div>
+
+        <div class="q-footer">
+          <button class="btn btn-secondary" id="prevBtn" type="button">← Previous</button>
+          <button class="btn btn-primary" id="nextBtn" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultsSection">
+    <div class="score-hero">
+      <div>
+        <div style="font-size:13px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; font-weight:700;">
+          Full NJSLA ELA Unit Set 9 Submitted — Answer Key &amp; Opinion Rubric Unlocked
+        </div>
+        <div class="score-big" id="scoreBig">Reading &amp; Language: 0 / 6</div>
+        <div class="perf-pill" id="perfBadge"></div>
+        <div style="margin-top:8px; font-size:14px; opacity:0.9;" id="timeTakenText"></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print Report</button>
+        <button class="btn btn-primary" id="retakeBtn" type="button" style="background:#fff; color:#4c0519;">Retake Exam</button>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <h2>Performance by Grade 4 NJSLS-ELA Strand (Questions 1–6)</h2>
+      <div id="domainBreakdown"></div>
+    </div>
+
+    <h2 style="margin: 0 0 14px; font-size: 20px;">Part 1: Reading &amp; Language Answer Key (Questions 1–6)</h2>
+    <div id="reviewList"></div>
+
+    <h2 style="margin: 26px 0 14px; font-size: 20px;">Part 2: Opinion Writing Review &amp; Rubric (Question 7)</h2>
+    <div id="essayReviewContainer"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="submitModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Submit Final ELA Unit?</h2>
+    <p>Once you submit, your answers and opinion essay will be locked, and the Answer Key, Explanations, Opinion Rubric, and Model Essay will be unlocked.</p>
+    <div class="modal-warn" id="modalWarn" style="display:none;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelSubmitBtn" type="button">Go Back &amp; Review</button>
+      <button class="btn btn-submit" id="confirmSubmitBtn" type="button">Confirm Final Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {
+  violin: {
+    type: "Reading Literature • Short Story",
+    title: "The Violin Maker's Spruce Shard",
+    html: `
+      <p><span class="para-num">1</span>Golden curls of wood shavings covered the floor of Uncle Kenji's mountain workshop like fallen autumn leaves. Naomi stood beside the maple workbench, watching her uncle plane a pale board of Sitka spruce thin enough for lamplight to glow softly through its straight grain. When Naomi turned to set her folding music stand aside, its metal leg slipped from her fingers and struck the corner of the spruce board, splitting off a finger-sized triangle of wood.</p>
+      <p><span class="para-num">2</span>Naomi froze, her cheeks burning. "I ruined your best violin top," she whispered, kneeling to pick up the narrow splinter. Instead of frowning, Uncle Kenji gently lifted the broken shard between two fingers and tapped it with his knuckle. A clear, bell-like note hummed in the quiet room. "Never judge a piece of wood only by its size, Naomi," he smiled. "There is <strong>more to this scrap than meets the eye</strong>."</p>
+      <p><span class="para-num">3</span>Handing Naomi a fine sanding block, Uncle Kenji guided her as she rounded the narrow spruce splinter into a smooth cylinder no thicker than a pencil. Using a curved brass tool, he slipped the tiny wooden post upright inside an unfinished violin body so it stood snugly between the front plate and the back plate without a single drop of glue. "We call this little pillar the <em>soundpost</em>—or the soul of the violin," Uncle Kenji explained. "Without it carrying vibrations from front to back, even the finest violin sounds hollow and weak."</p>
+    `
+  },
+  fieldtrip: {
+    type: "Reading Informational Text • Paired Perspectives",
+    title: "How Should Fourth Graders Take Nature Field-Trip Notes?",
+    html: `
+      <div class="sub-account">
+        <h3>Source A — Bring Waterproof Paper Field Journals</h3>
+        <p style="margin:0;">When fourth-grade classes hike through wetlands or state parks, waterproof paper field journals and colored pencils are the most reliable science tools. Bright midday sunlight makes glass screens hard to read, and cold winter wind can drain batteries halfway through a trail walk. Even better, sketching leaf veins, rock layers, and bird beaks by hand slows students down so they notice tiny details they would miss if they simply snapped a quick photo. Studies of young learners also show that writing notes and drawing diagrams by hand helps students remember science concepts weeks later.</p>
+      </div>
+      <div class="sub-account" style="margin-bottom:0;">
+        <h3>Source B — Use Rugged-Case School Digital Tablets</h3>
+        <p style="margin:0;">Modern school tablets protected inside shockproof rubber cases allow fourth graders to collect evidence that paper notebooks never can. Many wildlife moments happen in a flash: a dragonfly lands on a reed for two seconds, or a warbler sings high in the pine branches. With one tap, students can capture a zoomed-in photograph or record a clear <strong>audio</strong> clip of the bird's song without disturbing the habitat. Back in the classroom, teams can combine their photos, sound recordings, and digital temperature logs into a shared class nature guide instead of worrying about torn or muddy notebook pages.</p>
+      </div>
+    `
+  }
+};
+
+const QUESTIONS = [
+  {
+    id: 1,
+    type: "mc",
+    passageId: "violin",
+    domain: "Reading Literature",
+    standard: "RL.4.1 & RL.4.3",
+    prompt: "According to paragraph 3, why does Uncle Kenji call the tiny spruce soundpost <strong>\"the soul of the violin\"</strong>?",
+    options: [
+      "It is glued onto the outside scroll so musicians can see who carved the violin.",
+      "It stands inside the violin to carry vibrations from the front plate to the back plate, giving the instrument a rich sound.",
+      "It keeps the metal music stand from slipping onto the workshop floor during concerts.",
+      "It is the largest and heaviest piece of maple wood used on the workbench."
+    ],
+    correct: 1,
+    explanation: "In paragraph 3, Uncle Kenji wedges the small spruce cylinder upright between the front and back plates and explains that without it carrying vibrations from front to back, even the finest violin sounds hollow and weak."
+  },
+  {
+    id: 2,
+    type: "mc",
+    passageId: "violin",
+    domain: "Reading Literature",
+    standard: "RL.4.2 & RL.4.4",
+    prompt: `Read this sentence from paragraph 2:
+      <div class="quote-box">"Never judge a piece of wood only by its size, Naomi," he smiled. "There is <strong>more to this scrap than meets the eye</strong>."</div>
+      What does Uncle Kenji mean by <strong>more to this scrap than meets the eye</strong>, and how does it support the story's theme?`,
+    options: [
+      "The splinter is too small to see without wearing magnifying glasses.",
+      "The broken wood is secretly made of silver metal rather than Sitka spruce.",
+      "Mistakes should always be hidden under wood shavings so nobody notices them.",
+      "Something that looks small or broken at first glance can still hold hidden value and purpose."
+    ],
+    correct: 3,
+    explanation: "The expression <strong>\"more than meets the eye\"</strong> means something has greater worth or importance than appears at first sight—connecting directly to the theme that an accidental chip became the essential soundpost of a violin."
+  },
+  {
+    id: 3,
+    type: "mc",
+    passageId: "fieldtrip",
+    domain: "Reading Informational Text",
+    standard: "RI.4.2 & RI.4.8",
+    prompt: "How does the author of <strong>Source A</strong> support the argument that sketching in a paper field journal helps students learn science more deeply than taking a quick photo?",
+    options: [
+      "By explaining that drawing by hand slows students down to notice tiny details like leaf veins and helps them remember concepts weeks later.",
+      "By proving that waterproof notebooks can record clear sound clips of warblers high in pine trees.",
+      "By showing that colored pencils cost more money than shockproof rubber tablet cases.",
+      "By claiming that fourth graders are not allowed to visit state parks during cold winter months."
+    ],
+    correct: 0,
+    explanation: "Source A gives two learning-focused reasons: sketching by hand slows students down so they observe fine details (leaf veins, rock layers, bird beaks), and learner studies show handwriting and drawing strengthen long-term memory."
+  },
+  {
+    id: 4,
+    type: "mc",
+    passageId: "fieldtrip",
+    domain: "Reading Informational Text",
+    standard: "RI.4.5 & RI.4.9",
+    prompt: "Which statement <strong>best</strong> contrasts the main advantage highlighted in <strong>Source A</strong> with the main advantage highlighted in <strong>Source B</strong>?",
+    options: [
+      "Source A focuses on indoor museum trips, whereas Source B focuses only on deep-ocean diving.",
+      "Source A argues that students should work in large groups, whereas Source B argues that students should hike alone.",
+      "Source A emphasizes dependable, distraction-free hand sketching and memory, whereas Source B emphasizes capturing fast-moving sights and sounds to share digitally.",
+      "Source A recommends replacing science teachers with park rangers, whereas Source B recommends canceling outdoor hikes."
+    ],
+    correct: 2,
+    explanation: "Synthesizing both texts shows their contrasting strengths: Source A highlights battery-free outdoor reliability, close hand-drawn observation, and memory, while Source B highlights capturing fleeting photos/audio and building a shared digital guide."
+  },
+  {
+    id: 5,
+    type: "mc",
+    passageId: "fieldtrip",
+    domain: "Vocabulary & Word Parts",
+    standard: "L.4.4.B",
+    prompt: "In <strong>Source B</strong>, students record an <strong>audio</strong> clip of a bird's song. The word <em>audio</em> comes from the Latin root <em>aud</em>, meaning <strong>\"to hear\" or \"sound.\"</strong> Which word below shares this same Latin root <em>aud</em>?",
+    options: [
+      "<strong>aquarium</strong> (a glass tank filled with water for fish and plants)",
+      "<strong>auditorium</strong> (a large hall where an audience gathers to hear concerts and speakers)",
+      "<strong>autograph</strong> (a person's own handwritten signature)",
+      "<strong>portable</strong> (lightweight and easy to carry from place to place)"
+    ],
+    correct: 1,
+    explanation: "Both <strong>auditorium</strong> and <em>audience</em> come from the Latin root <em>aud</em> (\"to hear\")—an auditorium is literally a place designed for hearing performances and speeches."
+  },
+  {
+    id: 6,
+    type: "mc",
+    passageId: null,
+    domain: "Revising & Editing • Fixing Fragments",
+    standard: "L.4.1.F",
+    prompt: `Read these two draft sentences from a student's opinion essay:<br>
+      <div class="quote-box">Rugged school tablets can record a warbler's song in one tap. <strong>Rather than trying to describe fast bird chirps with a pencil.</strong></div>
+      The second part is an incomplete <strong>sentence fragment</strong>. Which revision <strong>best</strong> fixes the fragment to form complete, grammatical writing?`,
+    options: [
+      "Rugged school tablets can record a warbler's song in one tap. Instead of trying to describe fast bird chirps with a pencil.",
+      "Rugged school tablets can record a warbler's song in one tap rather than forcing students to describe fast bird chirps with a pencil.",
+      "Rugged school tablets can record a warbler's song in one tap, students describe fast bird chirps with a pencil.",
+      "Rather than trying to describe fast bird chirps with a pencil. Rugged school tablets in one tap."
+    ],
+    correct: 1,
+    explanation: "A phrase beginning with <em>\"Rather than trying...\"</em> or <em>\"Instead of trying...\"</em> lacks a subject and a complete verb, so putting a period before it creates a fragment (L.4.1.F). Attaching the <em>rather than...</em> phrase smoothly to the main clause forms one clear, complete sentence!"
+  },
+  {
+    id: 7,
+    type: "essay",
+    passageId: "fieldtrip",
+    domain: "Extended Opinion Writing",
+    standard: "W.4.1 (A–D), RI.4.9 & L.4.1.F",
+    prompt: "<strong>NJSLA Opinion Writing Task:</strong> You have read <strong>Source A</strong> and <strong>Source B</strong> about how fourth graders should record observations on nature field trips. In your opinion, should fourth-grade classes bring <strong>Waterproof Paper Field Journals</strong> or <strong>Rugged-Case School Digital Tablets</strong> on outdoor science trips? Write a well-organized <strong>opinion essay (at least 6–8 complete sentences)</strong> that clearly states your opinion, supports it with <strong>specific facts from the sources</strong>, addresses one point from the other side, and finishes with a strong concluding sentence.",
+    checklist: [
+      "Open with a clear <strong>opinion sentence</strong> stating whether classes should bring Paper Field Journals or Rugged-Case Digital Tablets (W.4.1.A).",
+      "Support your opinion with at least <strong>two specific reasons and facts</strong> from the passages in your own words (W.4.1.B &amp; RI.4.9).",
+      "Acknowledge and answer one point from the <strong>other source</strong> (for example, how a class camera could still take one group photo, or how students could sketch back at school).",
+      "Use clear linking phrases (<em>first of all, in addition, although, for these reasons</em>) AND end with a <strong>concluding sentence</strong> that wraps up your argument (W.4.1.C–D).",
+      "<strong>Complete-Sentence Check (L.4.1.F):</strong> Never put a period before a <em>\"Rather than...\"</em> or <em>\"Because...\"</em> phrase by itself—make sure every single sentence has a who/what subject and a complete action!"
+    ],
+    modelEssay: "In my opinion, fourth-grade classes should bring Waterproof Paper Field Journals on nature field trips because they work reliably in any weather and help students become sharper observers. First of all, Source A explains that bright sunlight makes tablet screens hard to read outdoors, and cold winter wind can drain batteries halfway through a hike. A waterproof paper notebook and colored pencils never run out of power on the trail. In addition, sketching leaf veins, rock layers, and bird beaks by hand slows students down so they notice tiny details rather than just snapping a rushed picture. Research even shows that handwriting notes and drawing diagrams helps learners remember science ideas weeks later. Although Source B points out that tablets can record audio clips of bird songs and photos of fast insects, the teacher could carry one class device for quick recordings while every student keeps a personal paper journal. For these reasons, Waterproof Paper Field Journals are the best choice for fourth-grade nature trips."
+  }
+];
+
+let currentIndex = 0;
+let answers = [null, null, null, null, null, null, ""];
+let flagged = Array(QUESTIONS.length).fill(false);
+let planner = { claim: "", reason1: "", reason2: "", conclusion: "" };
+let plannerOpen = false;
+let submitted = false;
+let secondsElapsed = 0;
+let timerInterval = null;
+
+const LETTERS = ["A", "B", "C", "D"];
+
+const qGrid = document.getElementById("qGrid");
+const workspace = document.getElementById("workspace");
+const passageCard = document.getElementById("passageCard");
+const passageType = document.getElementById("passageType");
+const passageTitle = document.getElementById("passageTitle");
+const passageBody = document.getElementById("passageBody");
+const qNumberBadge = document.getElementById("qNumberBadge");
+const qDomainTag = document.getElementById("qDomainTag");
+const qStdTag = document.getElementById("qStdTag");
+const qPrompt = document.getElementById("qPrompt");
+const interactiveContainer = document.getElementById("interactiveContainer");
+const flagBtn = document.getElementById("flagBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const answeredPill = document.getElementById("answeredPill");
+const timerPill = document.getElementById("timerPill");
+const openSubmitBtn = document.getElementById("openSubmitBtn");
+const submitModal = document.getElementById("submitModal");
+const modalWarn = document.getElementById("modalWarn");
+const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+const examSection = document.getElementById("examSection");
+const resultsSection = document.getElementById("resultsSection");
+const retakeBtn = document.getElementById("retakeBtn");
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!submitted) { secondsElapsed++; timerPill.textContent = `Time: ${formatTime(secondsElapsed)}`; }
+  }, 1000);
+}
+
+function countWords(text) {
+  const cleaned = text.trim();
+  return cleaned ? cleaned.split(/\s+/).length : 0;
+}
+
+function countSentences(text) {
+  const matches = text.trim().match(/[^.!?]+[.!?]+/g);
+  return matches ? matches.length : 0;
+}
+
+function isQuestionAnswered(idx) {
+  if (QUESTIONS[idx].type === "essay") {
+    return countWords(answers[idx]) >= 15;
+  }
+  return answers[idx] !== null;
+}
+
+function updateProgress() {
+  const count = QUESTIONS.filter((_, i) => isQuestionAnswered(i)).length;
+  answeredPill.textContent = `Completed: ${count} / ${QUESTIONS.length}`;
+}
+
+function renderNavigator() {
+  qGrid.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-num-btn";
+    if (idx === currentIndex) btn.classList.add("current");
+    if (isQuestionAnswered(idx)) btn.classList.add("answered");
+    if (flagged[idx]) btn.classList.add("flagged");
+    btn.textContent = q.type === "essay" ? "7 (Essay)" : q.id;
+    btn.addEventListener("click", () => { currentIndex = idx; renderQuestion(); });
+    qGrid.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIndex];
+  if (q.passageId) {
+    const p = PASSAGES[q.passageId];
+    workspace.classList.remove("no-passage");
+    passageCard.style.display = "block";
+    passageType.textContent = p.type;
+    passageTitle.textContent = p.title;
+    passageBody.innerHTML = p.html;
+  } else {
+    workspace.classList.add("no-passage");
+    passageCard.style.display = "none";
+  }
+
+  qNumberBadge.textContent = `Question ${q.id} of ${QUESTIONS.length}`;
+  qDomainTag.textContent = q.domain;
+  qStdTag.textContent = q.standard;
+  qPrompt.innerHTML = q.prompt;
+
+  flagBtn.classList.toggle("active", flagged[currentIndex]);
+  flagBtn.textContent = flagged[currentIndex] ? "⚑ Flagged" : "⚑ Flag";
+
+  interactiveContainer.innerHTML = "";
+
+  if (q.type === "mc") {
+    const list = document.createElement("div");
+    list.className = "options-list";
+    q.options.forEach((optHtml, optIdx) => {
+      const label = document.createElement("label");
+      label.className = "option-label" + (answers[currentIndex] === optIdx ? " selected" : "");
+      label.innerHTML = `
+        <input type="radio" name="q_${q.id}" value="${optIdx}" ${answers[currentIndex] === optIdx ? "checked" : ""} />
+        <span class="opt-letter">${LETTERS[optIdx]}</span>
+        <span>${optHtml}</span>
+      `;
+      label.addEventListener("click", () => {
+        if (submitted) return;
+        answers[currentIndex] = optIdx;
+        updateProgress();
+        renderQuestion();
+      });
+      list.appendChild(label);
+    });
+    interactiveContainer.appendChild(list);
+  } else {
+    const checklist = document.createElement("div");
+    checklist.className = "checklist-box";
+    checklist.innerHTML = `
+      <strong>Opinion Essay Writer's Checklist (Include in your response):</strong>
+      <ul>${q.checklist.map(item => `<li>${item}</li>`).join("")}</ul>
+    `;
+    interactiveContainer.appendChild(checklist);
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "planner-toggle";
+    toggleBtn.textContent = plannerOpen ? "− Hide Opinion Essay Planner" : "+ Show Opinion Essay Planner (Pre-Writing Organizer)";
+    interactiveContainer.appendChild(toggleBtn);
+
+    const plannerDiv = document.createElement("div");
+    plannerDiv.className = "planner-grid";
+    plannerDiv.style.display = plannerOpen ? "grid" : "none";
+    plannerDiv.innerHTML = `
+      <div><label>1. Opinion Statement (Complete Sentence)</label><input id="planClaim" placeholder="In my opinion, fourth graders should bring..." value="${planner.claim.replace(/"/g, '&quot;')}" /></div>
+      <div><label>2. Reason 1 + Fact from Text</label><input id="planR1" placeholder="First of all, Source A/B explains that..." value="${planner.reason1.replace(/"/g, '&quot;')}" /></div>
+      <div><label>3. Reason 2 + Answer Other Side</label><input id="planR2" placeholder="In addition... Although the other tool..." value="${planner.reason2.replace(/"/g, '&quot;')}" /></div>
+      <div><label>4. Strong Concluding Sentence</label><input id="planConc" placeholder="For these reasons, ... is the best choice." value="${planner.conclusion.replace(/"/g, '&quot;')}" /></div>
+    `;
+    interactiveContainer.appendChild(plannerDiv);
+
+    toggleBtn.addEventListener("click", () => {
+      plannerOpen = !plannerOpen;
+      plannerDiv.style.display = plannerOpen ? "grid" : "none";
+      toggleBtn.textContent = plannerOpen ? "− Hide Opinion Essay Planner" : "+ Show Opinion Essay Planner (Pre-Writing Organizer)";
+    });
+
+    plannerDiv.querySelector("#planClaim").addEventListener("input", e => planner.claim = e.target.value);
+    plannerDiv.querySelector("#planR1").addEventListener("input", e => planner.reason1 = e.target.value);
+    plannerDiv.querySelector("#planR2").addEventListener("input", e => planner.reason2 = e.target.value);
+    plannerDiv.querySelector("#planConc").addEventListener("input", e => planner.conclusion = e.target.value);
+
+    const textarea = document.createElement("textarea");
+    textarea.className = "essay-area";
+    textarea.placeholder = "Write 6–8 complete sentences stating your opinion, supporting it with specific details from Source A and Source B in your own words, and ending with 'For these reasons...'";
+    textarea.value = answers[currentIndex];
+    interactiveContainer.appendChild(textarea);
+
+    const stats = document.createElement("div");
+    stats.className = "writer-stats";
+    const updateStats = () => {
+      const w = countWords(textarea.value);
+      const s = countSentences(textarea.value);
+      stats.innerHTML = `<span>Words: <strong>${w}</strong></span><span>Completed Sentences: <strong>${s}</strong> (Goal: 6–8+)</span>`;
+    };
+    updateStats();
+    interactiveContainer.appendChild(stats);
+
+    textarea.addEventListener("input", () => {
+      answers[currentIndex] = textarea.value;
+      updateStats();
+      updateProgress();
+      renderNavigator();
+    });
+  }
+
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Review & Submit →" : "Next →";
+
+  updateProgress();
+  renderNavigator();
+}
+
+flagBtn.addEventListener("click", () => { if (!submitted) { flagged[currentIndex] = !flagged[currentIndex]; renderQuestion(); } });
+prevBtn.addEventListener("click", () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } });
+nextBtn.addEventListener("click", () => { if (currentIndex < QUESTIONS.length - 1) { currentIndex++; renderQuestion(); } else { openSubmitModal(); } });
+
+function openSubmitModal() {
+  const incomplete = QUESTIONS.map((q, i) => (!isQuestionAnswered(i) ? (q.type === "essay" ? "7 (Opinion Essay needs at least 15 words)" : `#${q.id}`) : null)).filter(Boolean);
+  const flaggedNums = flagged.map((f, i) => (f ? `#${i + 1}` : null)).filter(Boolean);
+  const msgs = [];
+  if (incomplete.length > 0) msgs.push(`Incomplete item(s): ${incomplete.join(", ")}.`);
+  if (flaggedNums.length > 0) msgs.push(`Flagged for review: ${flaggedNums.join(", ")}.`);
+
+  if (msgs.length > 0) { modalWarn.textContent = msgs.join(" "); modalWarn.style.display = "block"; }
+  else { modalWarn.style.display = "none"; }
+  submitModal.classList.add("open");
+}
+
+openSubmitBtn.addEventListener("click", openSubmitModal);
+cancelSubmitBtn.addEventListener("click", () => submitModal.classList.remove("open"));
+submitModal.addEventListener("click", (e) => { if (e.target === submitModal) submitModal.classList.remove("open"); });
+confirmSubmitBtn.addEventListener("click", () => { submitModal.classList.remove("open"); finalizeExam(); });
+
+function finalizeExam() {
+  submitted = true;
+  clearInterval(timerInterval);
+
+  const mcQuestions = QUESTIONS.filter(q => q.type === "mc");
+  let mcScore = 0;
+  const domainStats = {};
+  mcQuestions.forEach((q, idx) => {
+    if (!domainStats[q.domain]) domainStats[q.domain] = { correct: 0, total: 0 };
+    domainStats[q.domain].total++;
+    if (answers[idx] === q.correct) { mcScore++; domainStats[q.domain].correct++; }
+  });
+
+  const pct = Math.round((mcScore / mcQuestions.length) * 100);
+  document.getElementById("scoreBig").textContent = `Reading & Language: ${mcScore} / ${mcQuestions.length} (${pct}%)`;
+  document.getElementById("perfBadge").textContent =
+    mcScore >= 5 ? "Level 5 Reading & Language! Now score the Opinion Essay below." :
+    mcScore >= 4 ? "Level 4 Met Expectations! Score the Opinion Essay below." :
+    "Review the Answer Key & Score the Opinion Essay below.";
+  document.getElementById("timeTakenText").textContent = `Time Taken: ${formatTime(secondsElapsed)}`;
+
+  const domainBreakdown = document.getElementById("domainBreakdown");
+  domainBreakdown.innerHTML = "";
+  Object.entries(domainStats).forEach(([domain, st]) => {
+    const dpct = Math.round((st.correct / st.total) * 100);
+    const barColor = dpct >= 75 ? "#15803d" : dpct >= 50 ? "#d97706" : "#b91c1c";
+    const row = document.createElement("div");
+    row.className = "domain-row";
+    row.innerHTML = `
+      <strong>${domain}</strong>
+      <div class="bar-bg"><div class="bar-fill" style="width:${dpct}%; background:${barColor};"></div></div>
+      <div style="text-align:right; font-weight:700;">${st.correct} / ${st.total}</div>
+    `;
+    domainBreakdown.appendChild(row);
+  });
+
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+  mcQuestions.forEach((q, idx) => {
+    const userAns = answers[idx];
+    const isCorrect = userAns === q.correct;
+    const card = document.createElement("div");
+    card.className = `review-card ${isCorrect ? "correct" : "incorrect"}`;
+
+    const userText = userAns === null
+      ? "<em>Not answered</em>"
+      : `<strong>${LETTERS[userAns]}.</strong> ${q.options[userAns]}`;
+    const correctText = `<strong>${LETTERS[q.correct]}.</strong> ${q.options[q.correct]}`;
+
+    card.innerHTML = `
+      <div class="q-header" style="margin-bottom:12px; padding-bottom:10px;">
+        <div class="q-meta">
+          <span class="q-badge">Question ${q.id}</span>
+          <span class="domain-tag">${q.domain}</span>
+          <span class="std-tag">${q.standard}</span>
+        </div>
+        <span class="status-tag ${isCorrect ? "correct" : "incorrect"}">
+          ${isCorrect ? "✓ Correct" : "✗ Incorrect"}
+        </span>
+      </div>
+      <div class="q-prompt" style="font-size:15.5px; margin-bottom:12px;">${q.prompt}</div>
+      <div class="review-answers">
+        <div class="ans-box ${isCorrect ? "right" : "wrong"}">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px;">YOUR ANSWER</div>
+          <div>${userText}</div>
+        </div>
+        <div class="ans-box right">
+          <div style="font-size:12px; font-weight:700; color:var(--success); margin-bottom:4px;">CORRECT ANSWER</div>
+          <div>${correctText}</div>
+        </div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> ${q.explanation}</div>
+    `;
+    reviewList.appendChild(card);
+  });
+
+  const essayQ = QUESTIONS[6];
+  const studentEssay = answers[6].trim();
+  const essayReviewContainer = document.getElementById("essayReviewContainer");
+  essayReviewContainer.innerHTML = `
+    <div class="review-card essay">
+      <div class="q-header" style="margin-bottom:12px; padding-bottom:10px;">
+        <div class="q-meta">
+          <span class="q-badge">Question 7 • Opinion Writing Task</span>
+          <span class="domain-tag">${essayQ.domain}</span>
+          <span class="std-tag">${essayQ.standard}</span>
+        </div>
+        <span class="status-tag essay">${countWords(studentEssay)} words • ${countSentences(studentEssay)} sentences</span>
+      </div>
+
+      <div style="font-size:15px; margin-bottom:10px;">${essayQ.prompt}</div>
+
+      <div style="font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Student's Written Response</div>
+      <div class="student-essay-box">${studentEssay ? studentEssay.replace(/</g, "&lt;") : "<em>No essay response entered.</em>"}</div>
+
+      <div style="font-size:15px; font-weight:700; margin-top:16px;">Grade 4 NJSLA Opinion Writing Rubric (Parent / Teacher Self-Score)</div>
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>NJSLS Criterion</th>
+            <th>What to Look For (Level 4 — Strong)</th>
+            <th style="width:120px;">Score (1–4)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Clear Opinion &amp; Focus</strong><br><span class="std-tag">W.4.1.A</span></td>
+            <td>Clearly states whether fourth graders should bring Paper Field Journals or Rugged-Case Digital Tablets and stays focused.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+          <tr>
+            <td><strong>Reasons &amp; Source Evidence</strong><br><span class="std-tag">W.4.1.B &amp; RI.4.9</span></td>
+            <td>Supports opinion with at least two specific facts from the texts in own words and addresses a point from the other source.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+          <tr>
+            <td><strong>Linking Words &amp; Conclusion</strong><br><span class="std-tag">W.4.1.C–D</span></td>
+            <td>Connects ideas smoothly (<em>first of all, in addition, although, for these reasons</em>) and ends with a strong concluding sentence.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+          <tr>
+            <td><strong>Complete Sentences &amp; Mechanics</strong><br><span class="std-tag">L.4.1.F &amp; L.4.2</span></td>
+            <td>Every sentence is complete (no <em>"Rather than..."</em> or <em>"Because..."</em> fragments), with accurate commas, capitals, and spelling.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="text-align:right; font-size:15px; font-weight:800; color:var(--primary-dark);" id="rubricTotalBox">Opinion Rubric Total: 12 / 16</div>
+
+      <div class="model-essay">
+        <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Exemplar Level-4 Model Opinion Essay (Note: Either Tool Earns Full Credit When Supported!)</div>
+        <div>${essayQ.modelEssay}</div>
+      </div>
+    </div>
+  `;
+
+  const selects = essayReviewContainer.querySelectorAll("[data-rubric]");
+  const updateRubricTotal = () => {
+    let sum = 0;
+    selects.forEach(s => sum += Number(s.value));
+    document.getElementById("rubricTotalBox").textContent = `Opinion Rubric Total: ${sum} / 16`;
+  };
+  selects.forEach(s => s.addEventListener("change", updateRubricTotal));
+
+  examSection.style.display = "none";
+  resultsSection.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+retakeBtn.addEventListener("click", () => {
+  currentIndex = 0;
+  answers = [null, null, null, null, null, null, ""];
+  flagged = Array(QUESTIONS.length).fill(false);
+  planner = { claim: "", reason1: "", reason2: "", conclusion: "" };
+  plannerOpen = false;
+  submitted = false;
+  secondsElapsed = 0;
+  timerPill.textContent = "Time: 00:00";
+  resultsSection.style.display = "none";
+  examSection.style.display = "block";
+  renderQuestion();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderQuestion();
+startTimer();
+</script>
+<script src="../../assets/portal-config.js"></script>
+<script src="../../assets/portal-auth.js"></script>
+</body>
+</html>
