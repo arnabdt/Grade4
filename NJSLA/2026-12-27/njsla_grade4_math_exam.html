@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grade 4 NJSLA Mathematics Challenge Exam — Set 19 (Dec 27, 2026)</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #dce3ee;
+    --text: #1e293b;
+    --muted: #5b6b82;
+    --primary: #4338ca;
+    --primary-dark: #3730a3;
+    --primary-soft: #eef2ff;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.22);
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    background: #818cf8;
+    color: #1e1b4b;
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  .brand p { margin: 0; font-size: 12px; color: #c7d2fe; }
+  .topbar-stats { display: flex; align-items: center; gap: 12px; font-size: 14px; flex-wrap: wrap; }
+  .pill { background: rgba(255, 255, 255, 0.14); padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+
+  .container { max-width: 1080px; margin: 22px auto 48px; padding: 0 18px; }
+
+  .intro-card {
+    background: var(--surface);
+    border: 1px solid #c7d2fe;
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .intro-card strong { color: var(--text); }
+
+  .exam-grid { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 820px) { .exam-grid { grid-template-columns: 1fr; } }
+
+  .nav-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 84px;
+  }
+  .nav-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin: 0 0 12px; }
+  .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+  .q-num-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 13px;
+    height: 36px;
+    border-radius: 9px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s ease;
+  }
+  .q-num-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .q-num-btn.current {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(67, 56, 202, 0.32);
+  }
+  .q-num-btn.answered:not(.current) { background: #e0e7ff; border-color: #a5b4fc; color: #312e81; }
+  .q-num-btn.flagged::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--warn);
+  }
+
+  .legend { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--border); margin-bottom: 14px; }
+  .legend-row { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+  .dot-current { background: var(--primary); }
+  .dot-answered { background: #e0e7ff; border: 1px solid #a5b4fc; }
+  .dot-flagged { background: var(--warn); border-radius: 50%; width: 9px; height: 9px; margin-left: 1px; }
+
+  .progress-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4338ca, #818cf8); transition: width 0.25s ease; }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+  }
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-badge { background: var(--primary-soft); color: var(--primary-dark); font-weight: 800; font-size: 13px; padding: 5px 11px; border-radius: 8px; border: 1px solid #c7d2fe; }
+  .domain-tag { background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; }
+  .std-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+
+  .flag-btn { background: var(--surface-alt); border: 1.5px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .flag-btn:hover { border-color: var(--warn); color: var(--warn); }
+  .flag-btn.active { background: var(--warn-soft); border-color: var(--warn); color: #92400e; }
+
+  .q-prompt { font-size: 18px; font-weight: 600; margin: 0 0 18px; color: #0f172a; }
+  .q-prompt ul { margin: 10px 0; padding-left: 22px; font-weight: 500; font-size: 16px; }
+  .q-prompt li { margin-bottom: 4px; }
+
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-size: 0.85em; line-height: 1.05; }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+  .frac .den { padding: 1px 3px 0; }
+  .mixed { display: inline-flex; align-items: center; gap: 1px; vertical-align: middle; }
+
+  .q-visual {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 0 0 20px;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+  }
+  .q-visual svg { max-width: 100%; height: auto; }
+
+  .options-list { display: flex; flex-direction: column; gap: 11px; }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+    font-size: 16px;
+  }
+  .option-label:hover { border-color: #a5b4fc; background: #f8f9ff; }
+  .option-label.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .option-label input[type="radio"] { display: none; }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--muted);
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .option-label.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .scratch-wrap { margin-top: 18px; border-top: 1px dashed var(--border); padding-top: 14px; }
+  .scratch-toggle { background: none; border: none; color: var(--primary); font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; }
+  .scratch-area {
+    width: 100%;
+    margin-top: 8px;
+    min-height: 82px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    resize: vertical;
+    background: #fcfdff;
+  }
+
+  .q-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+  .btn { border: none; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; }
+  .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-submit { background: #15803d; color: #fff; width: 100%; padding: 12px 16px; font-size: 15px; }
+  .btn-submit:hover { background: #166534; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28); }
+  .modal h2 { margin: 0 0 10px; font-size: 20px; }
+  .modal p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .modal-warn { background: var(--warn-soft); border: 1px solid #fcd34d; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  #resultsSection { display: none; }
+
+  .score-hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow);
+  }
+  .score-big { font-size: 46px; font-weight: 800; line-height: 1.1; }
+  .perf-pill { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; background: rgba(255, 255, 255, 0.18); }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .domain-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 22px; box-shadow: var(--shadow); }
+  .domain-card h2 { margin: 0 0 14px; font-size: 17px; }
+  .domain-row { display: grid; grid-template-columns: 240px 1fr 70px; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+  @media (max-width: 640px) { .domain-row { grid-template-columns: 1fr; gap: 4px; } }
+  .bar-bg { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .review-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .review-card.correct { border-left-color: var(--success); }
+  .review-card.incorrect { border-left-color: var(--danger); }
+
+  .status-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .status-tag.correct { background: var(--success-soft); color: var(--success); }
+  .status-tag.incorrect { background: var(--danger-soft); color: var(--danger); }
+
+  .review-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; font-size: 14px; }
+  .ans-box { padding: 10px 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
+  .ans-box.right { background: var(--success-soft); border-color: #bbf7d0; }
+  .ans-box.wrong { background: var(--danger-soft); border-color: #fecaca; }
+  .explanation { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #334155; }
+
+  @media print {
+    .topbar, .hero-actions, .nav-panel, #examSection { display: none !important; }
+    #resultsSection { display: block !important; }
+    .review-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+  <style id="g4-lock-style">body:not(.g4-unlocked) > *:not(#g4AuthOverlay) { visibility: hidden !important; } body:not(.g4-unlocked) { overflow: hidden !important; }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">CHALLENGE • SET 19</div>
+      <div>
+        <h1>Grade 4 NJSLA Math — Challenge Edition Set 19 (Dec 27, 2026)</h1>
+        <p>10-Question Multi-Step Challenge • All 5 NJSLS-Math Grade 4 Domains</p>
+      </div>
+    </div>
+    <div class="topbar-stats">
+      <div class="pill" id="answeredPill">Answered: 0 / 10</div>
+      <div class="pill" id="timerPill">Time: 00:00</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="examSection">
+    <div class="intro-card">
+      <strong>Challenge Mode Instructions (Set 19):</strong> Complete all <strong>10 questions</strong> across every Grade 4 NJSLS-Math domain. Double-check which quantity is larger in multi-step comparison problems, test divisibility carefully on pattern totals, and find every missing wall length before computing perimeter!
+      <strong>Answers and explanations stay hidden until you click Final Submit.</strong>
+    </div>
+
+    <div class="exam-grid">
+      <aside class="nav-panel">
+        <h2 class="nav-title">Question Navigator</h2>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="q-grid" id="qGrid"></div>
+
+        <div class="legend">
+          <div class="legend-row"><span class="dot dot-current"></span> Current question</div>
+          <div class="legend-row"><span class="dot dot-answered"></span> Answered</div>
+          <div class="legend-row"><span class="dot dot-flagged"></span> Flagged for review</div>
+        </div>
+
+        <button class="btn btn-submit" id="openSubmitBtn" type="button">Final Submit Exam</button>
+      </aside>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-meta">
+            <span class="q-badge" id="qNumberBadge">Question 1 of 10</span>
+            <span class="domain-tag" id="qDomainTag"></span>
+            <span class="std-tag" id="qStdTag"></span>
+          </div>
+          <button class="flag-btn" id="flagBtn" type="button">⚑ Flag for Review</button>
+        </div>
+
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="q-visual" id="qVisual" style="display:none;"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="scratch-wrap">
+          <button class="scratch-toggle" id="scratchToggle" type="button">+ Show Scratchpad (Recommended)</button>
+          <textarea class="scratch-area" id="scratchArea" style="display:none;" placeholder="Show your multi-step work here..."></textarea>
+        </div>
+
+        <div class="q-footer">
+          <button class="btn btn-secondary" id="prevBtn" type="button">← Previous</button>
+          <button class="btn btn-primary" id="nextBtn" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultsSection">
+    <div class="score-hero">
+      <div>
+        <div style="font-size:13px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; font-weight:700;">
+          Challenge Exam Set 19 Submitted — Official Answer Key Unlocked
+        </div>
+        <div class="score-big" id="scoreBig">0 / 10 (0%)</div>
+        <div class="perf-pill" id="perfBadge"></div>
+        <div style="margin-top:8px; font-size:14px; opacity:0.9;" id="timeTakenText"></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print Report</button>
+        <button class="btn btn-primary" id="retakeBtn" type="button" style="background:#fff; color:#1e1b4b;">Retake Exam</button>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <h2>Performance by Grade 4 NJSLS Domain</h2>
+      <div id="domainBreakdown"></div>
+    </div>
+
+    <h2 style="margin: 0 0 14px; font-size: 20px;">Question-by-Question Answer Key &amp; Explanations</h2>
+    <div id="reviewList"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="submitModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Submit Final Exam?</h2>
+    <p>Once you submit, your answers will be locked and your score, correct answers, and step-by-step explanations will be revealed.</p>
+    <div class="modal-warn" id="modalWarn" style="display:none;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelSubmitBtn" type="button">Go Back &amp; Review</button>
+      <button class="btn btn-submit" id="confirmSubmitBtn" type="button" style="width:auto;">Confirm Final Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const mixed = (w, n, d) => `<span class="mixed"><span>${w}</span>${frac(n, d)}</span>`;
+
+const QUESTIONS = [
+  {
+    id: 1,
+    domain: "Operations & Algebraic Thinking",
+    standard: "4.OA.A.2 & 4.OA.A.3",
+    prompt: "A science planetarium welcomed <strong>336 fourth-grade visitors</strong> on Thursday. That was <strong>6 times as many</strong> visitors as came on Tuesday. On Friday, <strong>25 fewer</strong> visitors came than <strong>4 times</strong> Tuesday's visitors. Staff members seat all of <strong>Tuesday's and Friday's visitors combined</strong> in theater rows that hold <strong>9 seats</strong> each. What is the <strong>minimum number of 9-seat rows</strong> needed so every visitor from Tuesday and Friday combined has a seat?",
+    options: [
+      "23 rows",
+      "28 rows",
+      "29 rows",
+      "32 rows"
+    ],
+    correct: 2,
+    explanation: "Step 1: Tuesday = 336 &divide; 6 = <strong>56 visitors</strong>. Step 2: Friday = (4 &times; 56) &minus; 25 = 224 &minus; 25 = <strong>199 visitors</strong>. Step 3: Combine Tuesday and Friday: 56 + 199 = <strong>255 visitors</strong>. Step 4: Divide by 9 seats per row: 255 &divide; 9 = <strong>28 R 3</strong> (28 &times; 9 = 252). Because 3 remaining visitors still need seats, 28 + 1 = <strong>29 rows</strong> are required."
+  },
+  {
+    id: 2,
+    domain: "Operations & Algebraic Thinking",
+    standard: "4.OA.B.4 & 4.OA.C.5",
+    prompt: "Look at the growing <strong>cross-banner tile pattern</strong> below. Every step has <strong>3 coral center tiles</strong> in the middle row that stay the same, plus <strong>4 matching teal arms</strong> (top-left, top-right, bottom-left, and bottom-right) that each grow by <strong>1 teal tile</strong> every step. If this pattern continues, how many total tiles will be in <strong>Step 12</strong>, and is that total <strong>prime</strong> or <strong>composite</strong>?",
+    visual: `
+      <svg width="470" height="150" viewBox="0 0 470 150" aria-label="Growing tile pattern: Step 1 has 3 coral center tiles plus 4 arms of 1 teal tile each (7 tiles); Step 2 has 3 coral center tiles plus 4 arms of 2 teal tiles each (11 tiles); Step 3 has 3 coral center tiles plus 4 arms of 3 teal tiles each (15 tiles)">
+        <!-- Step 1: 3 coral + 4(1) teal = 7 tiles -->
+        <g transform="translate(26, 28)">
+          <rect x="18" y="28" width="16" height="16" rx="2" fill="#fb7185" stroke="#9f1239" stroke-width="1.4"/>
+          <rect x="36" y="28" width="16" height="16" rx="2" fill="#fb7185" stroke="#9f1239" stroke-width="1.4"/>
+          <rect x="54" y="28" width="16" height="16" rx="2" fill="#fb7185" stroke="#9f1239" stroke-width="1.4"/>
+          <!-- 4 arms of 1 -->
+          <rect x="18" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="54" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="18" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="54" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <text x="44" y="96" font-size="12.5" font-weight="800" fill="#1e1b4b" text-anchor="middle">Step 1 (7 tiles)</text>
+        </g>
+
+        <!-- Step 2: 3 coral + 4(2) teal = 11 tiles -->
+        <g transform="translate(160, 28)">
+          <rect x="36" y="28" width="16" height="16" rx="2" fill="#fb7185" stroke="#9f1239" stroke-width="1.4"/>
+          <rect x="54" y="28" width="16" height="16" rx="2" fill="#fb7185" stroke="#9f1239" stroke-width="1.4"/>
+          <rect x="72" y="28" width="16" height="16" rx="2" fill="#fb7185" stroke="#9f1239" stroke-width="1.4"/>
+          <!-- top-left & top-right arms of 2 -->
+          <rect x="18" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="36" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="72" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="90" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <!-- bottom-left & bottom-right arms of 2 -->
+          <rect x="18" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="36" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="72" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="90" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <text x="62" y="96" font-size="12.5" font-weight="800" fill="#1e1b4b" text-anchor="middle">Step 2 (11 tiles)</text>
+        </g>
+
+        <!-- Step 3: 3 coral + 4(3) teal = 15 tiles -->
+        <g transform="translate(308, 28)">
+          <rect x="54" y="28" width="16" height="16" rx="2" fill="#fb7185" stroke="#9f1239" stroke-width="1.4"/>
+          <rect x="72" y="28" width="16" height="16" rx="2" fill="#fb7185" stroke="#9f1239" stroke-width="1.4"/>
+          <rect x="90" y="28" width="16" height="16" rx="2" fill="#fb7185" stroke="#9f1239" stroke-width="1.4"/>
+          <!-- top-left & top-right arms of 3 -->
+          <rect x="18" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="36" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="54" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="90" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="108" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="126" y="10" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <!-- bottom-left & bottom-right arms of 3 -->
+          <rect x="18" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="36" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="54" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="90" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="108" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <rect x="126" y="46" width="16" height="16" rx="2" fill="#2dd4bf" stroke="#115e59" stroke-width="1.4"/>
+          <text x="80" y="96" font-size="12.5" font-weight="800" fill="#1e1b4b" text-anchor="middle">Step 3 (15 tiles)</text>
+        </g>
+      </svg>
+    `,
+    options: [
+      "48 tiles; composite because 6 &times; 8 = 48",
+      "51 tiles; composite because 3 &times; 17 = 51",
+      "51 tiles; prime because its only factors are 1 and 51",
+      "55 tiles; composite because 5 &times; 11 = 55"
+    ],
+    correct: 1,
+    explanation: "In Step <em>n</em>, there are 3 coral center tiles plus 4 arms of <em>n</em> teal tiles each: Total = 3 + (4 &times; <em>n</em>). For <strong>Step 12</strong>: 3 + (4 &times; 12) = 3 + 48 = <strong>51 tiles</strong>. Don't let 51 fool you into thinking it is prime! Check the digit sum: 5 + 1 = 6 (a multiple of 3), and 51 &divide; 3 = 17, so <strong>51 is composite (3 &times; 17 = 51)</strong>."
+  },
+  {
+    id: 3,
+    domain: "Number & Operations in Base Ten",
+    standard: "4.NBT.A.1, 4.NBT.A.2 & 4.NBT.A.3",
+    prompt: `A regional airport recorded passenger counts at two terminals last month:
+      <ul>
+        <li><strong>North Terminal:</strong> 6 hundred-thousands + 38 thousands + 4 hundreds + 95 ones</li>
+        <li><strong>South Terminal:</strong> 642,810</li>
+      </ul>
+      Which statement accurately compares the value of the digit <strong>4</strong> in the two numbers AND rounds <strong>North Terminal's</strong> passenger count to the <strong>nearest ten thousand</strong>?`,
+    options: [
+      "The 4 in South Terminal's count is 100 times the value of the 4 in North Terminal's count, and North Terminal rounds to 640,000.",
+      "The 4 in South Terminal's count is 10 times the value of the 4 in North Terminal's count, and North Terminal rounds to 640,000.",
+      "The 4 in South Terminal's count is 100 times the value of the 4 in North Terminal's count, and North Terminal rounds to 630,000.",
+      "North Terminal's count (683,495) is greater than South Terminal's count, and North Terminal rounds to 680,000."
+    ],
+    correct: 0,
+    explanation: "First write North Terminal in standard form: 600,000 + 38,000 + 400 + 95 = <strong>638,495</strong>. In South Terminal (6<strong>4</strong>2,810), the 4 is worth <strong>40,000</strong>; in North Terminal (638,<strong>4</strong>95), the 4 is worth <strong>400</strong>, and 40,000 &divide; 400 = <strong>100 times</strong>. Rounding 638,495 to the nearest ten thousand looks at the thousands digit (8 &ge; 5), so it rounds up to <strong>640,000</strong>."
+  },
+  {
+    id: 4,
+    domain: "Number & Operations in Base Ten",
+    standard: "4.NBT.B.4 & 4.NBT.B.5",
+    prompt: "A city recycling center collected <strong>72,400 plastic bottles</strong> in <strong>Week 1</strong>. In <strong>Week 2</strong>, it collected <strong>18,750 fewer</strong> bottles than in Week 1. In <strong>Week 3</strong>, <strong>65 local schools</strong> each dropped off <strong>86 bottles</strong>, and city trucks delivered another <strong>49,820 bottles</strong>. Which week—<strong>Week 2</strong> or <strong>Week 3</strong>—had more total bottles collected, and how many more?",
+    options: [
+      "Week 2 had 1,760 more bottles collected than Week 3.",
+      "Week 3 had 2,760 more bottles collected than Week 2.",
+      "Week 2 had 35,740 more bottles collected than Week 3.",
+      "Week 3 had 1,760 more bottles collected than Week 2."
+    ],
+    correct: 3,
+    explanation: "Step 1: Week 2 total = 72,400 &minus; 18,750 = <strong>53,650 bottles</strong>. Step 2: Week 3 school drop-offs = 65 &times; 86 = (65 &times; 80) + (65 &times; 6) = 5,200 + 390 = 5,590 bottles, so Week 3 total = 5,590 + 49,820 = <strong>55,410 bottles</strong>. Step 3: Compare carefully! 55,410 (Week 3) is greater than 53,650 (Week 2) by 55,410 &minus; 53,650 = <strong>1,760 bottles</strong>, so <strong>Week 3 had 1,760 more bottles collected than Week 2</strong>."
+  },
+  {
+    id: 5,
+    domain: "Number & Operations in Base Ten",
+    standard: "4.NBT.B.4 & 4.NBT.B.6",
+    prompt: "A glassworks factory made <strong>3,650 glass marbles</strong> on Monday and <strong>2,131 glass marbles</strong> on Tuesday. Before packing, inspectors removed <strong>48 chipped marbles</strong>. Workers packed the remaining good marbles equally into <strong>8 display jars</strong> and put the leftover marbles into a small sample pouch. How many marbles went into <strong>each display jar</strong>, and how many marbles went into the <strong>sample pouch</strong>?",
+    options: [
+      "722 marbles per jar; 5 marbles in the sample pouch",
+      "716 marbles per jar; 5 marbles in the sample pouch",
+      "716 marbles per jar; 3 marbles in the sample pouch",
+      "76 marbles per jar; 5 marbles in the sample pouch"
+    ],
+    correct: 1,
+    explanation: "Step 1: Total produced = 3,650 + 2,131 = 5,781 marbles. Step 2: Remove chipped marbles: 5,781 &minus; 48 = <strong>5,733 good marbles</strong>. Step 3: Divide equally among 8 jars: 5,733 &divide; 8 = <strong>716 R 5</strong> (since 8 &times; 700 = 5,600 and 8 &times; 16 = 128, leaving 133 &minus; 128 = 5). Each jar gets <strong>716 marbles</strong>, with <strong>5 marbles</strong> in the sample pouch."
+  },
+  {
+    id: 6,
+    domain: "Number & Operations — Fractions",
+    standard: "4.NF.A.1, 4.NF.B.3c & 4.NF.B.4c",
+    prompt: `As shown in the boardwalk diagram below, a park crew is repairing a wooden boardwalk that is ${mixed(10, 1, 6)} meters long. On Monday, the crew repairs <strong>5 equal sections</strong> that are each ${frac(5, 6)} meter long. On Tuesday, the crew repairs another ${mixed(3, 4, 6)} meters. Which mixed number in <strong>simplest equivalent form</strong> represents how many meters of boardwalk <strong>still need to be repaired</strong>?`,
+    visual: `
+      <svg width="465" height="118" viewBox="0 0 465 118" aria-label="Tape diagram of total boardwalk length 10 1/6 meters divided into 5 sections of 5/6 meter repaired Monday, 3 4/6 meters repaired Tuesday, and remaining ? meters">
+        <!-- Top total brace label -->
+        <line x1="25" y1="24" x2="440" y2="24" stroke="#1e1b4b" stroke-width="2"/>
+        <line x1="25" y1="18" x2="25" y2="30" stroke="#1e1b4b" stroke-width="2"/>
+        <line x1="440" y1="18" x2="440" y2="30" stroke="#1e1b4b" stroke-width="2"/>
+        <rect x="165" y="10" width="135" height="22" fill="#f8fafc"/>
+        <text x="232.5" y="25" font-size="13" font-weight="800" fill="#1e1b4b" text-anchor="middle">Total = 10 1/6 m</text>
+
+        <!-- Monday: 5 blocks of 5/6 m (total 4 1/6 m -> width 170 px, 34 px each) -->
+        <rect x="25" y="42" width="34" height="38" fill="#c7d2fe" stroke="#4338ca" stroke-width="1.8"/>
+        <rect x="59" y="42" width="34" height="38" fill="#c7d2fe" stroke="#4338ca" stroke-width="1.8"/>
+        <rect x="93" y="42" width="34" height="38" fill="#c7d2fe" stroke="#4338ca" stroke-width="1.8"/>
+        <rect x="127" y="42" width="34" height="38" fill="#c7d2fe" stroke="#4338ca" stroke-width="1.8"/>
+        <rect x="161" y="42" width="34" height="38" fill="#c7d2fe" stroke="#4338ca" stroke-width="1.8"/>
+        <g font-size="11" font-weight="800" fill="#1e1b4b" text-anchor="middle">
+          <text x="42" y="65">5/6</text><text x="76" y="65">5/6</text><text x="110" y="65">5/6</text><text x="144" y="65">5/6</text><text x="178" y="65">5/6</text>
+        </g>
+        <text x="110" y="99" font-size="11.5" font-weight="700" fill="#3730a3" text-anchor="middle">Monday (5 &times; 5/6 m)</text>
+
+        <!-- Tuesday: 3 4/6 m -> width 150 px -->
+        <rect x="195" y="42" width="150" height="38" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/>
+        <text x="270" y="65" font-size="12.5" font-weight="800" fill="#064e3b" text-anchor="middle">3 4/6 m</text>
+        <text x="270" y="99" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">Tuesday</text>
+
+        <!-- Remaining: 2 2/6 m -> width 95 px -->
+        <rect x="345" y="42" width="95" height="38" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+        <text x="392.5" y="65" font-size="13.5" font-weight="800" fill="#92400e" text-anchor="middle">? m</text>
+        <text x="392.5" y="99" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">Left to Repair</text>
+      </svg>
+    `,
+    options: [
+      `${mixed(2, 2, 3)} meters`,
+      `${mixed(3, 1, 3)} meters`,
+      `${mixed(2, 1, 3)} meters`,
+      `${mixed(5, 2, 3)} meters`
+    ],
+    correct: 2,
+    explanation: `Step 1: Monday = 5 &times; ${frac(5, 6)} = ${frac(25, 6)} = ${mixed(4, 1, 6)} meters. Step 2: Total repaired = ${mixed(4, 1, 6)} + ${mixed(3, 4, 6)} = <strong>${mixed(7, 5, 6)} meters</strong>. Step 3: Regroup ${mixed(10, 1, 6)} as ${mixed(9, 7, 6)} and subtract: ${mixed(9, 7, 6)} &minus; ${mixed(7, 5, 6)} = ${mixed(2, 2, 6)} meters. Divide numerator and denominator of ${frac(2, 6)} by 2 to get <strong>${mixed(2, 1, 3)} meters</strong>.`
+  },
+  {
+    id: 7,
+    domain: "Number & Operations — Fractions",
+    standard: "4.NF.C.5, 4.NF.C.6 & 4.NF.C.7",
+    prompt: `In a greenhouse experiment, three bean sprouts were measured after two months:
+      <ul>
+        <li><strong>Sprout A</strong> grew ${frac(5, 10)} meter in May and ${frac(8, 100)} meter in June.</li>
+        <li><strong>Sprout B</strong> grew <strong>0.62 meter</strong> in total.</li>
+        <li><strong>Sprout C</strong> grew ${frac(60, 100)} meter in total.</li>
+      </ul>
+      Which list orders the three sprouts from <strong>shortest</strong> total growth to <strong>tallest</strong> total growth?`,
+    options: [
+      "Sprout A (0.58 m), Sprout C (0.60 m), Sprout B (0.62 m)",
+      "Sprout C (0.60 m), Sprout A (0.58 m), Sprout B (0.62 m)",
+      "Sprout B (0.62 m), Sprout C (0.60 m), Sprout A (0.58 m)",
+      "Sprout C (0.60 m), Sprout B (0.62 m), Sprout A (0.85 m)"
+    ],
+    correct: 0,
+    explanation: `Rewrite Sprout A's May growth in hundredths: ${frac(5, 10)} = ${frac(50, 100)}, so ${frac(50, 100)} + ${frac(8, 100)} = ${frac(58, 100)} = <strong>0.58 m</strong>. Sprout C is ${frac(60, 100)} = <strong>0.60 m</strong>, and Sprout B is <strong>0.62 m</strong>. From shortest to tallest: <strong>0.58 m &lt; 0.60 m &lt; 0.62 m (Sprout A, Sprout C, Sprout B)</strong>.`
+  },
+  {
+    id: 8,
+    domain: "Measurement & Data",
+    standard: "4.MD.A.3",
+    prompt: "The L-shaped school robotics arena shown below has <strong>90&deg; right angles</strong> at every corner. What are the <strong>total floor area</strong> and the <strong>outer perimeter</strong> of the robotics arena?",
+    visual: `
+      <svg width="360" height="215" viewBox="0 0 360 215" aria-label="L-shaped robotics arena with top horizontal wall 14 m, left vertical wall 9 m, bottom-left horizontal wall 6 m, upper-right vertical wall 4 m, and two unlabeled inner step walls">
+        <!-- Scale: 1 m = 16 px. Origin top-left (70, 36).
+             Top: (70,36) -> (294,36) [14m = 224px]
+             Right upper: (294,36) -> (294,100) [4m = 64px]
+             Inner horizontal: (294,100) -> (166,100) [8m = 128px]
+             Inner vertical: (166,100) -> (166,180) [5m = 80px]
+             Bottom left: (166,180) -> (70,180) [6m = 96px]
+             Left: (70,180) -> (70,36) [9m = 144px] -->
+        <polygon points="70,36 294,36 294,100 166,100 166,180 70,180" fill="#eef2ff" stroke="#4338ca" stroke-width="2.6"/>
+
+        <!-- Right-angle corner squares -->
+        <polyline points="70,48 82,48 82,36" fill="none" stroke="#dc2626" stroke-width="1.7"/>
+        <polyline points="282,36 282,48 294,48" fill="none" stroke="#dc2626" stroke-width="1.7"/>
+        <polyline points="282,100 282,88 294,88" fill="none" stroke="#dc2626" stroke-width="1.7"/>
+        <polyline points="166,112 178,112 178,100" fill="none" stroke="#dc2626" stroke-width="1.7"/>
+        <polyline points="154,180 154,168 166,168" fill="none" stroke="#dc2626" stroke-width="1.7"/>
+        <polyline points="70,168 82,168 82,180" fill="none" stroke="#dc2626" stroke-width="1.7"/>
+
+        <!-- Dimension labels -->
+        <text x="182" y="25" font-size="13.5" font-weight="800" fill="#1e1b4b" text-anchor="middle">14 m</text>
+        <text x="44" y="112" font-size="13.5" font-weight="800" fill="#1e1b4b" text-anchor="middle">9 m</text>
+        <text x="118" y="200" font-size="13.5" font-weight="800" fill="#1e1b4b" text-anchor="middle">6 m</text>
+        <text x="318" y="73" font-size="13.5" font-weight="800" fill="#1e1b4b" text-anchor="middle">4 m</text>
+        <text x="230" y="118" font-size="12.5" font-weight="800" fill="#b45309" text-anchor="middle">? m</text>
+        <text x="184" y="145" font-size="12.5" font-weight="800" fill="#b45309" text-anchor="start">? m</text>
+      </svg>
+    `,
+    options: [
+      "Area = 86 square meters; Perimeter = 33 meters",
+      "Area = 126 square meters; Perimeter = 46 meters",
+      "Area = 94 square meters; Perimeter = 46 meters",
+      "Area = 86 square meters; Perimeter = 46 meters"
+    ],
+    correct: 3,
+    explanation: "Step 1: Find the two unlabeled inner walls! Inner horizontal wall = 14 m &minus; 6 m = <strong>8 m</strong>; inner vertical wall = 9 m &minus; 4 m = <strong>5 m</strong>. Step 2: Add all 6 walls for perimeter: 14 + 4 + 8 + 5 + 6 + 9 = <strong>46 meters</strong>. Step 3: Split vertically into a left 6 m &times; 9 m rectangle (54 sq m) and a right 8 m &times; 4 m rectangle (32 sq m): 54 + 32 = <strong>86 square meters</strong>."
+  },
+  {
+    id: 9,
+    domain: "Measurement & Data",
+    standard: "4.MD.B.4",
+    prompt: `Seven backyard rain gauges were measured to the nearest ${frac(1, 8)} inch after an April storm and plotted on the line plot below. What is the <strong>combined rainfall</strong> of all gauges that collected <strong>at least ${mixed(1, 5, 8)} inches</strong> of rain, <strong>minus</strong> the <strong>combined rainfall</strong> of all gauges that collected <strong>less than ${mixed(1, 1, 2)} inches</strong> of rain?`,
+    visual: `
+      <svg width="455" height="150" viewBox="0 0 455 150" aria-label="Line plot of 7 rain gauges in inches from 1 to 2 by eighths: 1 X at 1 1/8, 2 Xs at 1 2/8, 3 Xs at 1 5/8, and 1 X at 1 7/8">
+        <!-- Number line from x=42 (1) to x=410 (2), step=46px per 1/8 -->
+        <line x1="30" y1="104" x2="422" y2="104" stroke="#1e293b" stroke-width="2.4"/>
+        <!-- Ticks at 42 + k*46 for k=0..8 -->
+        <g stroke="#1e293b" stroke-width="2">
+          <line x1="42" y1="97" x2="42" y2="111"/>
+          <line x1="88" y1="99" x2="88" y2="109"/>
+          <line x1="134" y1="99" x2="134" y2="109"/>
+          <line x1="180" y1="99" x2="180" y2="109"/>
+          <line x1="226" y1="97" x2="226" y2="111"/>
+          <line x1="272" y1="99" x2="272" y2="109"/>
+          <line x1="318" y1="99" x2="318" y2="109"/>
+          <line x1="364" y1="99" x2="364" y2="109"/>
+          <line x1="410" y1="97" x2="410" y2="111"/>
+        </g>
+        <g font-size="11.5" font-weight="700" fill="#1e293b" text-anchor="middle">
+          <text x="42" y="126">1</text>
+          <text x="88" y="126">1 1/8</text>
+          <text x="134" y="126">1 2/8</text>
+          <text x="180" y="126">1 3/8</text>
+          <text x="226" y="126">1 4/8</text>
+          <text x="272" y="126">1 5/8</text>
+          <text x="318" y="126">1 6/8</text>
+          <text x="364" y="126">1 7/8</text>
+          <text x="410" y="126">2</text>
+          <text x="226" y="144" font-size="12" fill="#475569">Rainfall Collected (inches)</text>
+        </g>
+        <!-- X marks: k=1 (x=88): 1; k=2 (x=134): 2; k=5 (x=272): 3; k=7 (x=364): 1 -->
+        <g font-size="16" font-weight="900" fill="#4338ca" text-anchor="middle">
+          <text x="88" y="88">&times;</text>
+
+          <text x="134" y="88">&times;</text>
+          <text x="134" y="66">&times;</text>
+
+          <text x="272" y="88">&times;</text>
+          <text x="272" y="66">&times;</text>
+          <text x="272" y="44">&times;</text>
+
+          <text x="364" y="88">&times;</text>
+        </g>
+      </svg>
+    `,
+    options: [
+      `${frac(6, 8)} inch`,
+      `${mixed(3, 1, 8)} inches`,
+      `${mixed(1, 1, 8)} inches`,
+      `${mixed(3, 3, 8)} inches`
+    ],
+    correct: 1,
+    explanation: `Step 1: Gauges with <strong>at least ${mixed(1, 5, 8)} in</strong>: three gauges at ${mixed(1, 5, 8)} (${frac(13, 8)}) plus one gauge at ${mixed(1, 7, 8)} (${frac(15, 8)}) = (3 &times; ${frac(13, 8)}) + ${frac(15, 8)} = ${frac(39, 8)} + ${frac(15, 8)} = <strong>${frac(54, 8)} in</strong>. Step 2: Gauges with <strong>less than ${mixed(1, 1, 2)} (${mixed(1, 4, 8)}) in</strong>: one gauge at ${mixed(1, 1, 8)} (${frac(9, 8)}) plus two gauges at ${mixed(1, 2, 8)} (${frac(10, 8)}) = ${frac(9, 8)} + (2 &times; ${frac(10, 8)}) = <strong>${frac(29, 8)} in</strong>. Step 3: Subtract: ${frac(54, 8)} &minus; ${frac(29, 8)} = ${frac(25, 8)} = <strong>${mixed(3, 1, 8)} inches</strong>.`
+  },
+  {
+    id: 10,
+    domain: "Geometry",
+    standard: "4.G.A.1, 4.G.A.2 & 4.G.A.3",
+    prompt: "Sofia starts with a <strong>square</strong> sheet of origami paper whose four sides each measure <strong>10 cm</strong> and whose four corners are <strong>90&deg; right angles</strong>. She draws <strong>one straight diagonal</strong> from the top-left corner to the bottom-right corner and cuts along that diagonal to split the square into <strong>two identical triangles</strong>. Which statement accurately describes each of those two triangles?",
+    options: [
+      "Each triangle is an acute equilateral triangle with three 60&deg; angles and 3 lines of symmetry.",
+      "Each triangle is a right scalene triangle with angles of 90&deg;, 60&deg;, and 30&deg; and 0 lines of symmetry.",
+      "Each triangle is a right isosceles triangle with angles of 90&deg;, 45&deg;, and 45&deg; and exactly 1 line of symmetry.",
+      "Each triangle is an obtuse isosceles triangle with two 10 cm sides and 2 lines of symmetry."
+    ],
+    correct: 2,
+    explanation: "Each half-square keeps one intact <strong>90&deg; right angle</strong> and two equal <strong>10 cm</strong> sides from the square, while the diagonal cut is longer than 10 cm and splits the other two 90&deg; corners in half (90&deg; &divide; 2 = <strong>45&deg;</strong> and <strong>45&deg;</strong>). Two equal sides plus one 90&deg; angle make a <strong>right isosceles triangle</strong>, which folds onto itself along <strong>exactly 1 line of symmetry</strong> from the 90&deg; corner to the midpoint of the diagonal."
+  }
+];
+
+let currentIndex = 0;
+let answers = Array(QUESTIONS.length).fill(null);
+let flagged = Array(QUESTIONS.length).fill(false);
+let scratchNotes = Array(QUESTIONS.length).fill("");
+let submitted = false;
+let secondsElapsed = 0;
+let timerInterval = null;
+
+const qGrid = document.getElementById("qGrid");
+const qNumberBadge = document.getElementById("qNumberBadge");
+const qDomainTag = document.getElementById("qDomainTag");
+const qStdTag = document.getElementById("qStdTag");
+const qPrompt = document.getElementById("qPrompt");
+const qVisual = document.getElementById("qVisual");
+const optionsList = document.getElementById("optionsList");
+const flagBtn = document.getElementById("flagBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const answeredPill = document.getElementById("answeredPill");
+const timerPill = document.getElementById("timerPill");
+const progressFill = document.getElementById("progressFill");
+const scratchToggle = document.getElementById("scratchToggle");
+const scratchArea = document.getElementById("scratchArea");
+const openSubmitBtn = document.getElementById("openSubmitBtn");
+const submitModal = document.getElementById("submitModal");
+const modalWarn = document.getElementById("modalWarn");
+const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+const examSection = document.getElementById("examSection");
+const resultsSection = document.getElementById("resultsSection");
+const retakeBtn = document.getElementById("retakeBtn");
+
+const LETTERS = ["A", "B", "C", "D"];
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!submitted) { secondsElapsed++; timerPill.textContent = `Time: ${formatTime(secondsElapsed)}`; }
+  }, 1000);
+}
+
+function updateProgress() {
+  const count = answers.filter(a => a !== null).length;
+  answeredPill.textContent = `Answered: ${count} / ${QUESTIONS.length}`;
+  progressFill.style.width = `${(count / QUESTIONS.length) * 100}%`;
+}
+
+function renderNavigator() {
+  qGrid.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-num-btn";
+    if (idx === currentIndex) btn.classList.add("current");
+    if (answers[idx] !== null) btn.classList.add("answered");
+    if (flagged[idx]) btn.classList.add("flagged");
+    btn.textContent = q.id;
+    btn.addEventListener("click", () => { currentIndex = idx; renderQuestion(); });
+    qGrid.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIndex];
+  qNumberBadge.textContent = `Question ${q.id} of ${QUESTIONS.length}`;
+  qDomainTag.textContent = q.domain;
+  qStdTag.textContent = q.standard;
+  qPrompt.innerHTML = q.prompt;
+
+  if (q.visual) { qVisual.innerHTML = q.visual; qVisual.style.display = "flex"; }
+  else { qVisual.innerHTML = ""; qVisual.style.display = "none"; }
+
+  flagBtn.classList.toggle("active", flagged[currentIndex]);
+  flagBtn.textContent = flagged[currentIndex] ? "⚑ Flagged for Review" : "⚑ Flag for Review";
+
+  optionsList.innerHTML = "";
+  q.options.forEach((optHtml, optIdx) => {
+    const label = document.createElement("label");
+    label.className = "option-label" + (answers[currentIndex] === optIdx ? " selected" : "");
+    label.innerHTML = `
+      <input type="radio" name="q_${q.id}" value="${optIdx}" ${answers[currentIndex] === optIdx ? "checked" : ""} />
+      <span class="opt-letter">${LETTERS[optIdx]}</span>
+      <span>${optHtml}</span>
+    `;
+    label.addEventListener("click", () => {
+      if (submitted) return;
+      answers[currentIndex] = optIdx;
+      updateProgress();
+      renderQuestion();
+    });
+    optionsList.appendChild(label);
+  });
+
+  scratchArea.value = scratchNotes[currentIndex];
+  if (scratchNotes[currentIndex].trim().length > 0) {
+    scratchArea.style.display = "block";
+    scratchToggle.textContent = "− Hide Scratchpad";
+  } else {
+    scratchArea.style.display = "none";
+    scratchToggle.textContent = "+ Show Scratchpad (Recommended)";
+  }
+
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Review & Submit →" : "Next →";
+
+  updateProgress();
+  renderNavigator();
+}
+
+flagBtn.addEventListener("click", () => { if (!submitted) { flagged[currentIndex] = !flagged[currentIndex]; renderQuestion(); } });
+prevBtn.addEventListener("click", () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } });
+nextBtn.addEventListener("click", () => { if (currentIndex < QUESTIONS.length - 1) { currentIndex++; renderQuestion(); } else { openSubmitModal(); } });
+scratchToggle.addEventListener("click", () => {
+  const hidden = scratchArea.style.display === "none";
+  scratchArea.style.display = hidden ? "block" : "none";
+  scratchToggle.textContent = hidden ? "− Hide Scratchpad" : "+ Show Scratchpad (Recommended)";
+});
+scratchArea.addEventListener("input", () => { scratchNotes[currentIndex] = scratchArea.value; });
+
+function openSubmitModal() {
+  const unanswered = answers.map((a, i) => (a === null ? i + 1 : null)).filter(Boolean);
+  const flaggedNums = flagged.map((f, i) => (f ? i + 1 : null)).filter(Boolean);
+  const msgs = [];
+  if (unanswered.length > 0) msgs.push(`You have ${unanswered.length} unanswered question(s): #${unanswered.join(", #")}.`);
+  if (flaggedNums.length > 0) msgs.push(`Flagged for review: #${flaggedNums.join(", #")}.`);
+
+  if (msgs.length > 0) { modalWarn.textContent = msgs.join(" "); modalWarn.style.display = "block"; }
+  else { modalWarn.style.display = "none"; }
+  submitModal.classList.add("open");
+}
+
+openSubmitBtn.addEventListener("click", openSubmitModal);
+cancelSubmitBtn.addEventListener("click", () => submitModal.classList.remove("open"));
+submitModal.addEventListener("click", (e) => { if (e.target === submitModal) submitModal.classList.remove("open"); });
+confirmSubmitBtn.addEventListener("click", () => { submitModal.classList.remove("open"); finalizeExam(); });
+
+function getPerformanceLevel(pct) {
+  if (pct >= 87) return "Level 5: Exceeded Expectations (Challenge Master!)";
+  if (pct >= 73) return "Level 4: Met Expectations";
+  if (pct >= 53) return "Level 3: Approached Expectations";
+  if (pct >= 33) return "Level 2: Partially Met Expectations";
+  return "Level 1: Keep Practicing";
+}
+
+function finalizeExam() {
+  submitted = true;
+  clearInterval(timerInterval);
+
+  let score = 0;
+  const domainStats = {};
+  QUESTIONS.forEach((q, idx) => {
+    if (!domainStats[q.domain]) domainStats[q.domain] = { correct: 0, total: 0 };
+    domainStats[q.domain].total++;
+    if (answers[idx] === q.correct) { score++; domainStats[q.domain].correct++; }
+  });
+
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  document.getElementById("scoreBig").textContent = `${score} / ${QUESTIONS.length} (${pct}%)`;
+  document.getElementById("perfBadge").textContent = getPerformanceLevel(pct);
+  document.getElementById("timeTakenText").textContent = `Time Taken: ${formatTime(secondsElapsed)}`;
+
+  const domainBreakdown = document.getElementById("domainBreakdown");
+  domainBreakdown.innerHTML = "";
+  Object.entries(domainStats).forEach(([domain, st]) => {
+    const dpct = Math.round((st.correct / st.total) * 100);
+    const barColor = dpct >= 75 ? "#15803d" : dpct >= 50 ? "#d97706" : "#b91c1c";
+    const row = document.createElement("div");
+    row.className = "domain-row";
+    row.innerHTML = `
+      <strong>${domain}</strong>
+      <div class="bar-bg"><div class="bar-fill" style="width:${dpct}%; background:${barColor};"></div></div>
+      <div style="text-align:right; font-weight:700;">${st.correct} / ${st.total}</div>
+    `;
+    domainBreakdown.appendChild(row);
+  });
+
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const userAns = answers[idx];
+    const isCorrect = userAns === q.correct;
+    const card = document.createElement("div");
+    card.className = `review-card ${isCorrect ? "correct" : "incorrect"}`;
+
+    const userText = userAns === null
+      ? "<em>Not answered</em>"
+      : `<strong>${LETTERS[userAns]}.</strong> ${q.options[userAns]}`;
+    const correctText = `<strong>${LETTERS[q.correct]}.</strong> ${q.options[q.correct]}`;
+
+    card.innerHTML = `
+      <div class="q-header" style="margin-bottom:12px; padding-bottom:10px;">
+        <div class="q-meta">
+          <span class="q-badge">Question ${q.id}</span>
+          <span class="domain-tag">${q.domain}</span>
+          <span class="std-tag">${q.standard}</span>
+        </div>
+        <span class="status-tag ${isCorrect ? "correct" : "incorrect"}">
+          ${isCorrect ? "✓ Correct" : "✗ Incorrect"}
+        </span>
+      </div>
+      <div class="q-prompt" style="font-size:16px; margin-bottom:12px;">${q.prompt}</div>
+      ${q.visual ? `<div class="q-visual" style="margin-bottom:12px;">${q.visual}</div>` : ""}
+      <div class="review-answers">
+        <div class="ans-box ${isCorrect ? "right" : "wrong"}">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px;">YOUR ANSWER</div>
+          <div>${userText}</div>
+        </div>
+        <div class="ans-box right">
+          <div style="font-size:12px; font-weight:700; color:var(--success); margin-bottom:4px;">CORRECT ANSWER</div>
+          <div>${correctText}</div>
+        </div>
+      </div>
+      <div class="explanation">
+        <strong>Explanation:</strong> ${q.explanation}
+      </div>
+    `;
+    reviewList.appendChild(card);
+  });
+
+  examSection.style.display = "none";
+  resultsSection.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+retakeBtn.addEventListener("click", () => {
+  currentIndex = 0;
+  answers = Array(QUESTIONS.length).fill(null);
+  flagged = Array(QUESTIONS.length).fill(false);
+  scratchNotes = Array(QUESTIONS.length).fill("");
+  submitted = false;
+  secondsElapsed = 0;
+  timerPill.textContent = "Time: 00:00";
+  resultsSection.style.display = "none";
+  examSection.style.display = "block";
+  renderQuestion();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderQuestion();
+startTimer();
+</script>
+<script src="../../assets/portal-config.js"></script>
+<script src="../../assets/portal-auth.js"></script>
+</body>
+</html>
