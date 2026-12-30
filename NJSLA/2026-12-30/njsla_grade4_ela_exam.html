@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grade 4 NJSLA ELA Reading Comprehension Exam — Set 14 (Dec 30, 2026)</title>
+<style>
+  :root {
+    --bg: #f4f8f7;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #d5e2df;
+    --text: #1e293b;
+    --muted: #556967;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-soft: #f0fdfa;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #064e3b;
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.22);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    background: #5eead4;
+    color: #064e3b;
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  .brand p { margin: 0; font-size: 12px; color: #ccfbf1; }
+  .topbar-stats { display: flex; align-items: center; gap: 12px; font-size: 14px; flex-wrap: wrap; }
+  .pill { background: rgba(255, 255, 255, 0.14); padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+
+  .container { max-width: 1120px; margin: 22px auto 48px; padding: 0 18px; }
+
+  .intro-card {
+    background: var(--surface);
+    border: 1px solid #99f6e4;
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .intro-card strong { color: var(--text); }
+
+  .nav-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .nav-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-right: 4px; }
+  .q-num-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    min-width: 38px;
+    padding: 0 11px;
+    height: 38px;
+    border-radius: 9px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s ease;
+  }
+  .q-num-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .q-num-btn.current {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.32);
+  }
+  .q-num-btn.answered:not(.current) { background: #ccfbf1; border-color: #5eead4; color: #115e59; }
+  .q-num-btn.flagged::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--warn);
+  }
+
+  .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .workspace.no-passage { grid-template-columns: 1fr; max-width: 860px; margin: 0 auto; }
+  @media (max-width: 860px) { .workspace { grid-template-columns: 1fr; } }
+
+  .passage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 82px;
+  }
+  @media (max-width: 860px) { .passage-card { position: static; } }
+  .passage-type {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    border: 1px solid #99f6e4;
+  }
+  .passage-title { margin: 0 0 14px; font-size: 20px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .passage-body p { margin: 0 0 14px; font-size: 15.5px; color: #1e293b; }
+  .sub-account {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .sub-account h3 {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary-dark);
+  }
+  .para-num {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    border: 1px solid #99f6e4;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+  }
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-badge { background: var(--primary-soft); color: var(--primary-dark); font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 8px; border: 1px solid #99f6e4; }
+  .domain-tag { background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+  .std-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+
+  .flag-btn { background: var(--surface-alt); border: 1.5px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .flag-btn:hover { border-color: var(--warn); color: var(--warn); }
+  .flag-btn.active { background: var(--warn-soft); border-color: var(--warn); color: #92400e; }
+
+  .q-prompt { font-size: 17px; font-weight: 600; margin: 0 0 18px; color: #0f172a; }
+  .quote-box { background: #f0fdfa; border-left: 4px solid var(--primary); padding: 10px 14px; margin: 10px 0 14px; font-style: italic; font-weight: 500; color: #334155; border-radius: 0 8px 8px 0; }
+
+  .options-list { display: flex; flex-direction: column; gap: 11px; }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+    font-size: 15.5px;
+  }
+  .option-label:hover { border-color: #5eead4; background: #f0fdfa; }
+  .option-label.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .option-label input[type="radio"] { display: none; }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--muted);
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .option-label.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .q-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+  .btn { border: none; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; }
+  .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-submit { background: #15803d; color: #fff; }
+  .btn-submit:hover { background: #166534; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28); }
+  .modal h2 { margin: 0 0 10px; font-size: 20px; }
+  .modal p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .modal-warn { background: var(--warn-soft); border: 1px solid #fcd34d; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  #resultsSection { display: none; }
+
+  .score-hero {
+    background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow);
+  }
+  .score-big { font-size: 44px; font-weight: 800; line-height: 1.1; }
+  .perf-pill { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; background: rgba(255, 255, 255, 0.18); }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .domain-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 22px; box-shadow: var(--shadow); }
+  .domain-card h2 { margin: 0 0 14px; font-size: 17px; }
+  .domain-row { display: grid; grid-template-columns: 240px 1fr 70px; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+  @media (max-width: 640px) { .domain-row { grid-template-columns: 1fr; gap: 4px; } }
+  .bar-bg { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .review-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .review-card.correct { border-left-color: var(--success); }
+  .review-card.incorrect { border-left-color: var(--danger); }
+
+  .status-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .status-tag.correct { background: var(--success-soft); color: var(--success); }
+  .status-tag.incorrect { background: var(--danger-soft); color: var(--danger); }
+
+  .review-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; font-size: 14px; }
+  .ans-box { padding: 10px 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
+  .ans-box.right { background: var(--success-soft); border-color: #bbf7d0; }
+  .ans-box.wrong { background: var(--danger-soft); border-color: #fecaca; }
+  .explanation { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #334155; }
+
+  @media print {
+    .topbar, .hero-actions, .nav-bar, #examSection { display: none !important; }
+    #resultsSection { display: block !important; }
+    .review-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+  <style id="g4-lock-style">body:not(.g4-unlocked) > *:not(#g4AuthOverlay) { visibility: hidden !important; } body:not(.g4-unlocked) { overflow: hidden !important; }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">ELA READING • SET 14</div>
+      <div>
+        <h1>Grade 4 NJSLA ELA — Reading Comprehension Set 14 (Dec 30, 2026)</h1>
+        <p>10 Reading Questions • Literary Fiction, Wetland Science &amp; Paired History of Books</p>
+      </div>
+    </div>
+    <div class="topbar-stats">
+      <div class="pill" id="answeredPill">Answered: 0 / 10</div>
+      <div class="pill" id="timerPill">Time: 00:00</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="examSection">
+    <div class="intro-card">
+      <strong>NJSLA Reading Comprehension Instructions (Set 14):</strong> Read each passage carefully in the left panel before answering its questions on the right. Pay special attention to academic connecting words—notice that <em>Likewise</em> means <strong>"in a similar way"</strong> (like <em>Similarly</em>), whereas <em>Unlike</em> and <em>In contrast</em> signal an <strong>opposite difference</strong>!
+      <strong>Answers and explanations stay hidden until you click Final Submit.</strong>
+    </div>
+
+    <div class="nav-bar">
+      <div class="nav-left">
+        <span class="nav-label">Questions:</span>
+        <div id="qGrid" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+      <button class="btn btn-submit" id="openSubmitBtn" type="button">Final Submit Exam</button>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <article class="passage-card" id="passageCard">
+        <span class="passage-type" id="passageType"></span>
+        <h2 class="passage-title" id="passageTitle"></h2>
+        <div class="passage-body" id="passageBody"></div>
+      </article>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-meta">
+            <span class="q-badge" id="qNumberBadge">Question 1 of 10</span>
+            <span class="domain-tag" id="qDomainTag"></span>
+            <span class="std-tag" id="qStdTag"></span>
+          </div>
+          <button class="flag-btn" id="flagBtn" type="button">⚑ Flag</button>
+        </div>
+
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="q-footer">
+          <button class="btn btn-secondary" id="prevBtn" type="button">← Previous</button>
+          <button class="btn btn-primary" id="nextBtn" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultsSection">
+    <div class="score-hero">
+      <div>
+        <div style="font-size:13px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; font-weight:700;">
+          NJSLA ELA Reading Set 14 Submitted — Official Answer Key Unlocked
+        </div>
+        <div class="score-big" id="scoreBig">0 / 10 (0%)</div>
+        <div class="perf-pill" id="perfBadge"></div>
+        <div style="margin-top:8px; font-size:14px; opacity:0.9;" id="timeTakenText"></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print Report</button>
+        <button class="btn btn-primary" id="retakeBtn" type="button" style="background:#fff; color:#064e3b;">Retake Exam</button>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <h2>Performance by Grade 4 NJSLS-ELA Reading &amp; Vocabulary Strand</h2>
+      <div id="domainBreakdown"></div>
+    </div>
+
+    <h2 style="margin: 0 0 14px; font-size: 20px;">Question-by-Question Reading Answer Key &amp; Explanations</h2>
+    <div id="reviewList"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="submitModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Submit Reading Exam?</h2>
+    <p>Once you submit, your choices will be locked and your score, correct answers, and detailed text-evidence explanations will be unlocked.</p>
+    <div class="modal-warn" id="modalWarn" style="display:none;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelSubmitBtn" type="button">Go Back &amp; Review</button>
+      <button class="btn btn-submit" id="confirmSubmitBtn" type="button">Confirm Final Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {
+  bookbinder: {
+    type: "Reading Literature • Realistic Historical Fiction",
+    title: "The Bookbinder's Linen Thread",
+    html: `
+      <p><span class="para-num">1</span>Every Thursday afternoon, Simon hurried down the wooden stairs to Nana Ruth's basement bindery, where jars of wheat paste and rolls of marbled endpaper lined the shelves. Today a special patient rested on the oak pressing table: the town library's hundred-year-old <em>Atlas of New Jersey Waterways</em>. Its leather spine had split apart, leaving dozens of hand-tinted river maps loose like fallen leaves. Eager to have the atlas ready before Saturday's town history display, Simon reached for a squeeze bottle of quick-drying white craft glue.</p>
+      <p><span class="para-num">2</span>Nana Ruth gently shook her head and slid the glue bottle aside. "Modern craft glue dries hard and stiff as glass, Simon," she said, lifting one wide map sheet carefully. "The first time a curious fourth grader opens a heavy atlas flat to trace the Raritan River, a stiff glued spine snaps and tears the brittle paper right along the margin. If we want this book to last another century, its spine must bend like a hinge."</p>
+      <p><span class="para-num">3</span>Simon set his impatience aside and watched closely as Nana Ruth drew a length of unbleached linen thread across a golden block of beeswax to strengthen the fibers. Carefully stacking the folded bundles of four map sheets—which bookbinders call <strong>signatures</strong>—Simon pushed his curved needle through the center crease of each bundle and stitched it onto three flexible cotton tapes stretched across the sewing frame. When they tested the rebound atlas on Saturday morning, every wide river map opened flat and smooth without a single creak.</p>
+    `
+  },
+  beaver_meadows: {
+    type: "Reading Informational Text • Ecology & Earth Science",
+    title: "Nature's Wetland Engineers: How Beaver Dams Shield Valleys from Wildfire",
+    html: `
+      <p><span class="para-num">1</span>Many people assume beavers sleep inside the branch-and-mud dams they build across mountain streams, yet a dam is actually a protective wall rather than a home. Beavers live inside a separate dome-shaped <strong>lodge</strong> out in the middle of the water, with secret tunnels that open only beneath the surface. Because beavers are slow and clumsy on dry land, they dam shallow creeks to create a pond deep enough to keep their underwater doorways hidden from wolves, bears, and coyotes—even when winter ice freezes across the top of the pond.</p>
+      <p><span class="para-num">2</span>Once a beaver dam slows a rushing creek, the rising water reshapes the entire valley floor. Water seeps sideways into <strong>subterranean</strong> soil layers beneath the meadow, storing thousands of gallons underground like a giant wet sponge so willow and aspen roots stay soaked during dry summer months. <strong>Likewise</strong>, narrow side canals dug by the beavers carry cool water hundreds of feet outward from the main pond, watering tall green sedges and wildflowers across the surrounding floodplain.</p>
+      <p><span class="para-num">3</span>In recent years, satellite images taken after fierce western wildfires uncovered an astonishing pattern. Steep, dry hillsides without beaver ponds burned down to bare gray ash. <strong>In contrast</strong>, valleys engineered by beaver families remained glowing ribbons of unburned emerald green! Because the soggy soil and leafy wet willows refused to ignite, beaver wetlands acted as natural firebreaks where elk, black bears, frogs, and trout sheltered safely until the smoke cleared.</p>
+    `
+  },
+  ancient_books: {
+    type: "Reading Informational Text • Paired History Texts",
+    title: "Writing Before Paper Mills: Egyptian Papyrus and Medieval Parchment",
+    html: `
+      <div class="sub-account">
+        <h3>Text 1 — Pressing River Reeds: Egyptian Papyrus</h3>
+        <p style="margin:0;">Four thousand years ago along the Nile River, ancient Egyptians crafted writing sheets from tall, triangular marsh reeds called <strong>papyrus</strong>. Makers peeled away the tough green rind, sliced the soft inner pith into thin ribbons, and laid one row horizontally with a second row crisscrossing vertically on top. Pounding the mat with a wooden mallet and pressing it under heavy stones squeezed out the plant's own sticky sap, bonding the strips together without added glue. Dried in the sun and polished smooth with a rounded shell, light papyrus sheets were joined end to end into long scrolls that lasted millennia in Egypt's bone-dry desert climate.</p>
+      </div>
+      <div class="sub-account" style="margin-bottom:0;">
+        <h3>Text 2 — Stretching Animal Skins: Medieval Parchment</h3>
+        <p style="margin:0;">When papyrus scrolls were shipped north across the sea to cool, rainy Europe, the plant fibers soaked up damp air and crumbled with mold within a few decades. <strong>Unlike</strong> Egyptian scribes who relied on marsh reeds, medieval European bookmakers turned to durable <strong>parchment</strong> made from cleaned sheepskin or calfskin. Craftsmen soaked each hide in lime water, stretched it tight as a drumhead across a wooden frame, and scraped both sides thin and silky with a curved crescent blade. Tough enough to fold sharply without cracking—and thick enough to hold dark ink on <em>both</em> the front and back—folded parchment sheets were sewn between wooden covers into sturdy flat books called <em>codices</em> that endured for centuries in damp stone libraries.</p>
+      </div>
+    `
+  }
+};
+
+const QUESTIONS = [
+  {
+    id: 1,
+    type: "mc",
+    passageId: "bookbinder",
+    domain: "Reading Literature",
+    standard: "RL.4.1 & RL.4.3",
+    prompt: "Based on paragraphs 2 and 3 of <em>\"The Bookbinder's Linen Thread,\"</em> why does Nana Ruth steer Simon away from quick-drying craft glue and teach him to sew onto cotton tapes instead?",
+    options: [
+      "White craft glue stains hand-tinted maps bright blue whenever beeswax touches the cover.",
+      "Craft glue dries stiff and snaps brittle old paper when a heavy atlas opens flat, whereas waxed linen thread on flexible tapes lets the spine bend smoothly like a hinge.",
+      "The town library forbade anyone under twelve from touching glue bottles in the basement.",
+      "Linen thread finishes the repair in five minutes so Simon can leave early for the history display."
+    ],
+    correct: 1,
+    explanation: "In paragraph 2, Nana Ruth explains that craft glue dries stiff as glass and snaps old paper when a wide atlas opens flat, while sewing with beeswaxed linen thread onto cotton tapes (paragraph 3) creates a flexible hinge."
+  },
+  {
+    id: 2,
+    type: "mc",
+    passageId: "bookbinder",
+    domain: "Vocabulary & Word Parts",
+    standard: "RL.4.4 & L.4.4.A",
+    prompt: `Read this sentence from paragraph 3:
+      <div class="quote-box">"Carefully stacking the folded bundles of four map sheets—which bookbinders call <strong>signatures</strong>—Simon pushed his curved needle through the center crease of each bundle and stitched it onto three flexible cotton tapes..."</div>
+      What does the multiple-meaning word <strong>signatures</strong> mean as it is used in this sentence?`,
+    options: [
+      "handwritten names signed in ink at the bottom of important letters",
+      "special songs that famous musicians play at the end of every concert",
+      "folded groups of printed pages stacked and sewn together to form a book",
+      "wax seals stamped onto envelopes by town library officials"
+    ],
+    correct: 2,
+    explanation: "Although <em>signature</em> usually means a person's handwritten name, the appositive clue between the dashes defines its bookbinding meaning directly: <em>\"the folded bundles of four map sheets\"</em> sewn together along the spine (L.4.4.A)."
+  },
+  {
+    id: 3,
+    type: "mc",
+    passageId: "bookbinder",
+    domain: "Reading Literature",
+    standard: "RL.4.2",
+    prompt: "Which statement <strong>best</strong> expresses a central theme of <em>\"The Bookbinder's Linen Thread\"</em>?",
+    options: [
+      "Taking time to do careful, durable craftsmanship protects valuable things far better than rushing with a shortcut.",
+      "Old library books should stay locked inside glass cabinets where readers can never open them.",
+      "Hand-drawn maps of rivers are no longer useful once modern highways are built.",
+      "Grandparents and grandchildren should always work on separate projects in a workshop."
+    ],
+    correct: 0,
+    explanation: "Simon initially reaches for a quick-drying glue shortcut to finish fast, but learns from Nana Ruth that patient traditional stitching preserves the hundred-year-old atlas so readers can open it safely for another century (RL.4.2)."
+  },
+  {
+    id: 4,
+    type: "mc",
+    passageId: "bookbinder",
+    domain: "Reading Literature",
+    standard: "RL.4.6",
+    prompt: "From which <strong>point of view</strong> is <em>\"The Bookbinder's Linen Thread\"</em> narrated?",
+    options: [
+      "First-person point of view told by Simon using pronouns like <em>I</em> and <em>my</em>.",
+      "First-person point of view told by Nana Ruth as she remembers binding books as a young girl.",
+      "Second-person recipe directions telling the reader step by step how to boil wheat paste.",
+      "Third-person point of view focusing closely on Simon's actions and what he learns in Nana Ruth's bindery."
+    ],
+    correct: 3,
+    explanation: "An outside narrator uses third-person names and pronouns (<em>Simon, he, his, Nana Ruth, she</em>) while following Simon's eagerness, impatience, and careful learning closely (RL.4.6)."
+  },
+  {
+    id: 5,
+    type: "mc",
+    passageId: "beaver_meadows",
+    domain: "Reading Informational Text",
+    standard: "RI.4.1 & RI.4.3",
+    prompt: "According to paragraph 1 of <em>\"Nature's Wetland Engineers,\"</em> why do beavers build dams across shallow mountain creeks if they do not live inside the dams?",
+    options: [
+      "They use the top of the dam as a dry highway to outrun wolves and coyotes on foot.",
+      "The dam backs up water into a deep pond that keeps the underwater entrances to their separate lodge hidden from predators.",
+      "The dam blocks all fish from swimming upstream so beavers can catch trout in dry mud.",
+      "They store dry firewood inside the dam to burn when winter ice freezes across the creek."
+    ],
+    correct: 1,
+    explanation: "Paragraph 1 clarifies the common misconception: beavers live in a separate dome-shaped <strong>lodge</strong>, and they build the dam to deepen the pond so their underwater lodge tunnels stay safely hidden from land predators."
+  },
+  {
+    id: 6,
+    type: "mc",
+    passageId: "beaver_meadows",
+    domain: "Vocabulary & Word Parts",
+    standard: "RI.4.5 & L.4.6",
+    prompt: `Compare how the author connects ideas in <strong>paragraph 2</strong> versus <strong>paragraph 3</strong> of <em>"Nature's Wetland Engineers"</em>:
+      <div class="quote-box"><strong>Paragraph 2:</strong> "...storing thousands of gallons underground like a giant wet sponge... <strong>Likewise</strong>, narrow side canals dug by the beavers carry cool water hundreds of feet outward..."<br><br><strong>Paragraph 3:</strong> "Steep, dry hillsides without beaver ponds burned down to bare gray ash. <strong>In contrast</strong>, valleys engineered by beaver families remained glowing ribbons of unburned emerald green!"</div>
+      Which statement accurately explains the difference between <strong>Likewise</strong> and <strong>In contrast</strong>?`,
+    options: [
+      "<strong>Likewise</strong> means \"in a similar way\" (adding a second beaver feature that also spreads water), whereas <strong>In contrast</strong> signals an opposite difference (burned dry hills versus unburned wet beaver valleys).",
+      "<strong>Likewise</strong> signals an opposite difference, whereas <strong>In contrast</strong> means \"in the exact same way.\"",
+      "Both <strong>Likewise</strong> and <strong>In contrast</strong> mean \"on the other hand\" and are used only to show opposites.",
+      "Both <strong>Likewise</strong> and <strong>In contrast</strong> mean \"first of all\" and are used only to start a story."
+    ],
+    correct: 0,
+    explanation: "Lock in this key distinction! <strong>Likewise</strong> (just like <em>Similarly</em> and <em>In the same way</em>) means <strong>\"also / in a similar manner\"</strong>—both underground seepage and side canals spread water across the valley. <strong>In contrast</strong> (like <em>Unlike</em> and <em>On the other hand</em>) signals an <strong>opposite difference</strong>!"
+  },
+  {
+    id: 7,
+    type: "mc",
+    passageId: "beaver_meadows",
+    domain: "Vocabulary & Word Parts",
+    standard: "L.4.4.B & RI.4.4",
+    prompt: "In paragraph 2, water seeps into <strong>subterranean</strong> layers beneath the meadow—from the Latin prefix <em>sub-</em> (\"under\") and the Latin root <strong><em>terr</em></strong> (\"earth\" or \"land\"). Which word below shares this same Latin root <strong><em>terr</em></strong> meaning <strong>\"earth\" or \"land\"</strong>?",
+    options: [
+      "<strong>terrible</strong> (causing great fear or trouble)",
+      "<strong>thermometer</strong> (a tool used to measure air or water temperature)",
+      "<strong>territory</strong> (an area of land or region belonging to an animal or country)",
+      "<strong>telescope</strong> (an optical instrument used to view distant planets)"
+    ],
+    correct: 2,
+    explanation: "Watch out for the spelling look-alike <em>terrible</em> (which comes from Latin <em>terrere</em>, \"to frighten\")! <strong>Territory</strong> (like <em>terrain</em> and <em>subterranean</em>) comes from the Latin root <strong><em>terr</em></strong> meaning <strong>\"land\" or \"earth\"</strong> (L.4.4.B)."
+  },
+  {
+    id: 8,
+    type: "mc",
+    passageId: "ancient_books",
+    domain: "Vocabulary & Word Parts",
+    standard: "RI.4.4 & L.4.6",
+    prompt: `Read this sentence from <strong>Text 2</strong> of <em>"Writing Before Paper Mills"</em>:
+      <div class="quote-box">"<strong>Unlike</strong> Egyptian scribes who relied on marsh reeds, medieval European bookmakers turned to durable parchment made from cleaned sheepskin or calfskin."</div>
+      Which word or phrase has the <strong>closest meaning</strong> to <strong>Unlike</strong> at the beginning of this sentence?`,
+    options: [
+      "Likewise, just as",
+      "In the exact same way as",
+      "Similarly to",
+      "In contrast to"
+    ],
+    correct: 3,
+    explanation: "Choices A, B, and C (<em>Likewise</em>, <em>In the exact same way</em>, <em>Similarly</em>) all express <strong>sameness</strong>! <strong>Unlike</strong> expresses a <strong>difference</strong> between plant reeds and animal hides, matching <strong>\"In contrast to\"</strong> (L.4.6)."
+  },
+  {
+    id: 9,
+    type: "mc",
+    passageId: "ancient_books",
+    domain: "Reading Informational Text",
+    standard: "RI.4.1 & RI.4.3",
+    prompt: "According to <strong>Text 1</strong>, what held the two crisscrossing layers of papyrus strips together, and why did Egyptian papyrus scrolls survive for thousands of years along the Nile?",
+    options: [
+      "Beeswaxed linen thread stitched the reeds together, and cold mountain ice kept the scrolls frozen.",
+      "The reed's own sticky sap bonded the hammered strips together, and Egypt's bone-dry desert air kept the plant fibers from rotting.",
+      "Lime water melted the green rind into leather, and stone library vaults blocked out sunlight.",
+      "Wheat paste glued the strips onto wooden covers, and salty sea breezes hardened the ink."
+    ],
+    correct: 1,
+    explanation: "Text 1 explains that hammering and pressing the crisscrossing strips squeezed out the reed's own sticky sap to bond them without added glue, and Egypt's bone-dry desert climate preserved the plant-fiber scrolls for millennia."
+  },
+  {
+    id: 10,
+    type: "mc",
+    passageId: "ancient_books",
+    domain: "Reading Informational Text",
+    standard: "RI.4.9",
+    prompt: "Based on <strong>both Text 1 and Text 2</strong>, why did medieval European bookmakers switch from plant-based papyrus scrolls to animal-skin parchment books (<em>codices</em>)?",
+    options: [
+      "Papyrus reeds grew in every European river, making them too common for royal libraries.",
+      "Parchment scrolls dissolved in dry desert air, whereas papyrus sheets could only be folded in rainy weather.",
+      "Papyrus absorbed damp European air and molded quickly, whereas scraped parchment resisted moisture, folded without cracking, and held ink on both sides.",
+      "European scribes were unable to use ink with brushes and needed soft marsh pith to carve letters with chisels."
+    ],
+    correct: 2,
+    explanation: "Synthesizing both texts (RI.4.9) explains the switch: papyrus thrived in dry Egypt (Text 1) but rotted in cool, rainy Europe (Text 2), while stretched animal-skin parchment resisted dampness, folded cleanly without cracking, and held ink on both front and back."
+  }
+];
+
+let currentIndex = 0;
+let answers = Array(QUESTIONS.length).fill(null);
+let flagged = Array(QUESTIONS.length).fill(false);
+let submitted = false;
+let secondsElapsed = 0;
+let timerInterval = null;
+
+const LETTERS = ["A", "B", "C", "D"];
+
+const qGrid = document.getElementById("qGrid");
+const workspace = document.getElementById("workspace");
+const passageCard = document.getElementById("passageCard");
+const passageType = document.getElementById("passageType");
+const passageTitle = document.getElementById("passageTitle");
+const passageBody = document.getElementById("passageBody");
+const qNumberBadge = document.getElementById("qNumberBadge");
+const qDomainTag = document.getElementById("qDomainTag");
+const qStdTag = document.getElementById("qStdTag");
+const qPrompt = document.getElementById("qPrompt");
+const optionsList = document.getElementById("optionsList");
+const flagBtn = document.getElementById("flagBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const answeredPill = document.getElementById("answeredPill");
+const timerPill = document.getElementById("timerPill");
+const openSubmitBtn = document.getElementById("openSubmitBtn");
+const submitModal = document.getElementById("submitModal");
+const modalWarn = document.getElementById("modalWarn");
+const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+const examSection = document.getElementById("examSection");
+const resultsSection = document.getElementById("resultsSection");
+const retakeBtn = document.getElementById("retakeBtn");
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!submitted) { secondsElapsed++; timerPill.textContent = `Time: ${formatTime(secondsElapsed)}`; }
+  }, 1000);
+}
+
+function updateProgress() {
+  const count = answers.filter(a => a !== null).length;
+  answeredPill.textContent = `Answered: ${count} / ${QUESTIONS.length}`;
+}
+
+function renderNavigator() {
+  qGrid.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-num-btn";
+    if (idx === currentIndex) btn.classList.add("current");
+    if (answers[idx] !== null) btn.classList.add("answered");
+    if (flagged[idx]) btn.classList.add("flagged");
+    btn.textContent = q.id;
+    btn.addEventListener("click", () => { currentIndex = idx; renderQuestion(); });
+    qGrid.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIndex];
+  if (q.passageId) {
+    const p = PASSAGES[q.passageId];
+    workspace.classList.remove("no-passage");
+    passageCard.style.display = "block";
+    passageType.textContent = p.type;
+    passageTitle.textContent = p.title;
+    passageBody.innerHTML = p.html;
+  } else {
+    workspace.classList.add("no-passage");
+    passageCard.style.display = "none";
+  }
+
+  qNumberBadge.textContent = `Question ${q.id} of ${QUESTIONS.length}`;
+  qDomainTag.textContent = q.domain;
+  qStdTag.textContent = q.standard;
+  qPrompt.innerHTML = q.prompt;
+
+  flagBtn.classList.toggle("active", flagged[currentIndex]);
+  flagBtn.textContent = flagged[currentIndex] ? "⚑ Flagged" : "⚑ Flag";
+
+  optionsList.innerHTML = "";
+  q.options.forEach((optHtml, optIdx) => {
+    const label = document.createElement("label");
+    label.className = "option-label" + (answers[currentIndex] === optIdx ? " selected" : "");
+    label.innerHTML = `
+      <input type="radio" name="q_${q.id}" value="${optIdx}" ${answers[currentIndex] === optIdx ? "checked" : ""} />
+      <span class="opt-letter">${LETTERS[optIdx]}</span>
+      <span>${optHtml}</span>
+    `;
+    label.addEventListener("click", () => {
+      if (submitted) return;
+      answers[currentIndex] = optIdx;
+      updateProgress();
+      renderQuestion();
+    });
+    optionsList.appendChild(label);
+  });
+
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Review & Submit →" : "Next →";
+
+  updateProgress();
+  renderNavigator();
+}
+
+flagBtn.addEventListener("click", () => { if (!submitted) { flagged[currentIndex] = !flagged[currentIndex]; renderQuestion(); } });
+prevBtn.addEventListener("click", () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } });
+nextBtn.addEventListener("click", () => { if (currentIndex < QUESTIONS.length - 1) { currentIndex++; renderQuestion(); } else { openSubmitModal(); } });
+
+function openSubmitModal() {
+  const unanswered = answers.map((a, i) => (a === null ? i + 1 : null)).filter(Boolean);
+  const flaggedNums = flagged.map((f, i) => (f ? i + 1 : null)).filter(Boolean);
+  const msgs = [];
+  if (unanswered.length > 0) msgs.push(`You have ${unanswered.length} unanswered question(s): #${unanswered.join(", #")}.`);
+  if (flaggedNums.length > 0) msgs.push(`Flagged for review: #${flaggedNums.join(", #")}.`);
+
+  if (msgs.length > 0) { modalWarn.textContent = msgs.join(" "); modalWarn.style.display = "block"; }
+  else { modalWarn.style.display = "none"; }
+  submitModal.classList.add("open");
+}
+
+openSubmitBtn.addEventListener("click", openSubmitModal);
+cancelSubmitBtn.addEventListener("click", () => submitModal.classList.remove("open"));
+submitModal.addEventListener("click", (e) => { if (e.target === submitModal) submitModal.classList.remove("open"); });
+confirmSubmitBtn.addEventListener("click", () => { submitModal.classList.remove("open"); finalizeExam(); });
+
+function getPerformanceLevel(pct) {
+  if (pct >= 87) return "Level 5: Exceeded Expectations (Reading Master!)";
+  if (pct >= 73) return "Level 4: Met Expectations";
+  if (pct >= 53) return "Level 3: Approached Expectations";
+  if (pct >= 33) return "Level 2: Partially Met Expectations";
+  return "Level 1: Keep Practicing";
+}
+
+function finalizeExam() {
+  submitted = true;
+  clearInterval(timerInterval);
+
+  let score = 0;
+  const domainStats = {};
+  QUESTIONS.forEach((q, idx) => {
+    if (!domainStats[q.domain]) domainStats[q.domain] = { correct: 0, total: 0 };
+    domainStats[q.domain].total++;
+    if (answers[idx] === q.correct) { score++; domainStats[q.domain].correct++; }
+  });
+
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  document.getElementById("scoreBig").textContent = `${score} / ${QUESTIONS.length} (${pct}%)`;
+  document.getElementById("perfBadge").textContent = getPerformanceLevel(pct);
+  document.getElementById("timeTakenText").textContent = `Time Taken: ${formatTime(secondsElapsed)}`;
+
+  const domainBreakdown = document.getElementById("domainBreakdown");
+  domainBreakdown.innerHTML = "";
+  Object.entries(domainStats).forEach(([domain, st]) => {
+    const dpct = Math.round((st.correct / st.total) * 100);
+    const barColor = dpct >= 75 ? "#15803d" : dpct >= 50 ? "#d97706" : "#b91c1c";
+    const row = document.createElement("div");
+    row.className = "domain-row";
+    row.innerHTML = `
+      <strong>${domain}</strong>
+      <div class="bar-bg"><div class="bar-fill" style="width:${dpct}%; background:${barColor};"></div></div>
+      <div style="text-align:right; font-weight:700;">${st.correct} / ${st.total}</div>
+    `;
+    domainBreakdown.appendChild(row);
+  });
+
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const userAns = answers[idx];
+    const isCorrect = userAns === q.correct;
+    const card = document.createElement("div");
+    card.className = `review-card ${isCorrect ? "correct" : "incorrect"}`;
+
+    const userText = userAns === null
+      ? "<em>Not answered</em>"
+      : `<strong>${LETTERS[userAns]}.</strong> ${q.options[userAns]}`;
+    const correctText = `<strong>${LETTERS[q.correct]}.</strong> ${q.options[q.correct]}`;
+
+    card.innerHTML = `
+      <div class="q-header" style="margin-bottom:12px; padding-bottom:10px;">
+        <div class="q-meta">
+          <span class="q-badge">Question ${q.id}</span>
+          <span class="domain-tag">${q.domain}</span>
+          <span class="std-tag">${q.standard}</span>
+        </div>
+        <span class="status-tag ${isCorrect ? "correct" : "incorrect"}">
+          ${isCorrect ? "✓ Correct" : "✗ Incorrect"}
+        </span>
+      </div>
+      <div class="q-prompt" style="font-size:16px; margin-bottom:12px;">${q.prompt}</div>
+      <div class="review-answers">
+        <div class="ans-box ${isCorrect ? "right" : "wrong"}">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px;">YOUR ANSWER</div>
+          <div>${userText}</div>
+        </div>
+        <div class="ans-box right">
+          <div style="font-size:12px; font-weight:700; color:var(--success); margin-bottom:4px;">CORRECT ANSWER</div>
+          <div>${correctText}</div>
+        </div>
+      </div>
+      <div class="explanation">
+        <strong>Explanation:</strong> ${q.explanation}
+      </div>
+    `;
+    reviewList.appendChild(card);
+  });
+
+  examSection.style.display = "none";
+  resultsSection.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+retakeBtn.addEventListener("click", () => {
+  currentIndex = 0;
+  answers = Array(QUESTIONS.length).fill(null);
+  flagged = Array(QUESTIONS.length).fill(false);
+  submitted = false;
+  secondsElapsed = 0;
+  timerPill.textContent = "Time: 00:00";
+  resultsSection.style.display = "none";
+  examSection.style.display = "block";
+  renderQuestion();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderQuestion();
+startTimer();
+</script>
+<script src="../../assets/portal-config.js"></script>
+<script src="../../assets/portal-auth.js"></script>
+</body>
+</html>
