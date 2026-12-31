@@ -623,12 +623,24 @@ function renderExamCards() {
     const tries = byPath[e.path] || [];
     let badgeHtml = `<div class="status-badge new">Not taken yet</div>`;
     if (tries.length > 0) {
-      const best = tries.reduce((m, cur) => (cur.percent > m.percent ? cur : m), tries[0]);
-      const rubricTag = (best.essayRubricScore !== null && best.essayRubricScore !== undefined)
-        ? ` • Essay ${best.essayRubricScore}/16`
+      const best = tries.reduce((m, cur) => {
+        const curMetric = Number(cur.totalQuestions) > 0 ? Number(cur.percent || 0) : Number(cur.essayRubricScore || 0);
+        const mMetric = Number(m.totalQuestions) > 0 ? Number(m.percent || 0) : Number(m.essayRubricScore || 0);
+        return curMetric > mMetric ? cur : m;
+      }, tries[0]);
+      const rubricTag = (best.essayRubricScore !== null && best.essayRubricScore !== undefined && best.essayRubricScore !== "")
+        ? `Essay ${best.essayRubricScore}/16`
         : "";
-      badgeHtml = `<div class="status-badge done">✓ Best: ${best.score}/${best.totalQuestions} (${best.percent}%)${rubricTag} • ${tries.length} ${tries.length === 1 ? "try" : "tries"}</div>`;
+      if (Number(best.totalQuestions) === 0) {
+        badgeHtml = `<div class="status-badge done">✓ ${rubricTag || "Paragraph Submitted"} • ${tries.length} ${tries.length === 1 ? "try" : "tries"}</div>`;
+      } else {
+        badgeHtml = `<div class="status-badge done">✓ Best: ${best.score}/${best.totalQuestions} (${best.percent}%)${rubricTag ? " • " + rubricTag : ""} • ${tries.length} ${tries.length === 1 ? "try" : "tries"}</div>`;
+      }
     }
+
+    const qCountLabel = (e.questions === 1 && e.has_essay)
+      ? "1 Writing Prompt"
+      : `${e.questions} ${e.questions === 1 ? "Question" : "Questions"}${e.has_essay ? " (incl. Writing)" : ""}`;
 
     return `
       <a class="exam-card" href="${e.path}">
@@ -641,7 +653,7 @@ function renderExamCards() {
           ${badgeHtml}
         </div>
         <div class="card-footer">
-          <span>${e.questions} Questions${e.has_essay ? " (incl. Writing)" : ""}</span>
+          <span>${qCountLabel}</span>
           <span class="launch-link">${tries.length > 0 ? "Practice Again &rarr;" : "Start Exam &rarr;"}</span>
         </div>
       </a>
@@ -649,13 +661,22 @@ function renderExamCards() {
   }).join("");
 }
 
+function attemptEffectivePct(a) {
+  if (Number(a.totalQuestions) > 0) return Number(a.percent || 0);
+  if (a.essayRubricScore !== null && a.essayRubricScore !== undefined && a.essayRubricScore !== "") {
+    return Math.round((Number(a.essayRubricScore) / 16) * 100);
+  }
+  return null;
+}
+
 function buildStatsAndBars(attemptsList, kpiEl, barsEl) {
   const totalCount = attemptsList.length;
-  const avgPct = totalCount > 0
-    ? Math.round(attemptsList.reduce((s, a) => s + Number(a.percent || 0), 0) / totalCount)
+  const scoredPcts = attemptsList.map(attemptEffectivePct).filter(v => v !== null);
+  const avgPct = scoredPcts.length > 0
+    ? Math.round(scoredPcts.reduce((s, p) => s + p, 0) / scoredPcts.length)
     : 0;
-  const bestPct = totalCount > 0
-    ? Math.max(...attemptsList.map(a => Number(a.percent || 0)))
+  const bestPct = scoredPcts.length > 0
+    ? Math.max(...scoredPcts)
     : 0;
   const totalMins = Math.round(attemptsList.reduce((s, a) => s + Number(a.timeSeconds || 0), 0) / 60);
   const uniqueExams = new Set(attemptsList.map(a => a.examPath)).size;
@@ -668,8 +689,8 @@ function buildStatsAndBars(attemptsList, kpiEl, barsEl) {
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Average Score</div>
-      <div class="kpi-val">${totalCount ? avgPct + "%" : "—"}</div>
-      <div class="kpi-sub">Best score: ${totalCount ? bestPct + "%" : "—"}</div>
+      <div class="kpi-val">${scoredPcts.length ? avgPct + "%" : "—"}</div>
+      <div class="kpi-sub">Best score: ${scoredPcts.length ? bestPct + "%" : "—"}</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Total Practice Time</div>
@@ -736,11 +757,18 @@ function renderAttemptsTable(attemptsList, wrapEl, showStudentCol) {
       </thead>
       <tbody>
         ${attemptsList.map(a => {
-          const essayNote = a.essayText
-            ? (a.essayRubricScore !== null && a.essayRubricScore !== undefined
+          const isWritingOnly = Number(a.totalQuestions) === 0 && Boolean(a.essayText);
+          const hasRubric = a.essayRubricScore !== null && a.essayRubricScore !== undefined && a.essayRubricScore !== "";
+          const essayNote = (!isWritingOnly && a.essayText)
+            ? (hasRubric
                 ? `<div style="font-size:11.5px; color:#0f766e; font-weight:700;">Essay: ${a.essayRubricScore}/16</div>`
                 : `<div style="font-size:11.5px; color:#d97706; font-weight:700;">Essay: Needs Rubric</div>`)
             : "";
+          const scoreCellHtml = isWritingOnly
+            ? (hasRubric
+                ? `<span class="score-chip ${scoreChipClass(Math.round((Number(a.essayRubricScore) / 16) * 100))}">Essay: ${a.essayRubricScore}/16 (${Math.round((Number(a.essayRubricScore) / 16) * 100)}%)</span>`
+                : `<span class="score-chip mid">Writing: Needs Rubric</span>`)
+            : `<span class="score-chip ${scoreChipClass(a.percent)}">${a.score}/${a.totalQuestions} (${a.percent}%)</span>${essayNote}`;
           return `
             <tr>
               <td style="white-space:nowrap; font-size:12.5px; color:var(--muted);">${esc(a.submittedAt)}</td>
@@ -750,11 +778,10 @@ function renderAttemptsTable(attemptsList, wrapEl, showStudentCol) {
                 <a href="${esc(a.examPath)}" style="color:#0f172a; font-weight:700; text-decoration:none;">${esc(a.examTitle)}</a>
               </td>
               <td>
-                <span class="score-chip ${scoreChipClass(a.percent)}">${a.score}/${a.totalQuestions} (${a.percent}%)</span>
-                ${essayNote}
+                ${scoreCellHtml}
               </td>
               <td style="white-space:nowrap;">${esc(a.timeFormatted)}</td>
-              <td style="font-size:12.5px; color:var(--muted);">${esc(a.missedQuestions)}</td>
+              <td style="font-size:12.5px; color:var(--muted);">${isWritingOnly ? "Writing Only" : esc(a.missedQuestions)}</td>
               <td><button type="button" class="btn-sm" data-inspect-id="${esc(a.attemptId)}">Inspect</button></td>
             </tr>
           `;
@@ -800,7 +827,10 @@ function openAttemptModal(attemptId) {
   const isAdmin = session && session.user.role === "admin";
 
   document.getElementById("detailMeta").textContent = `${a.displayName} • ${a.track} • ${a.submittedAt} • Time: ${a.timeFormatted}`;
-  document.getElementById("detailTitle").textContent = `${a.examTitle} — ${a.score}/${a.totalQuestions} (${a.percent}%)`;
+  const titleScoreLabel = (Number(a.totalQuestions) === 0 && a.essayText)
+    ? ((a.essayRubricScore !== null && a.essayRubricScore !== undefined && a.essayRubricScore !== "") ? `Essay ${a.essayRubricScore}/16` : "Writing Task")
+    : `${a.score}/${a.totalQuestions} (${a.percent}%)`;
+  document.getElementById("detailTitle").textContent = `${a.examTitle} — ${titleScoreLabel}`;
 
   const ansList = Array.isArray(a.answers) ? a.answers : [];
   let htmlParts = [];

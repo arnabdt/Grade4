@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grade 4 NJSLA ELA Writing Paragraph Exam — Set 15 (Dec 31, 2026)</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #dce3ee;
+    --text: #1e293b;
+    --muted: #5b6b82;
+    --primary: #be123c;
+    --primary-dark: #9f1239;
+    --primary-soft: #fff1f2;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #4c0519;
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.22);
+  }
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    background: #fb7185;
+    color: #4c0519;
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  .brand p { margin: 0; font-size: 12px; color: #fecdd3; }
+  .topbar-stats { display: flex; align-items: center; gap: 12px; font-size: 14px; flex-wrap: wrap; }
+  .pill { background: rgba(255, 255, 255, 0.14); padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+
+  .container { max-width: 920px; margin: 22px auto 48px; padding: 0 18px; }
+
+  .intro-card {
+    background: var(--surface);
+    border: 1px solid #fecdd3;
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .intro-card strong { color: var(--text); }
+
+  .nav-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .nav-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-right: 4px; }
+  .q-num-btn {
+    border: 1.5px solid var(--primary);
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 0 14px;
+    height: 38px;
+    border-radius: 9px;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(190, 18, 60, 0.28);
+  }
+  .q-num-btn.flagged::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--warn);
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+  }
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-badge { background: var(--primary-soft); color: var(--primary-dark); font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 8px; border: 1px solid #fecdd3; }
+  .domain-tag { background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+  .std-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+
+  .flag-btn { background: var(--surface-alt); border: 1.5px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .flag-btn:hover { border-color: var(--warn); color: var(--warn); }
+  .flag-btn.active { background: var(--warn-soft); border-color: var(--warn); color: #92400e; }
+
+  .q-prompt { font-size: 17px; font-weight: 600; margin: 0 0 18px; color: #0f172a; }
+  .choice-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0 16px;
+  }
+  @media (max-width: 660px) { .choice-cards { grid-template-columns: 1fr; } }
+  .choice-card {
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 15px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #1e293b;
+  }
+  .choice-card strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+
+  .checklist-box {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    color: #881337;
+  }
+  .checklist-box ul { margin: 6px 0 0; padding-left: 20px; }
+  .planner-toggle {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 10px;
+  }
+  .planner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .planner-grid label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .planner-grid input { width: 100%; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13.5px; font-family: inherit; }
+
+  .essay-area {
+    width: 100%;
+    min-height: 235px;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.65;
+    resize: vertical;
+    background: #fff;
+    color: #0f172a;
+  }
+  .essay-area:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.12);
+  }
+  .writer-stats {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .q-footer { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+  .btn { border: none; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; }
+  .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-submit { background: #15803d; color: #fff; }
+  .btn-submit:hover { background: #166534; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28); }
+  .modal h2 { margin: 0 0 10px; font-size: 20px; }
+  .modal p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .modal-warn { background: var(--warn-soft); border: 1px solid #fcd34d; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  #resultsSection { display: none; }
+
+  .score-hero {
+    background: linear-gradient(135deg, #4c0519 0%, #be123c 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow);
+  }
+  .score-big { font-size: 36px; font-weight: 800; line-height: 1.15; }
+  .perf-pill { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; background: rgba(255, 255, 255, 0.18); }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .review-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .status-tag { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark); }
+
+  .student-essay-box {
+    background: #fffdf7;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15.5px;
+    white-space: pre-wrap;
+    margin: 12px 0 16px;
+  }
+  .rubric-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  .rubric-table th, .rubric-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  .rubric-table th { background: #f1f5f9; font-weight: 700; }
+  .rubric-select { padding: 5px 8px; border-radius: 6px; border: 1.5px solid var(--border); font-weight: 700; }
+  .model-essay {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    color: #14532d;
+    margin-top: 14px;
+  }
+
+  @media print {
+    .topbar, .hero-actions, #examSection { display: none !important; }
+    #resultsSection { display: block !important; }
+    .review-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+  <style id="g4-lock-style">body:not(.g4-unlocked) > *:not(#g4AuthOverlay) { visibility: hidden !important; } body:not(.g4-unlocked) { overflow: hidden !important; }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">WRITING ONLY • SET 15</div>
+      <div>
+        <h1>Grade 4 NJSLA ELA — Standalone Writing Paragraph Set 15 (Dec 31, 2026)</h1>
+        <p>1 Opinion Paragraph Writing Task • No Reading Passages • 16-Point NJSLA Writing Rubric</p>
+      </div>
+    </div>
+    <div class="topbar-stats">
+      <div class="pill" id="answeredPill">Completed: 0 / 1</div>
+      <div class="pill" id="timerPill">Time: 00:00</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="examSection">
+    <div class="intro-card">
+      <strong>Standalone Writing Paragraph Instructions (Set 15):</strong> Today's ELA task is <strong>1 focused opinion paragraph</strong> with <strong>no reading passages</strong>. Plan your paragraph with the Pre-Writing Organizer, support your choice with clear real-life reasons and examples, use accurate linking and contrast phrases, and proofread every sentence before clicking <strong>Final Submit</strong>!
+    </div>
+
+    <div class="nav-bar">
+      <div class="nav-left">
+        <span class="nav-label">Task:</span>
+        <div id="qGrid" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+      <button class="btn btn-submit" id="openSubmitBtn" type="button">Final Submit Paragraph</button>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-badge" id="qNumberBadge">Writing Prompt 1 of 1</span>
+          <span class="domain-tag" id="qDomainTag"></span>
+          <span class="std-tag" id="qStdTag"></span>
+        </div>
+        <button class="flag-btn" id="flagBtn" type="button">⚑ Flag</button>
+      </div>
+
+      <div class="q-prompt" id="qPrompt"></div>
+      <div id="interactiveContainer"></div>
+
+      <div class="q-footer">
+        <button class="btn btn-submit" id="bottomSubmitBtn" type="button">Review &amp; Submit Paragraph →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultsSection">
+    <div class="score-hero">
+      <div>
+        <div style="font-size:13px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; font-weight:700;">
+          NJSLA Writing Paragraph Set 15 Submitted — Rubric &amp; Model Paragraph Unlocked
+        </div>
+        <div class="score-big" id="scoreBig">Paragraph Submitted</div>
+        <div class="perf-pill" id="perfBadge">Score your paragraph with the 16-point NJSLA Opinion Rubric below!</div>
+        <div style="margin-top:8px; font-size:14px; opacity:0.9;" id="timeTakenText"></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print Report</button>
+        <button class="btn btn-primary" id="retakeBtn" type="button" style="background:#fff; color:#4c0519;">Write New Draft</button>
+      </div>
+    </div>
+
+    <div id="essayReviewContainer"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="submitModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Submit Writing Paragraph?</h2>
+    <p>Once you submit, your written paragraph will be saved and locked, and the 16-point NJSLA Opinion Rubric and Exemplar Model Paragraph will be unlocked.</p>
+    <div class="modal-warn" id="modalWarn" style="display:none;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelSubmitBtn" type="button">Go Back &amp; Edit</button>
+      <button class="btn btn-submit" id="confirmSubmitBtn" type="button">Confirm Final Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    id: 1,
+    type: "essay",
+    passageId: null,
+    domain: "Opinion Paragraph Writing",
+    standard: "W.4.1 (A–D), L.4.1.F, L.4.2.C & L.4.6",
+    prompt: `<strong>NJSLA Standalone Opinion Paragraph Prompt:</strong> Your school principal is adding a new <strong>40-minute Friday Enrichment Block</strong> for all fourth-grade classes and has invited students to vote between two hands-on choices:
+      <div class="choice-cards">
+        <div class="choice-card">
+          <strong>Option A • Maker &amp; Engineering Studio</strong>
+          Teams design and test paper bridges, marble roller coasters, rubber-band rovers, and simple electric circuits using everyday craft supplies.
+        </div>
+        <div class="choice-card">
+          <strong>Option B • Culinary &amp; Kitchen Science Lab</strong>
+          Teams measure fractions with real cups and scales, prepare healthy no-bake snacks from fresh fruit and herbs, and learn how recipes work.
+        </div>
+      </div>
+      Write one well-organized <strong>opinion paragraph (6–8 complete sentences)</strong> explaining which Friday Enrichment Block fourth graders should choose. Support your opinion with <strong>at least two specific reasons and concrete examples</strong>, include <strong>one sentence contrasting or answering the other option</strong> using an accurate contrast word (<em>In contrast</em>, <em>On the other hand</em>, or <em>Although</em>), and finish with a strong concluding sentence!`,
+    checklist: [
+      "Start with a clear <strong>topic / opinion sentence</strong> naming whether fourth graders should choose the <em>Maker &amp; Engineering Studio</em> or the <em>Culinary &amp; Kitchen Science Lab</em> (W.4.1.A).",
+      "Give <strong>at least two specific reasons with concrete examples</strong> of what students will build, measure, or learn (W.4.1.B).",
+      "Include <strong>one contrast or counter-point sentence</strong> using <em>In contrast</em>, <em>On the other hand</em>, or <em>Although</em> accurately (remember: use <em>Similarly / Likewise</em> for sameness, and <em>In contrast / Although</em> for differences!) (W.4.1.C &amp; L.4.6).",
+      "Wrap up with a strong <strong>concluding sentence</strong> starting with <em>For these reasons,</em> or <em>Therefore,</em> (W.4.1.D).",
+      "<strong>Sentence &amp; Comma Proofread (L.4.1.F &amp; L.4.2.C):</strong> Read every sentence from capital letter to period—no fragments and no comma-splice run-ons, with commas placed <em>before</em> conjunctions like <em>and</em>, <em>but</em>, and <em>so</em> when joining two complete sentences!"
+    ],
+    modelEssay: "In my opinion, fourth graders should choose the Maker and Engineering Studio for Friday Enrichment because it turns math and science lessons into exciting team inventions that last for weeks. First of all, building paper bridges and marble roller coasters lets students test real forces, angles, and measurements with their own hands, and teams learn patience whenever they redesign a wobbly tower to hold more weight. Furthermore, wiring simple electric circuits teaches practical problem-solving skills while letting every classmate contribute creative ideas using inexpensive recycled materials. In contrast, snacks prepared in a Culinary Lab are eaten in a few minutes and can be tricky to plan around classroom food allergies. Although measuring recipe fractions in a Kitchen Science Lab is tasty and useful, students can still practice fraction measurements every week while cutting rover axles and ramp lengths in the studio. For these reasons, the Maker and Engineering Studio is the most rewarding Friday Enrichment choice for fourth grade."
+  }
+];
+
+let currentIndex = 0;
+let answers = [""];
+let flagged = [false];
+let planner = { claim: "", reason1: "", reason2: "", conclusion: "" };
+let plannerOpen = true;
+let submitted = false;
+let secondsElapsed = 0;
+let timerInterval = null;
+
+const qGrid = document.getElementById("qGrid");
+const qNumberBadge = document.getElementById("qNumberBadge");
+const qDomainTag = document.getElementById("qDomainTag");
+const qStdTag = document.getElementById("qStdTag");
+const qPrompt = document.getElementById("qPrompt");
+const interactiveContainer = document.getElementById("interactiveContainer");
+const flagBtn = document.getElementById("flagBtn");
+const answeredPill = document.getElementById("answeredPill");
+const timerPill = document.getElementById("timerPill");
+const openSubmitBtn = document.getElementById("openSubmitBtn");
+const bottomSubmitBtn = document.getElementById("bottomSubmitBtn");
+const submitModal = document.getElementById("submitModal");
+const modalWarn = document.getElementById("modalWarn");
+const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+const examSection = document.getElementById("examSection");
+const resultsSection = document.getElementById("resultsSection");
+const retakeBtn = document.getElementById("retakeBtn");
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!submitted) { secondsElapsed++; timerPill.textContent = `Time: ${formatTime(secondsElapsed)}`; }
+  }, 1000);
+}
+
+function countWords(text) {
+  const cleaned = String(text || "").trim();
+  return cleaned ? cleaned.split(/\s+/).length : 0;
+}
+
+function countSentences(text) {
+  const matches = String(text || "").trim().match(/[^.!?]+[.!?]+/g);
+  return matches ? matches.length : 0;
+}
+
+function isQuestionAnswered(idx) {
+  return countWords(answers[idx]) >= 15;
+}
+
+function updateProgress() {
+  const count = isQuestionAnswered(0) ? 1 : 0;
+  answeredPill.textContent = `Completed: ${count} / 1`;
+}
+
+function renderNavigator() {
+  qGrid.innerHTML = "";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "q-num-btn" + (flagged[0] ? " flagged" : "");
+  btn.textContent = "1 (Opinion Paragraph)";
+  qGrid.appendChild(btn);
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[0];
+  qNumberBadge.textContent = "Writing Prompt 1 of 1";
+  qDomainTag.textContent = q.domain;
+  qStdTag.textContent = q.standard;
+  qPrompt.innerHTML = q.prompt;
+
+  flagBtn.classList.toggle("active", flagged[0]);
+  flagBtn.textContent = flagged[0] ? "⚑ Flagged" : "⚑ Flag";
+
+  interactiveContainer.innerHTML = "";
+
+  const checklist = document.createElement("div");
+  checklist.className = "checklist-box";
+  checklist.innerHTML = `
+    <strong>Opinion Paragraph Writer's Checklist (Include all 5 in your paragraph):</strong>
+    <ul>${q.checklist.map(item => `<li>${item}</li>`).join("")}</ul>
+  `;
+  interactiveContainer.appendChild(checklist);
+
+  const toggleBtn = document.createElement("button");
+  toggleBtn.type = "button";
+  toggleBtn.className = "planner-toggle";
+  toggleBtn.textContent = plannerOpen ? "− Hide Paragraph Planner (Pre-Writing Organizer)" : "+ Show Paragraph Planner (Pre-Writing Organizer)";
+  interactiveContainer.appendChild(toggleBtn);
+
+  const plannerDiv = document.createElement("div");
+  plannerDiv.className = "planner-grid";
+  plannerDiv.style.display = plannerOpen ? "grid" : "none";
+  plannerDiv.innerHTML = `
+    <div><label>1. Topic / Opinion Sentence</label><input id="planClaim" placeholder="In my opinion, fourth graders should choose..." value="${planner.claim.replace(/"/g, '&quot;')}" /></div>
+    <div><label>2. Reason 1 + Concrete Example</label><input id="planR1" placeholder="First of all, students can design/measure..." value="${planner.reason1.replace(/"/g, '&quot;')}" /></div>
+    <div><label>3. Reason 2 + Contrast Other Option</label><input id="planR2" placeholder="Furthermore... In contrast / Although..." value="${planner.reason2.replace(/"/g, '&quot;')}" /></div>
+    <div><label>4. Strong Concluding Sentence</label><input id="planConc" placeholder="For these reasons, ... is the best Friday block." value="${planner.conclusion.replace(/"/g, '&quot;')}" /></div>
+  `;
+  interactiveContainer.appendChild(plannerDiv);
+
+  toggleBtn.addEventListener("click", () => {
+    plannerOpen = !plannerOpen;
+    plannerDiv.style.display = plannerOpen ? "grid" : "none";
+    toggleBtn.textContent = plannerOpen ? "− Hide Paragraph Planner (Pre-Writing Organizer)" : "+ Show Paragraph Planner (Pre-Writing Organizer)";
+  });
+
+  plannerDiv.querySelector("#planClaim").addEventListener("input", e => planner.claim = e.target.value);
+  plannerDiv.querySelector("#planR1").addEventListener("input", e => planner.reason1 = e.target.value);
+  plannerDiv.querySelector("#planR2").addEventListener("input", e => planner.reason2 = e.target.value);
+  plannerDiv.querySelector("#planConc").addEventListener("input", e => planner.conclusion = e.target.value);
+
+  const textarea = document.createElement("textarea");
+  textarea.className = "essay-area";
+  textarea.placeholder = "Write your 6–8 sentence opinion paragraph here. Start with 'In my opinion...', give two specific reasons with examples, contrast the other option using 'In contrast' or 'Although', and end with 'For these reasons...'";
+  textarea.value = answers[0];
+  interactiveContainer.appendChild(textarea);
+
+  const stats = document.createElement("div");
+  stats.className = "writer-stats";
+  const updateStats = () => {
+    const w = countWords(textarea.value);
+    const s = countSentences(textarea.value);
+    stats.innerHTML = `<span>Words: <strong>${w}</strong></span><span>Completed Sentences: <strong>${s}</strong> (Goal: 6–8 complete sentences)</span>`;
+  };
+  updateStats();
+  interactiveContainer.appendChild(stats);
+
+  textarea.addEventListener("input", () => {
+    answers[0] = textarea.value;
+    updateStats();
+    updateProgress();
+  });
+
+  updateProgress();
+  renderNavigator();
+}
+
+flagBtn.addEventListener("click", () => { if (!submitted) { flagged[0] = !flagged[0]; renderQuestion(); } });
+
+function openSubmitModal() {
+  const w = countWords(answers[0]);
+  const s = countSentences(answers[0]);
+  const msgs = [];
+  if (w < 15) msgs.push(`Your paragraph currently has ${w} word(s) (aim for 6–8 complete sentences before submitting).`);
+  else if (s < 5) msgs.push(`Your paragraph currently has ${s} completed sentence(s)—double-check if you want to add another supporting detail or concluding sentence!`);
+  if (flagged[0]) msgs.push("You flagged this prompt for review.");
+
+  if (msgs.length > 0) { modalWarn.textContent = msgs.join(" "); modalWarn.style.display = "block"; }
+  else { modalWarn.style.display = "none"; }
+  submitModal.classList.add("open");
+}
+
+openSubmitBtn.addEventListener("click", openSubmitModal);
+bottomSubmitBtn.addEventListener("click", openSubmitModal);
+cancelSubmitBtn.addEventListener("click", () => submitModal.classList.remove("open"));
+submitModal.addEventListener("click", (e) => { if (e.target === submitModal) submitModal.classList.remove("open"); });
+confirmSubmitBtn.addEventListener("click", () => { submitModal.classList.remove("open"); finalizeExam(); });
+
+function finalizeExam() {
+  submitted = true;
+  clearInterval(timerInterval);
+
+  const essayQ = QUESTIONS[0];
+  const studentEssay = String(answers[0] || "").trim();
+  const wCount = countWords(studentEssay);
+  const sCount = countSentences(studentEssay);
+
+  document.getElementById("scoreBig").textContent = `Paragraph Submitted (${wCount} words • ${sCount} sentences)`;
+  document.getElementById("timeTakenText").textContent = `Time Taken: ${formatTime(secondsElapsed)}`;
+
+  const essayReviewContainer = document.getElementById("essayReviewContainer");
+  essayReviewContainer.innerHTML = `
+    <div class="review-card">
+      <div class="q-header" style="margin-bottom:12px; padding-bottom:10px;">
+        <div class="q-meta">
+          <span class="q-badge">Standalone Opinion Paragraph</span>
+          <span class="domain-tag">${essayQ.domain}</span>
+          <span class="std-tag">${essayQ.standard}</span>
+        </div>
+        <span class="status-tag">${wCount} words • ${sCount} sentences</span>
+      </div>
+
+      <div style="font-size:15px; margin-bottom:12px;">${essayQ.prompt}</div>
+
+      <div style="font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Student's Written Paragraph</div>
+      <div class="student-essay-box">${studentEssay ? studentEssay.replace(/</g, "&lt;") : "<em>No paragraph response entered.</em>"}</div>
+
+      <div style="font-size:15.5px; font-weight:700; margin-top:16px;">Grade 4 NJSLA Opinion Paragraph Rubric (Parent / Teacher Score)</div>
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>NJSLS Criterion</th>
+            <th>What to Look For (Level 4 — Strong)</th>
+            <th style="width:125px;">Score (1–4)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Clear Opinion &amp; Topic Focus</strong><br><span class="std-tag">W.4.1.A</span></td>
+            <td>Opens with a clear opinion sentence choosing Option A or Option B and stays focused throughout the paragraph.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+          <tr>
+            <td><strong>Reasons &amp; Concrete Examples</strong><br><span class="std-tag">W.4.1.B</span></td>
+            <td>Supports opinion with at least two specific, believable reasons and concrete examples of what students do or learn.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+          <tr>
+            <td><strong>Transitions, Contrast &amp; Conclusion</strong><br><span class="std-tag">W.4.1.C–D &amp; L.4.6</span></td>
+            <td>Connects ideas smoothly (<em>first of all, furthermore</em>), uses an accurate contrast phrase (<em>In contrast, Although</em>) for the other option, and ends with a strong conclusion.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+          <tr>
+            <td><strong>Complete Sentences &amp; Mechanics</strong><br><span class="std-tag">L.4.1.F &amp; L.4.2.C</span></td>
+            <td>All 6–8 sentences are complete (zero fragments or comma-splice run-ons), with accurate commas, capitals, and spelling.</td>
+            <td><select class="rubric-select" data-rubric><option value="4">4 - Strong</option><option value="3" selected>3 - Good</option><option value="2">2 - Developing</option><option value="1">1 - Needs Work</option></select></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="text-align:right; font-size:15px; font-weight:800; color:var(--primary-dark);" id="rubricTotalBox">Opinion Rubric Total: 12 / 16</div>
+
+      <div class="model-essay">
+        <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Exemplar Level-4 Model Opinion Paragraph (Either Option A or Option B Earns Full Credit!)</div>
+        <div>${essayQ.modelEssay}</div>
+      </div>
+    </div>
+  `;
+
+  const selects = essayReviewContainer.querySelectorAll("[data-rubric]");
+  const updateRubricTotal = () => {
+    let sum = 0;
+    selects.forEach(s => sum += Number(s.value));
+    document.getElementById("rubricTotalBox").textContent = `Opinion Rubric Total: ${sum} / 16`;
+  };
+  selects.forEach(s => s.addEventListener("change", updateRubricTotal));
+
+  examSection.style.display = "none";
+  resultsSection.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+retakeBtn.addEventListener("click", () => {
+  currentIndex = 0;
+  answers = [""];
+  flagged = [false];
+  planner = { claim: "", reason1: "", reason2: "", conclusion: "" };
+  plannerOpen = true;
+  submitted = false;
+  secondsElapsed = 0;
+  timerPill.textContent = "Time: 00:00";
+  resultsSection.style.display = "none";
+  examSection.style.display = "block";
+  renderQuestion();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderQuestion();
+startTimer();
+</script>
+<script src="../../assets/portal-config.js"></script>
+<script src="../../assets/portal-auth.js"></script>
+</body>
+</html>
